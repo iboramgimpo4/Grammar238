@@ -46,6 +46,9 @@
   <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="m11 6-6 6 6 6"/></symbol>
   <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></symbol>
   <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.5 7h15"/><path d="M9.2 7V4.4h5.6V7"/><path d="m6.6 7 .9 12.6h9l.9-12.6"/><path d="M10.2 11v5"/><path d="M13.8 11v5"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.2l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17.2l-5.4 2.9 1-6.1L3.2 9.7l6.1-.9L12 3.2Z"/></symbol>
+  <symbol id="i-sound-on" viewBox="0 0 24 24"><path d="M4.5 9.5v5h3.2L12 18.2V5.8L7.7 9.5H4.5Z" fill="currentColor" stroke="none"/><path d="M15.4 9.2a4 4 0 0 1 0 5.6"/><path d="M17.9 6.6a7.5 7.5 0 0 1 0 10.8"/></symbol>
+  <symbol id="i-sound-off" viewBox="0 0 24 24"><path d="M4.5 9.5v5h3.2L12 18.2V5.8L7.7 9.5H4.5Z" fill="currentColor" stroke="none"/><path d="m15.8 9.6 4.6 4.8"/><path d="m20.4 9.6-4.6 4.8"/></symbol>
 </svg>
 
 <main id="main">
@@ -75,6 +78,11 @@
       <section class="block" id="continueBlock">
         <div class="block-head"><h2>이어서 보기</h2></div>
         <div id="continueCard"></div>
+      </section>
+
+      <section class="block" id="gameBlock" aria-label="게임으로 복습">
+        <div class="block-head"><h2>게임으로 복습</h2><span class="block-sub">오답 리벤지 · 타임어택</span></div>
+        <div id="homeGame" class="game-grid"></div>
       </section>
 
       <section class="block" id="featureBlock" aria-label="빠른 이동">
@@ -152,6 +160,11 @@
     <div class="progress-grid">
       <section class="block" id="summaryBlock" aria-label="진행률"></section>
 
+      <section class="block" id="gameBlockProgress" aria-label="게임 기록과 오답 리벤지">
+        <div class="block-head"><h2>게임으로 복습</h2></div>
+        <div id="progressGame"></div>
+      </section>
+
       <section class="block" id="bmBlock">
         <div class="block-head"><h2>북마크</h2><span class="block-sub" id="bmCount"></span></div>
         <div id="bmList"></div>
@@ -172,6 +185,13 @@
             </div>
             <button type="button" class="switch" id="unlockSwitch" role="switch" aria-checked="false" aria-labelledby="unlockSwitchLabel"><span class="switch-track"><span class="switch-knob"></span></span></button>
           </div>
+          <div class="setting-row">
+            <div class="setting-text">
+              <p class="setting-title" id="sfxSwitchLabel">효과음</p>
+              <p class="setting-desc">정답·콤보·완료 효과음을 켜고 꺼요. 기본은 켜짐이에요.</p>
+            </div>
+            <button type="button" class="switch" id="sfxSwitch" role="switch" aria-checked="true" aria-labelledby="sfxSwitchLabel"><span class="switch-track"><span class="switch-knob"></span></span></button>
+          </div>
         </div>
       </section>
 
@@ -182,7 +202,7 @@
             <svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg>
             <span class="reset-main">
               <span class="reset-title">진도 초기화</span>
-              <span class="reset-desc">완료 체크 · 북마크 · 메모 · 학습 기록(노트·어순·퀴즈) · 최근 시청 기록을 지워요</span>
+              <span class="reset-desc">완료 체크 · 북마크 · 메모 · 학습 기록(노트·어순·퀴즈) · 오답 리벤지 · 타임어택 기록 · 연속 학습일 · 최근 시청 기록을 지워요</span>
             </span>
             <svg class="icon sm is-chev" aria-hidden="true"><use href="#i-chev-right"></use></svg>
           </button>
@@ -336,6 +356,30 @@
       <button type="button" class="btn btn-fill" data-action="close-sheet">취소</button>
       <button type="button" class="btn btn-danger" id="resetConfirm">초기화</button>
     </div>
+  </div>
+</div>
+
+<!-- ============================== 오답 리벤지 (전체 화면) ============================== -->
+<div class="overlay-game" id="revengeOverlay" hidden>
+  <div class="game-wrap" role="dialog" aria-modal="true" aria-labelledby="revengeTopLabel">
+    <header class="player-top">
+      <button type="button" class="icon-btn" id="revengeClose" aria-label="오답 리벤지 닫기"><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"></use></svg></button>
+      <span class="player-top-label" id="revengeTopLabel">⚔️ 오답 리벤지</span>
+      <span class="game-top-count" id="revengeCount"></span>
+    </header>
+    <div id="revengeBody"></div>
+  </div>
+</div>
+
+<!-- ============================== 1분 어순 타임어택 (전체 화면) ============================== -->
+<div class="overlay-game" id="taOverlay" hidden>
+  <div class="game-wrap" role="dialog" aria-modal="true" aria-labelledby="taTopLabel">
+    <header class="player-top">
+      <button type="button" class="icon-btn" id="taClose" aria-label="타임어택 닫기"><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"></use></svg></button>
+      <span class="player-top-label" id="taTopLabel">⏱️ 1분 어순 타임어택</span>
+      <span class="game-top-ghost" aria-hidden="true"></span>
+    </header>
+    <div id="taBody"></div>
   </div>
 </div>
 

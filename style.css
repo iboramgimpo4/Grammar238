@@ -1210,9 +1210,10 @@ input[type="search"]::-webkit-search-results-decoration { display: none; -webkit
   }
   #homeBody > .block { margin-bottom: 0; }
   #continueBlock { grid-column: 1; grid-row: 1; }
-  #featureBlock { grid-column: 1; grid-row: 2; }
-  #freeBlock { grid-column: 1; grid-row: 3; }
-  #homeSpecialBlock { grid-column: 2; grid-row: 1 / span 3; }
+  #gameBlock { grid-column: 1; grid-row: 2; }
+  #featureBlock { grid-column: 1; grid-row: 3; }
+  #freeBlock { grid-column: 1; grid-row: 4; }
+  #homeSpecialBlock { grid-column: 2; grid-row: 1 / span 4; }
 
   .feature-card { flex-direction: row; align-items: center; gap: 12px; padding: 12px; }
   .feature-art { flex: none; width: 104px; aspect-ratio: 1 / 1; }
@@ -1230,8 +1231,9 @@ input[type="search"]::-webkit-search-results-decoration { display: none; -webkit
   }
   .progress-grid .block { margin-bottom: 0; }
   #summaryBlock { grid-column: 1; grid-row: 1; }
-  #settingBlock { grid-column: 1; grid-row: 2; }
-  #resetBlock { grid-column: 1; grid-row: 3; }
+  #gameBlockProgress { grid-column: 1; grid-row: 2; }
+  #settingBlock { grid-column: 1; grid-row: 3; }
+  #resetBlock { grid-column: 1; grid-row: 4; }
   #bmBlock { grid-column: 2; grid-row: 1; }
   #recentBlock { grid-column: 2; grid-row: 2; }
 
@@ -1662,4 +1664,196 @@ button.word-chip:active:not(:disabled) { transform: scale(.95); }
   .step-mark { width: 20px; height: 20px; font-size: 11.5px; }
   .note-card { padding: 20px 20px 16px; }
   .order-card, .quiz-card { padding: 18px 18px 16px; }
+}
+
+/* ------------------------------------------------------------------ 게임화 레이어 (스트릭 · 별점 · 콤보 · 오답 리벤지 · 타임어택) */
+.hero-topbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; }
+.sfx-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  margin: -9px -9px -9px 0;
+  border-radius: var(--r-pill);
+  background: rgba(255, 255, 255, .16);
+  color: #FFFFFF;
+}
+.sfx-toggle .icon { width: 20px; height: 20px; }
+.sfx-toggle[aria-pressed="false"] { background: rgba(255, 255, 255, .07); color: rgba(255, 255, 255, .72); }
+.sfx-toggle:active { background: rgba(255, 255, 255, .3); }
+.sfx-toggle:focus-visible { outline-color: #FFFFFF; }
+.hero-stats { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+.hero-stat {
+  display: inline-flex;
+  align-items: center;
+  height: 26px;
+  padding: 0 10px;
+  border-radius: var(--r-pill);
+  background: rgba(255, 255, 255, .16);
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+/* 별점 */
+.row-stars { display: inline-flex; align-items: center; gap: 1px; line-height: 1; }
+.star-ico { width: 13px; height: 13px; fill: none; stroke: var(--faint); stroke-width: 1.6; stroke-linejoin: round; }
+.star-ico.is-on { fill: var(--amber); stroke: var(--amber); }
+
+/* 게임 카드 */
+.game-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.game-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  width: 100%;
+  min-height: 128px;
+  padding: 14px 14px 13px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  text-align: left;
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+.game-revenge { background: linear-gradient(160deg, #FFE9EE 0%, #FFFFFF 78%); }
+.game-ta { background: linear-gradient(160deg, #FEF2DB 0%, #FFFFFF 78%); }
+.game-revenge.is-empty { background: linear-gradient(160deg, #E1F8EE 0%, #FFFFFF 78%); }
+.game-kicker { font-size: 11.5px; font-weight: 800; letter-spacing: 0; }
+.game-revenge .game-kicker { color: var(--rose-ink); }
+.game-revenge.is-empty .game-kicker { color: var(--mint-ink); }
+.game-ta .game-kicker { color: var(--amber-ink); }
+.game-title {
+  font-size: 15.5px;
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: -.02em;
+  color: var(--text);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.game-meta { font-size: 12px; font-weight: 600; color: var(--quiet); line-height: 1.4; }
+.game-go { display: inline-flex; align-items: center; gap: 2px; margin-top: auto; padding-top: 4px; font-size: 12.5px; font-weight: 800; color: var(--primary-ink); }
+.game-revenge .game-go { color: var(--rose-ink); }
+.game-ta .game-go { color: var(--amber-ink); }
+.game-go .icon { width: 14px; height: 14px; }
+.game-card.is-full { min-height: 0; }
+@media (prefers-color-scheme: dark) {
+  .game-revenge { background: linear-gradient(160deg, rgba(251, 113, 133, .20) 0%, var(--card) 78%); }
+  .game-revenge.is-empty { background: linear-gradient(160deg, rgba(52, 211, 153, .16) 0%, var(--card) 78%); }
+  .game-ta { background: linear-gradient(160deg, rgba(251, 191, 36, .18) 0%, var(--card) 78%); }
+}
+.game-stats-card {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  padding: 14px 12px;
+  border: 1px solid var(--line);
+  margin-bottom: 10px;
+}
+.game-stat { display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center; min-width: 0; }
+.gs-label { font-size: 11.5px; font-weight: 700; color: var(--quiet); white-space: nowrap; }
+.gs-val { font-size: 15px; font-weight: 800; color: var(--text); }
+
+/* 콤보 배지 · 피드백 */
+.game-top-right { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+.combo-badge {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: var(--r-pill);
+  background: var(--amber-soft);
+  color: var(--amber-ink);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .01em;
+  white-space: nowrap;
+}
+.combo-badge.is-hot { background: linear-gradient(135deg, var(--amber-soft) 0%, var(--rose-soft) 100%); color: var(--rose-ink); }
+.combo-badge.is-pop { animation: combo-pop 420ms cubic-bezier(.2, 1.4, .4, 1) both; }
+@keyframes combo-pop {
+  0% { transform: scale(.4); opacity: 0; }
+  60% { transform: scale(1.14); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+@keyframes shake-x {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+.order-card.is-shake, .quiz-card.is-shake, .ta-card.is-shake { animation: shake-x 320ms ease-in-out; }
+.result-combo { margin-top: 4px; font-size: 12.5px; font-weight: 800; color: var(--amber-ink); }
+
+/* 설정 구분선 */
+.setting-card .setting-row + .setting-row { border-top: 1px solid var(--line); }
+
+/* 오답 리벤지 · 타임어택 공통 전체 화면 */
+.overlay-game {
+  position: fixed;
+  inset: 0;
+  z-index: 65;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  background: var(--ground);
+  animation: fade-in 160ms ease-out;
+}
+.game-wrap { max-width: 720px; margin: 0 auto; padding: env(safe-area-inset-top) 16px calc(40px + env(safe-area-inset-bottom)); }
+.game-top-ghost { width: 44px; height: 44px; flex: none; }
+.game-top-count { flex: none; min-width: 56px; text-align: right; font-size: 13px; font-weight: 800; color: var(--quiet); white-space: nowrap; }
+.game-progress { height: 6px; margin: 0 2px 12px; }
+.study-badge.is-revenge { background: var(--rose-soft); color: var(--rose-ink); }
+.revenge-answer-line { font-size: 15px; font-weight: 800; color: var(--text); line-height: 1.5; letter-spacing: -.01em; }
+.game-result-emoji { font-size: 44px; line-height: 1.2; margin: 4px 0 2px; }
+
+/* 타임어택 */
+.ta-card { padding: 16px 14px 14px; border: 1px solid var(--line); }
+.ta-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+.ta-timer {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 2px;
+  padding: 4px 12px;
+  border-radius: var(--r-pill);
+  background: var(--primary-soft);
+  color: var(--primary-ink);
+}
+.ta-timer strong { font-size: 22px; font-weight: 800; letter-spacing: -.02em; line-height: 1.1; }
+.ta-timer span { font-size: 12px; font-weight: 700; }
+.ta-timer-ico { font-size: 15px; margin-right: 2px; }
+.ta-timer.is-low { background: var(--rose-soft); color: var(--rose-ink); animation: pulse-low 700ms ease-in-out infinite alternate; }
+@keyframes pulse-low { from { transform: scale(1); } to { transform: scale(1.06); } }
+.ta-score { display: inline-flex; align-items: baseline; gap: 5px; font-size: 12px; font-weight: 700; color: var(--quiet); }
+.ta-score strong { font-size: 22px; font-weight: 800; color: var(--text); letter-spacing: -.02em; }
+.ta-bar { height: 8px; margin-bottom: 12px; }
+.ta-bar > span { background: linear-gradient(90deg, var(--mint) 0%, var(--primary) 100%); transition: width 100ms linear; }
+.ta-bar.is-low > span { background: var(--rose); }
+.ta-meta { display: flex; align-items: center; gap: 8px; min-height: 24px; margin-bottom: 10px; flex-wrap: wrap; }
+.ta-count { font-size: 12.5px; font-weight: 700; color: var(--quiet); }
+.ta-count b { color: var(--text); }
+.ta-float { margin-left: auto; font-size: 15px; font-weight: 800; color: var(--mint-ink); animation: ta-float 900ms ease-out both; white-space: nowrap; }
+@keyframes ta-float {
+  0% { opacity: 0; transform: translateY(8px) scale(.9); }
+  25% { opacity: 1; transform: translateY(0) scale(1.1); }
+  70% { opacity: 1; transform: translateY(-4px) scale(1); }
+  100% { opacity: 0; transform: translateY(-14px) scale(1); }
+}
+.ta-ko { margin-bottom: 10px; }
+.ta-hint { margin-top: 10px; font-size: 12px; font-weight: 600; color: var(--quiet); text-align: center; }
+.ta-pass { width: 100%; }
+.ta-result-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 14px; text-align: left; }
+.ta-result-tile { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: var(--r-inner); background: var(--fill); }
+.ta-result-tile span { font-size: 11.5px; font-weight: 600; color: var(--quiet); }
+.ta-result-tile strong { font-size: 15px; font-weight: 800; color: var(--text); }
+
+@media (min-width: 640px) {
+  .game-card { min-height: 118px; }
+  .ta-card { padding: 18px 18px 16px; }
 }
