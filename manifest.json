@@ -1,0 +1,48 @@
+{
+  "id": "./",
+  "name": "중학 영문법 238",
+  "short_name": "영문법 238",
+  "description": "프리뷰 2편 · 본편 221강 · 뉘앙스 특강 15편 — 총 238편 중학 영문법 영상 강의",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F6F7FB",
+  "theme_color": "#4F46E5",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "내 진도",
+      "short_name": "내 진도",
+      "description": "전체·프리뷰·본편·특강 진행률과 북마크·최근 기록 보기",
+      "url": "./index.html#progress"
+    },
+    {
+      "name": "뉘앙스 비교 특강",
+      "short_name": "특강",
+      "description": "S01~S15 뉘앙스 비교 특강 15편",
+      "url": "./index.html#special"
+    }
+  ]
+}

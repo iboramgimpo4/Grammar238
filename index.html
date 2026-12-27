@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>중학 영문법 238</title>
+<meta name="description" content="프리뷰 2편 · 본편 221강 · 뉘앙스 특강 15편, 총 238편 중학 영문법 영상 강의">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F6F7FB" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F111A" media="(prefers-color-scheme: dark)">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="영문법 238">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+<script>
+  /* 영상 스트리밍 설정
+     - Cloudflare R2 버킷의 공개 기본 주소를 넣으면 강의 화면에서 <video>가 바로 재생됩니다.
+       예: window.APP_CONFIG = { r2BaseUrl: "https://video.example.com" };
+       (주소 끝에 / 는 넣지 않아도 됩니다. 파일명은 각 강의의 {code}.mp4)
+     - 비워 두면 "영상 연결 준비 중" 안내와 실제 메타데이터만 표시합니다. */
+  window.APP_CONFIG = { r2BaseUrl: "https://pub-2b4785b18b5245b087bd37dd937f429b.r2.dev" };
+</script>
+</head>
+<body>
+
+<!-- 인라인 SVG 아이콘 스프라이트 (외부 아이콘/CDN 없음 · 모두 같은 선 두께) -->
+<svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 10.8 12 3.8l8.5 7"/><path d="M5.5 9.6V20h13V9.6"/><path d="M9.8 20v-5.6h4.4V20"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6.6C10.5 5.3 8.5 4.8 5.8 4.8H2.8v13.4h3c2.7 0 4.7.5 6.2 1.8 1.5-1.3 3.5-1.8 6.2-1.8h3V4.8h-3c-2.7 0-4.7.5-6.2 1.8Z"/><path d="M12 6.6V20"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M11 3.2c.5 4 2.3 5.8 6.3 6.3-4 .5-5.8 2.3-6.3 6.3-.5-4-2.3-5.8-6.3-6.3 4-.5 5.8-2.3 6.3-6.3Z"/><path d="M18.4 14.6c.3 1.9.9 2.5 2.8 2.8-1.9.3-2.5.9-2.8 2.8-.3-1.9-.9-2.5-2.8-2.8 1.9-.3 2.5-.9 2.8-2.8Z"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V11"/><path d="M10 20V4.5"/><path d="M16 20v-6.5"/><path d="M21.5 20h-19"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.8"/><path d="m19.8 19.8-3.9-3.9"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11"/><path d="M17.5 6.5l-11 11"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.8" y="10.4" width="14.4" height="9.8" rx="2.6"/><path d="M8.2 10.4V7.6a3.8 3.8 0 0 1 7.6 0v2.8"/></symbol>
+  <symbol id="i-unlock" viewBox="0 0 24 24"><rect x="4.8" y="10.4" width="14.4" height="9.8" rx="2.6"/><path d="M8.2 10.4V7.6a3.8 3.8 0 0 1 7.2-1.8"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.6 4.4 4.4L19 7.4"/></symbol>
+  <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6.4 3.8h11.2v17L12 16.8l-5.6 4V3.8Z"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3.2"/><path d="m10.2 9.4 4.8 2.6-4.8 2.6z"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8.4 5.2c0-.9 1-1.4 1.7-.9l9.4 6.9c.6.4.6 1.3 0 1.7l-9.4 6.9c-.7.5-1.7 0-1.7-.9V5.2Z"/></symbol>
+  <symbol id="i-chev-down" viewBox="0 0 24 24"><path d="m6.5 9.2 5.5 5.5 5.5-5.5"/></symbol>
+  <symbol id="i-chev-right" viewBox="0 0 24 24"><path d="m9.2 6.5 5.5 5.5-5.5 5.5"/></symbol>
+  <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="m11 6-6 6 6 6"/></symbol>
+  <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.5 7h15"/><path d="M9.2 7V4.4h5.6V7"/><path d="m6.6 7 .9 12.6h9l.9-12.6"/><path d="M10.2 11v5"/><path d="M13.8 11v5"/></symbol>
+</svg>
+
+<main id="main">
+
+  <!-- ============================== 홈 ============================== -->
+  <section class="panel" id="panel-home" role="tabpanel" aria-labelledby="tab-home">
+    <section class="block" id="heroBlock" aria-label="중학 영문법 238 · 전체 진도"></section>
+
+    <div class="search-wrap">
+      <div class="search-field" id="searchField">
+        <svg class="icon search-ico" aria-hidden="true"><use href="#i-search"></use></svg>
+        <input id="searchInput" type="search" placeholder="강의 제목·번호·단원 검색 (예: 가정법, S11)" aria-label="강의 검색" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+        <button type="button" class="search-clear" id="searchClear" aria-label="검색어 지우기" hidden><svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg></button>
+      </div>
+    </div>
+
+    <div id="searchResults" hidden>
+      <p class="result-count" id="searchCount" role="status" aria-live="polite"></p>
+      <div id="searchList" class="card list-card"></div>
+      <div id="searchEmpty" class="card empty-card" hidden>
+        <p class="empty-title" id="searchEmptyTitle"></p>
+        <p class="empty-text">강의 번호(예: 012, S11)나 제목, 단원 이름으로 검색해 보세요.</p>
+      </div>
+    </div>
+
+    <div id="homeBody">
+      <section class="block" id="continueBlock">
+        <div class="block-head"><h2>이어서 보기</h2></div>
+        <div id="continueCard"></div>
+      </section>
+
+      <section class="block" id="featureBlock" aria-label="빠른 이동">
+        <div class="feature-grid">
+          <button type="button" class="feature-card feature-preview" data-action="tab" data-tab="curriculum">
+            <span class="feature-art"><img src="assets/card-preview.png" alt="" width="560" height="560" decoding="async"></span>
+            <span class="feature-text">
+              <span class="feature-kicker">Unit 0 · 무료</span>
+              <span class="feature-title">프리뷰로 먼저 시작</span>
+              <span class="feature-meta">P01~P02 · 무료 체험 12강</span>
+            </span>
+          </button>
+          <button type="button" class="feature-card feature-special" data-action="tab" data-tab="special">
+            <span class="feature-art"><img src="assets/card-special.png" alt="" width="560" height="560" decoding="async"></span>
+            <span class="feature-text">
+              <span class="feature-kicker">뉘앙스 비교</span>
+              <span class="feature-title">헷갈리는 표현 특강</span>
+              <span class="feature-meta">S01~S15 · 전체 15편</span>
+            </span>
+          </button>
+        </div>
+      </section>
+
+      <section class="block" id="freeBlock">
+        <div class="block-head"><h2>무료 체험 빠른 시작</h2><span class="block-sub">P01 · 1강</span></div>
+        <div id="freeQuick" class="quick-grid"></div>
+      </section>
+
+      <section class="block" id="homeSpecialBlock">
+        <div class="block-head">
+          <h2>추천 뉘앙스 특강</h2>
+          <button type="button" class="text-btn" data-action="tab" data-tab="special">전체 15편<svg class="icon sm" aria-hidden="true"><use href="#i-chev-right"></use></svg></button>
+        </div>
+        <div id="homeSpecials" class="card list-card list-special"></div>
+      </section>
+    </div>
+  </section>
+
+  <!-- ============================== 커리큘럼 ============================== -->
+  <section class="panel" id="panel-curriculum" role="tabpanel" aria-labelledby="tab-curriculum" hidden>
+    <header class="page-head">
+      <h1 class="page-title">커리큘럼</h1>
+      <p class="page-sub" id="curriculumSub"></p>
+    </header>
+    <div id="unlockNoticeCurriculum" class="notice" hidden></div>
+    <div id="unitsWrap" class="units-grid"></div>
+  </section>
+
+  <!-- ============================== 특강 ============================== -->
+  <section class="panel panel-reading" id="panel-special" role="tabpanel" aria-labelledby="tab-special" hidden>
+    <header class="page-head">
+      <h1 class="page-title">뉘앙스 비교 특강</h1>
+      <p class="page-sub" id="specialSub"></p>
+    </header>
+    <div id="unlockNoticeSpecial" class="notice" hidden></div>
+
+    <div class="special-banner">
+      <span class="special-banner-art"><img src="assets/card-special.png" alt="" width="560" height="560" decoding="async"></span>
+      <span class="special-banner-copy">
+        <span class="special-banner-kicker">S01 ~ S15 · 15편</span>
+        <span class="special-banner-title">비슷해 보여도<br>쓰임은 달라요</span>
+        <span class="special-banner-text">would · should · could처럼 헷갈리는 표현을 돋보기로 비교해요.</span>
+      </span>
+    </div>
+
+    <div id="specialList" class="card list-card list-special"></div>
+  </section>
+
+  <!-- ============================== 내 진도 ============================== -->
+  <section class="panel" id="panel-progress" role="tabpanel" aria-labelledby="tab-progress" hidden>
+    <header class="page-head">
+      <h1 class="page-title">내 진도</h1>
+      <p class="page-sub">완료 체크·북마크·메모는 누를 때마다 자동으로 저장돼요</p>
+    </header>
+    <div class="progress-grid">
+      <section class="block" id="summaryBlock" aria-label="진행률"></section>
+
+      <section class="block" id="bmBlock">
+        <div class="block-head"><h2>북마크</h2><span class="block-sub" id="bmCount"></span></div>
+        <div id="bmList"></div>
+      </section>
+
+      <section class="block" id="recentBlock">
+        <div class="block-head"><h2>최근 시청 기록</h2><span class="block-sub" id="recentCount"></span></div>
+        <div id="recentList"></div>
+      </section>
+
+      <section class="block" id="settingBlock">
+        <div class="block-head"><h2>프로토타입 설정</h2></div>
+        <div class="card setting-card">
+          <div class="setting-row">
+            <div class="setting-text">
+              <p class="setting-title" id="unlockSwitchLabel">체험 잠금 해제 미리보기</p>
+              <p class="setting-desc">켜면 무료 체험 밖의 강의도 열어 볼 수 있어요. 실제 출시 버전에서는 결제 후 열려요.</p>
+            </div>
+            <button type="button" class="switch" id="unlockSwitch" role="switch" aria-checked="false" aria-labelledby="unlockSwitchLabel"><span class="switch-track"><span class="switch-knob"></span></span></button>
+          </div>
+        </div>
+      </section>
+
+      <section class="block" id="resetBlock">
+        <div class="block-head"><h2>진도 관리</h2></div>
+        <div class="card setting-card">
+          <button type="button" class="reset-row" id="resetBtn">
+            <svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg>
+            <span class="reset-main">
+              <span class="reset-title">진도 초기화</span>
+              <span class="reset-desc">완료 체크 · 북마크 · 메모 · 학습 기록(노트·어순·퀴즈) · 최근 시청 기록을 지워요</span>
+            </span>
+            <svg class="icon sm is-chev" aria-hidden="true"><use href="#i-chev-right"></use></svg>
+          </button>
+        </div>
+      </section>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============================== 하단 탭 ============================== -->
+<nav class="tabbar" aria-label="화면 이동">
+  <div class="tabbar-inner" role="tablist" aria-label="주요 화면">
+    <button type="button" class="tab is-active" role="tab" id="tab-home" data-action="tab" data-tab="home" aria-selected="true" aria-controls="panel-home">
+      <svg class="icon" aria-hidden="true"><use href="#i-home"></use></svg><span>홈</span>
+    </button>
+    <button type="button" class="tab" role="tab" id="tab-curriculum" data-action="tab" data-tab="curriculum" aria-selected="false" aria-controls="panel-curriculum" tabindex="-1">
+      <svg class="icon" aria-hidden="true"><use href="#i-book"></use></svg><span>커리큘럼</span>
+    </button>
+    <button type="button" class="tab" role="tab" id="tab-special" data-action="tab" data-tab="special" aria-selected="false" aria-controls="panel-special" tabindex="-1">
+      <svg class="icon" aria-hidden="true"><use href="#i-spark"></use></svg><span>특강</span>
+    </button>
+    <button type="button" class="tab" role="tab" id="tab-progress" data-action="tab" data-tab="progress" aria-selected="false" aria-controls="panel-progress" tabindex="-1">
+      <svg class="icon" aria-hidden="true"><use href="#i-chart"></use></svg><span>내 진도</span>
+    </button>
+  </div>
+</nav>
+
+<!-- ============================== 강의 상세 / 플레이어 (전체 화면) ============================== -->
+<div class="overlay-player" id="playerOverlay" hidden>
+  <div class="player-wrap" role="dialog" aria-modal="true" aria-labelledby="playerTitle">
+    <header class="player-top">
+      <button type="button" class="icon-btn" id="playerClose" aria-label="강의 닫기"><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"></use></svg></button>
+      <span class="player-top-label" id="playerTop"></span>
+      <button type="button" class="icon-btn" id="playerBmTop" aria-label="북마크" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-bookmark"></use></svg></button>
+    </header>
+
+    <!-- 4단계 학습 스텝 바: 영상 → 노트 빈칸 → 어순 10 → 퀴즈 10 -->
+    <nav class="step-bar" id="stepBar" role="tablist" aria-label="학습 단계">
+      <div class="step-track">
+        <button type="button" class="step-seg is-active" role="tab" id="stepTab-video" data-action="step" data-step="video" aria-selected="true" aria-controls="stepPanel-video">
+          <span class="step-mark" aria-hidden="true">1</span><span class="step-label">영상</span>
+        </button>
+        <button type="button" class="step-seg" role="tab" id="stepTab-note" data-action="step" data-step="note" aria-selected="false" aria-controls="stepPanel-note" tabindex="-1">
+          <span class="step-mark" aria-hidden="true">2</span><span class="step-label">노트 빈칸</span>
+        </button>
+        <button type="button" class="step-seg" role="tab" id="stepTab-order" data-action="step" data-step="order" aria-selected="false" aria-controls="stepPanel-order" tabindex="-1">
+          <span class="step-mark" aria-hidden="true">3</span><span class="step-label">어순 10</span>
+        </button>
+        <button type="button" class="step-seg" role="tab" id="stepTab-quiz" data-action="step" data-step="quiz" aria-selected="false" aria-controls="stepPanel-quiz" tabindex="-1">
+          <span class="step-mark" aria-hidden="true">4</span><span class="step-label">퀴즈 10</span>
+        </button>
+      </div>
+    </nav>
+
+    <section class="step-panel" id="stepPanel-video" role="tabpanel" aria-labelledby="stepTab-video">
+
+    <div class="player-media" id="playerMedia">
+      <video id="playerVideo" controls playsinline preload="metadata" hidden></video>
+      <div class="video-placeholder" id="videoPlaceholder">
+        <img class="vp-stage" src="assets/player-stage.png" alt="" width="1120" height="630" decoding="async">
+        <span class="vp-scrim" aria-hidden="true"></span>
+        <div class="vp-content">
+          <span class="vp-play" aria-hidden="true"><svg class="icon fill" aria-hidden="true"><use href="#i-play"></use></svg></span>
+          <p class="vp-title">영상 연결 준비 중</p>
+          <p class="vp-sub">Cloudflare R2 연결 시 이 자리에서 바로 재생</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card player-card">
+      <p class="player-unit" id="playerUnit"></p>
+      <h2 class="player-title" id="playerTitle"></h2>
+      <div class="player-tags" id="playerTags"></div>
+
+      <dl class="meta-grid">
+        <div class="meta-item"><dt>재생 시간</dt><dd id="metaDur"></dd></div>
+        <div class="meta-item"><dt>용량</dt><dd id="metaSize"></dd></div>
+        <div class="meta-item"><dt>파일</dt><dd id="metaFile"></dd></div>
+        <div class="meta-item"><dt>소속 단원</dt><dd id="metaUnit"></dd></div>
+      </dl>
+
+      <div class="player-actions">
+        <button type="button" class="btn btn-primary" id="doneBtn" aria-pressed="false">
+          <svg class="icon sm" aria-hidden="true"><use href="#i-check"></use></svg><span id="doneBtnText">수강 완료로 표시</span>
+        </button>
+        <button type="button" class="btn btn-fill" id="bmBtn" aria-pressed="false">
+          <svg class="icon sm" aria-hidden="true"><use href="#i-bookmark"></use></svg><span id="bmBtnText">북마크</span>
+        </button>
+      </div>
+
+      <div class="note-block">
+        <label class="note-label" for="noteInput">한 줄 메모</label>
+        <div class="note-field">
+          <input id="noteInput" type="text" maxlength="100" placeholder="이 강의에서 기억할 한 줄을 적어 두세요" autocomplete="off" enterkeyhint="done">
+        </div>
+        <p class="note-status" id="noteStatus" aria-live="polite"></p>
+      </div>
+
+      <div class="player-nav">
+        <button type="button" class="btn btn-fill nav-btn" id="prevBtn"><svg class="icon sm" aria-hidden="true"><use href="#i-arrow-left"></use></svg><span>이전 강</span></button>
+        <span class="nav-pos" id="navPos"></span>
+        <button type="button" class="btn btn-fill nav-btn" id="nextBtn"><span>다음 강</span><svg class="icon sm" aria-hidden="true"><use href="#i-arrow-right"></use></svg></button>
+      </div>
+    </div>
+
+    </section>
+
+    <section class="step-panel" id="stepPanel-note" role="tabpanel" aria-labelledby="stepTab-note" hidden></section>
+    <section class="step-panel" id="stepPanel-order" role="tabpanel" aria-labelledby="stepTab-order" hidden></section>
+    <section class="step-panel" id="stepPanel-quiz" role="tabpanel" aria-labelledby="stepTab-quiz" hidden></section>
+  </div>
+</div>
+
+<!-- ============================== 잠금 안내 시트 ============================== -->
+<div class="overlay" id="lockOverlay" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="lockTitle">
+    <div class="sheet-head">
+      <h2 id="lockTitle">무료 체험 강의가 아니에요</h2>
+      <button type="button" class="icon-btn" data-action="close-sheet" aria-label="닫기"><svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg></button>
+    </div>
+    <div class="lock-lesson">
+      <span class="code-chip" id="lockCode"></span>
+      <span class="lock-lesson-title" id="lockLessonTitle"></span>
+    </div>
+    <p class="sheet-text">무료 체험은 <strong>P01~P02 · 1~10강</strong>까지 열려 있어요.</p>
+    <div class="proto-box">
+      <div class="setting-row">
+        <div class="setting-text">
+          <p class="setting-title" id="lockSwitchLabel">체험 잠금 해제 미리보기</p>
+          <p class="setting-desc">프로토타입에서 잠긴 강의를 미리 열어 보는 기능이에요. 실제 출시 버전에서는 결제 후 열려요.</p>
+        </div>
+        <button type="button" class="switch" id="lockSwitch" role="switch" aria-checked="false" aria-labelledby="lockSwitchLabel"><span class="switch-track"><span class="switch-knob"></span></span></button>
+      </div>
+    </div>
+    <div class="sheet-actions">
+      <button type="button" class="btn btn-fill" data-action="close-sheet">닫기</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================== 진도 초기화 확인 시트 ============================== -->
+<div class="overlay" id="resetOverlay" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="resetTitle">
+    <div class="sheet-head">
+      <h2 id="resetTitle">진도를 초기화할까요?</h2>
+      <button type="button" class="icon-btn" data-action="close-sheet" aria-label="닫기"><svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg></button>
+    </div>
+    <p class="sheet-text" id="resetSummary"></p>
+    <div class="sheet-actions">
+      <button type="button" class="btn btn-fill" data-action="close-sheet">취소</button>
+      <button type="button" class="btn btn-danger" id="resetConfirm">초기화</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="data.js"></script>
+<script src="study_data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

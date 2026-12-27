@@ -1,0 +1,126 @@
+/* 중학 영문법 238 — 서비스 워커
+ * app.js에서 location.protocol이 http/https일 때만 등록한다.
+ * (피클 미니앱 · 로컬 file:// 에서는 등록하지 않아 콘솔 오류가 나지 않는다.)
+ *
+ * - 앱 껍데기(index.html · style.css · data.js · app.js · manifest.json · 아이콘)를 캐시해
+ *   오프라인에서도 열린다.
+ * - 페이지 이동과 핵심 파일은 네트워크 우선(실패 시 캐시) → 배포 후 새 버전이 바로 보인다.
+ * - 그 밖의 같은 출처 GET(아이콘 등)은 캐시 우선 + 백그라운드 갱신.
+ * - 다른 출처(Cloudflare R2 영상 등)와 Range 요청은 가로채지 않는다.
+ * - 파일을 바꿔 배포할 때는 아래 CACHE_VERSION을 올린다. */
+
+var CACHE_PREFIX = 'grammar238-';
+var CACHE_VERSION = CACHE_PREFIX + 'v3';
+
+var CORE = [
+  './',
+  'index.html',
+  'style.css',
+  'data.js',
+  'study_data.js',
+  'app.js',
+  'manifest.json',
+  'icons/icon-192.png',
+  'icons/icon-512.png',
+  'icons/icon-512-maskable.png',
+  'icons/apple-touch-icon.png',
+  'icons/favicon-32.png',
+  'assets/hero-grammar.png',
+  'assets/card-preview.png',
+  'assets/card-special.png',
+  'assets/player-stage.png'
+];
+
+var NETWORK_FIRST_FILES = ['index.html', 'style.css', 'data.js', 'study_data.js', 'app.js', 'manifest.json'];
+
+self.addEventListener('install', function (event) {
+  event.waitUntil(
+    caches.open(CACHE_VERSION).then(function (cache) {
+      return cache.addAll(CORE);
+    }).then(function () {
+      return self.skipWaiting();
+    })
+  );
+});
+
+self.addEventListener('activate', function (event) {
+  event.waitUntil(
+    caches.keys().then(function (keys) {
+      return Promise.all(keys.map(function (key) {
+        if (key.indexOf(CACHE_PREFIX) === 0 && key !== CACHE_VERSION) return caches.delete(key);
+        return null;
+      }));
+    }).then(function () {
+      return self.clients.claim();
+    })
+  );
+});
+
+function isNetworkFirst(url) {
+  var scopePath = new URL('./', self.location.href).pathname;
+  var rel = url.pathname.indexOf(scopePath) === 0 ? url.pathname.slice(scopePath.length) : url.pathname;
+  if (rel === '') return true;
+  return NETWORK_FIRST_FILES.indexOf(rel) !== -1;
+}
+
+self.addEventListener('fetch', function (event) {
+  var req = event.request;
+  if (req.method !== 'GET') return;
+  if (req.headers.has('range')) return; /* 영상 조각 요청은 그대로 통과 */
+
+  var url;
+  try { url = new URL(req.url); } catch (e) { return; }
+  if (url.origin !== self.location.origin) return; /* R2 등 외부 출처는 건드리지 않음 */
+
+  /* 페이지 이동: 네트워크 우선 → 실패하면 캐시한 index.html */
+  if (req.mode === 'navigate') {
+    event.respondWith(
+      fetch(req).then(function (res) {
+        if (res && res.ok) {
+          var copy = res.clone();
+          caches.open(CACHE_VERSION).then(function (cache) { cache.put('index.html', copy); });
+        }
+        return res;
+      }).catch(function () {
+        return caches.match('index.html').then(function (hit) {
+          return hit || caches.match('./');
+        });
+      })
+    );
+    return;
+  }
+
+  /* 핵심 파일: 네트워크 우선 → 실패하면 캐시 */
+  if (isNetworkFirst(url)) {
+    event.respondWith(
+      fetch(req).then(function (res) {
+        if (res && res.ok) {
+          var copy = res.clone();
+          caches.open(CACHE_VERSION).then(function (cache) { cache.put(req, copy); });
+        }
+        return res;
+      }).catch(function () {
+        return caches.match(req, { ignoreSearch: true }).then(function (hit) {
+          return hit || Response.error();
+        });
+      })
+    );
+    return;
+  }
+
+  /* 그 밖의 같은 출처 GET: 캐시 우선 + 백그라운드 갱신 */
+  event.respondWith(
+    caches.match(req, { ignoreSearch: true }).then(function (hit) {
+      var update = fetch(req).then(function (res) {
+        if (res && res.ok) {
+          var copy = res.clone();
+          caches.open(CACHE_VERSION).then(function (cache) { cache.put(req, copy); });
+        }
+        return res;
+      }).catch(function () {
+        return hit || Response.error();
+      });
+      return hit || update;
+    })
+  );
+});
