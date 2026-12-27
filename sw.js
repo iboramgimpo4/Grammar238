@@ -10,7 +10,7 @@
  * - 파일을 바꿔 배포할 때는 아래 CACHE_VERSION을 올린다. */
 
 var CACHE_PREFIX = 'grammar238-';
-var CACHE_VERSION = CACHE_PREFIX + 'v5';
+var CACHE_VERSION = CACHE_PREFIX + 'v6';
 
 var CORE = [
   './',

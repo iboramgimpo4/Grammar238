@@ -78,6 +78,7 @@
       <section class="block" id="continueBlock">
         <div class="block-head"><h2>이어서 보기</h2></div>
         <div id="continueCard"></div>
+        <div id="hereCard" class="here-card-host"></div>
       </section>
 
       <section class="block" id="gameBlock" aria-label="게임으로 복습">
@@ -127,8 +128,13 @@
       <h1 class="page-title">커리큘럼</h1>
       <p class="page-sub" id="curriculumSub"></p>
     </header>
+    <div class="view-toggle" id="curriculumToggle" role="tablist" aria-label="커리큘럼 보기 방식">
+      <button type="button" class="view-seg is-active" role="tab" id="viewTab-map" data-action="curview" data-view="map" aria-selected="true" aria-controls="curriculumMap"><span aria-hidden="true">🗺️</span> 길로 보기</button>
+      <button type="button" class="view-seg" role="tab" id="viewTab-list" data-action="curview" data-view="list" aria-selected="false" aria-controls="unitsWrap" tabindex="-1"><span aria-hidden="true">📋</span> 목록 보기</button>
+    </div>
     <div id="unlockNoticeCurriculum" class="notice" hidden></div>
-    <div id="unitsWrap" class="units-grid"></div>
+    <div id="curriculumMap" class="map-wrap"></div>
+    <div id="unitsWrap" class="units-grid" hidden></div>
   </section>
 
   <!-- ============================== 특강 ============================== -->
@@ -202,7 +208,7 @@
             <svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg>
             <span class="reset-main">
               <span class="reset-title">진도 초기화</span>
-              <span class="reset-desc">완료 체크 · 북마크 · 메모 · 학습 기록(노트·어순·퀴즈) · 오답 리벤지 · 타임어택 기록 · 연속 학습일 · 최근 시청 기록을 지워요</span>
+              <span class="reset-desc">완료 체크 · 북마크 · 메모 · 학습 기록(노트·어순·퀴즈) · 단원 보스 왕관 · 오답 리벤지 · 타임어택 기록 · 연속 학습일 · 최근 시청 기록을 지워요</span>
             </span>
             <svg class="icon sm is-chev" aria-hidden="true"><use href="#i-chev-right"></use></svg>
           </button>
@@ -380,6 +386,18 @@
       <span class="game-top-ghost" aria-hidden="true"></span>
     </header>
     <div id="taBody"></div>
+  </div>
+</div>
+
+<!-- ============================== 단원 보스 퀴즈 (전체 화면) ============================== -->
+<div class="overlay-game" id="bossOverlay" hidden>
+  <div class="game-wrap" role="dialog" aria-modal="true" aria-labelledby="bossTopLabel">
+    <header class="player-top">
+      <button type="button" class="icon-btn" id="bossClose" aria-label="단원 보스 닫기"><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"></use></svg></button>
+      <span class="player-top-label" id="bossTopLabel">👑 단원 마스터 도전</span>
+      <span class="game-top-count" id="bossCount"></span>
+    </header>
+    <div id="bossBody"></div>
   </div>
 </div>
 

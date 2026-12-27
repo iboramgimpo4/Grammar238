@@ -20,6 +20,9 @@
  *           ta_best_score 1분 어순 타임어택 최고 점수
  *           ta_best_combo 1분 어순 타임어택 최고 콤보
  *           sfx_muted     효과음 끄기 ('1' — 없으면 켜짐)
+ *           ── 길(로드맵) 뷰 · 단원 보스 (2026-12-27 추가) ──
+ *           curriculum_view  커리큘럼 보기 방식 ('map' | 'list' — 기본값 'map')
+ *           boss_{unitId}    단원 보스 최고 기록 JSON { done, best, total, at }
  *         페이지를 열 때 저장값을 덮어쓰지 않는다(쓰기는 사용자가 누르거나 입력할 때만).
  *         브라우저 기본 대화상자(경고·확인·입력창)는 쓰지 않고, 확인이 필요한 단계는 모두 페이지 안 시트로 처리한다. */
 (function () {
@@ -40,6 +43,12 @@
   var HOME_SPECIALS = ['S01', 'S11', 'S15'];
   var FREE_QUICK = ['P01', '001'];
   var TAB_NAMES = ['home', 'curriculum', 'special', 'progress'];
+  /* 길(로드맵) 뷰 상수: 행 높이 · 노드 중심 y · 좌·중·우 지그재그 순서 · 보스 문항 수/합격선 */
+  var MAP_ROW_H = 164;
+  var MAP_NODE_CY = 72;
+  var MAP_POS = ['l', 'c', 'r', 'c'];
+  var BOSS_MAX = 15;
+  var BOSS_PASS_RATE = 0.8;
 
   var byCode = Object.create(null);
   var orderIndex = Object.create(null);
@@ -55,6 +64,8 @@
     tab: 'home',
     query: '',
     openUnits: { 0: true },
+    curView: lsGet('curriculum_view') === 'list' ? 'list' : 'map',
+    mapOpen: {},
     playerCode: null,
     step: 'video',
     lockCode: null,
@@ -180,6 +191,73 @@
     return { list: list, index: i, label: label, text: label + ' ' + (i + 1) + ' / ' + list.length };
   }
 
+  /* ------------------------------------------------------------ 길(로드맵) · 단원 보스 계산 */
+  function findUnit(unitNo) {
+    for (var i = 0; i < UNITS.length; i++) if (UNITS[i].unit_no === unitNo) return UNITS[i];
+    return null;
+  }
+
+  function unitLessons(u) {
+    if (!u) return [];
+    return (u.section === 'preview' || u.unit_no === 0)
+      ? PREVIEW
+      : MAIN.filter(function (l) { return l.unit_no === u.unit_no; });
+  }
+
+  function curriculumLessons() { return PREVIEW.concat(MAIN); }
+
+  /* 완료: done_{code} 또는 별 3개(노트·어순8+·퀴즈8+) */
+  function isLessonComplete(l) {
+    if (isDone(l.code)) return true;
+    var si = starInfo(l.code);
+    return !!(si && si.count >= 3);
+  }
+
+  /* 지금 여기! = 완료되지 않은 첫 번째 학습 가능(열린) 커리큘럼 강의 */
+  function hereLesson() {
+    var cur = curriculumLessons();
+    for (var i = 0; i < cur.length; i++) {
+      if (canAccess(cur[i]) && !isLessonComplete(cur[i])) return cur[i];
+    }
+    return null;
+  }
+
+  function hereCode() { var l = hereLesson(); return l ? l.code : null; }
+
+  function currentUnitNo() {
+    var l = hereLesson();
+    if (!l) return -1;
+    return l.section === 'preview' ? 0 : l.unit_no;
+  }
+
+  function lessonNodeState(l) {
+    if (isLessonComplete(l)) return 'done';
+    if (!canAccess(l)) return 'locked';
+    return hereCode() === l.code ? 'here' : 'ahead';
+  }
+
+  /* 단원 보스 문제 풀: 해당 유닛의 STUDY_DATA quiz·order 전부 (없으면 빈 배열 → 문제 준비 중) */
+  function bossPool(unitNo) {
+    var u = findUnit(unitNo);
+    if (!u) return [];
+    var pool = [];
+    unitLessons(u).forEach(function (l) {
+      var s = studyFor(l.code);
+      if (!s) return;
+      s.quiz.forEach(function (q, idx) { pool.push({ kind: 'quiz', code: l.code, idx: idx }); });
+      s.order.forEach(function (q, idx) { pool.push({ kind: 'order', code: l.code, idx: idx }); });
+    });
+    return pool;
+  }
+
+  function getBossRec(unitNo) { return readRec('boss_' + unitNo); }
+  function isBossDone(unitNo) { var r = getBossRec(unitNo); return !!(r && r.done); }
+  function countBossDone() {
+    var n = 0;
+    UNITS.forEach(function (u) { if (isBossDone(u.unit_no)) n++; });
+    return n;
+  }
+
   /* ------------------------------------------------------------ 검색 */
   function searchLessons(raw) {
     var q = String(raw || '').replace(/^\s+|\s+$/g, '').toLowerCase();
@@ -303,6 +381,33 @@
       $('continueCard').innerHTML = '<div class="card empty-card"><p>아직 열어 본 강의가 없어요. 아래 무료 체험부터 가볍게 시작해 보세요.</p></div>';
     }
 
+    if ($('hereCard')) {
+      var hl = hereLesson();
+      if (hl) {
+        $('hereCard').innerHTML =
+          '<button type="button" class="card here-card" data-action="go-here">' +
+            '<span class="here-ic" aria-hidden="true">' + icon('play', 'sm fill') + '</span>' +
+            '<span class="continue-main">' +
+              '<span class="here-kicker">▶ 지금 여기! · ' + esc(unitLabel(hl)) + '</span>' +
+              '<span class="continue-title">' + esc(hl.title) + '</span>' +
+              '<span class="continue-meta">' + esc(hl.code) + ' · ' + esc(hl.duration_label) + ' · 길에서 이어서 보기</span>' +
+            '</span>' +
+            icon('chev-right', 'sm is-chev') +
+          '</button>';
+      } else {
+        $('hereCard').innerHTML =
+          '<button type="button" class="card here-card is-empty" data-action="go-here">' +
+            '<span class="here-ic" aria-hidden="true">🗺️</span>' +
+            '<span class="continue-main">' +
+              '<span class="here-kicker">전체 길 보기</span>' +
+              '<span class="continue-title">🗺️ 길에서 단원 보스에 도전해 보세요</span>' +
+              '<span class="continue-meta">지금 열린 강의를 모두 들었어요</span>' +
+            '</span>' +
+            icon('chev-right', 'sm is-chev') +
+          '</button>';
+      }
+    }
+
     $('freeQuick').innerHTML = FREE_QUICK.map(function (code, i) {
       var f = byCode[code];
       if (!f) return '';
@@ -399,7 +504,256 @@
     var lastNo = mainUnits.length ? mainUnits[mainUnits.length - 1].unit_no : 0;
     $('curriculumSub').textContent = 'Unit 0 프리뷰 ' + PREVIEW.length + '편 + Unit 1~' + lastNo + ' 본편 ' + MAIN.length + '강';
     renderUnlockNotice($('unlockNoticeCurriculum'), isUnlockPreview());
-    $('unitsWrap').innerHTML = UNITS.map(unitCardHTML).join('');
+
+    var isList = state.curView === 'list';
+    var tMap = $('viewTab-map'), tList = $('viewTab-list');
+    if (tMap) {
+      tMap.classList.toggle('is-active', !isList);
+      tMap.setAttribute('aria-selected', !isList ? 'true' : 'false');
+      tMap.tabIndex = !isList ? 0 : -1;
+    }
+    if (tList) {
+      tList.classList.toggle('is-active', isList);
+      tList.setAttribute('aria-selected', isList ? 'true' : 'false');
+      tList.tabIndex = isList ? 0 : -1;
+    }
+
+    var mapWrap = $('curriculumMap'), unitsWrap = $('unitsWrap');
+    if (isList) {
+      if (mapWrap) { mapWrap.hidden = true; mapWrap.innerHTML = ''; }
+      if (unitsWrap) {
+        unitsWrap.hidden = false;
+        unitsWrap.innerHTML = UNITS.map(unitCardHTML).join('');
+      }
+    } else {
+      if (unitsWrap) { unitsWrap.hidden = true; unitsWrap.innerHTML = ''; }
+      if (mapWrap) {
+        mapWrap.hidden = false;
+        MAP_NODES = Object.create(null);
+        mapWrap.innerHTML = UNITS.map(mapUnitHTML).join('');
+        if (state.tab === 'curriculum') drawMapPaths();
+      }
+    }
+  }
+
+  /* ------------------------------------------------------------ 길(로드맵) 뷰 */
+  var MAP_NODES = Object.create(null);
+
+  function isMapUnitOpen(u) {
+    var k = 'u' + u.unit_no;
+    if (Object.prototype.hasOwnProperty.call(state.mapOpen, k)) return !!state.mapOpen[k];
+    /* Unit 0·1 기본 열림 + 현재 진행 중인 유닛(지금 여기!)은 자동 열림, 나머지는 접힘 */
+    return u.unit_no === 0 || u.unit_no === 1 || u.unit_no === currentUnitNo();
+  }
+
+  function mapUnitNodes(u) {
+    var items = unitLessons(u);
+    var nodes = items.map(function (l) {
+      return { kind: 'lesson', code: l.code, lesson: l, state: lessonNodeState(l) };
+    });
+    var pool = bossPool(u.unit_no);
+    var rec = getBossRec(u.unit_no);
+    var bstate = !pool.length ? 'soon' : ((rec && rec.done) ? 'done' : 'ready');
+    nodes.push({ kind: 'boss', unitNo: u.unit_no, state: 'boss-' + bstate, rec: rec, poolCount: pool.length });
+    return nodes;
+  }
+
+  function mapUnitHeadHTML(u, items, done, open) {
+    var isPreview = u.section === 'preview' || u.unit_no === 0;
+    var pool = bossPool(u.unit_no);
+    var rec = getBossRec(u.unit_no);
+    var crown = '';
+    if (pool.length || (rec && rec.done)) {
+      var earned = !!(rec && rec.done);
+      crown = '<span class="unit-crown' + (earned ? ' is-earned' : ' is-ready') + '" role="img" aria-label="' + (earned ? '왕관 배지 획득' : '보스 도전 가능') + '">👑</span>';
+    }
+    var p = barPct(done, items.length);
+    var title = isPreview ? '프리뷰' : u.unit_title;
+    var eyebrow = isPreview ? 'Unit 0 · 무료' : ('Unit ' + u.unit_no + ' · ' + items.length + '강');
+    var badge = isPreview ? '0' : ((u.unit_no < 10 ? '0' : '') + u.unit_no);
+    return '<button type="button" class="map-unit-head" data-action="map-unit" data-unit="' + u.unit_no + '" aria-expanded="' + (open ? 'true' : 'false') + '" aria-controls="map-body-' + u.unit_no + '">' +
+      '<span class="unit-top map-unit-top">' +
+        '<span class="unit-badge" aria-hidden="true">' + badge + '</span>' +
+        '<span class="unit-label">' +
+          '<span class="unit-no map-unit-eyebrow">' + esc(eyebrow) + '</span>' +
+          '<span class="unit-title">' + esc(title) + '</span>' +
+        '</span>' +
+        crown +
+        '<span class="unit-side"><span class="unit-count' + (items.length && done === items.length ? ' is-done' : '') + '">' + done + ' / ' + items.length + '</span>' + icon('chev-down', 'sm chev') + '</span>' +
+      '</span>' +
+      '<span class="bar unit-bar" aria-hidden="true"><span style="width:' + p + '%"></span></span>' +
+    '</button>';
+  }
+
+  function mapRowHTML(node, idx) {
+    var pos = MAP_POS[idx % MAP_POS.length];
+    if (node.kind === 'boss') {
+      return '<div class="map-row pos-' + pos + '">' + mapBossItemHTML(node) + '</div>';
+    }
+    var l = node.lesson;
+    var st = node.state;
+    var inner;
+    if (st === 'done') {
+      inner = '<span class="map-node-code">' + esc(l.code) + '</span><span class="node-check" aria-hidden="true">' + icon('check', 'sm') + '</span>';
+    } else if (st === 'locked') {
+      inner = icon('lock') + '<span class="sr-only">잠김</span>';
+    } else {
+      inner = '<span class="map-node-code">' + esc(l.code) + '</span>';
+    }
+    var bubble = st === 'here' ? '<span class="map-bubble">▶ 지금 여기!</span>' : '';
+    var stars = '';
+    if (st === 'done') {
+      stars = starHTML(l.code) || '<span class="map-done-word">완료</span>';
+    }
+    var stateLabel = st === 'done' ? '수강 완료' : (st === 'here' ? '지금 여기' : (st === 'locked' ? '잠김' : '아직 안 들음'));
+    return '<div class="map-row pos-' + pos + '">' +
+      '<div class="map-item">' +
+        '<div class="map-node-box">' + bubble +
+          '<button type="button" class="map-node is-' + st + '" data-action="map-node" data-code="' + esc(l.code) + '" aria-label="' + esc(l.code + ' ' + l.title + ' · ' + stateLabel) + '">' + inner + '</button>' +
+        '</div>' +
+        '<div class="map-stars">' + stars + '</div>' +
+        '<div class="map-node-title">' + esc(l.title) + '</div>' +
+      '</div>' +
+    '</div>';
+  }
+
+  function mapBossItemHTML(node) {
+    var bst = String(node.state || '').replace(/^boss-/, ''); /* done | ready | soon */
+    var rec = node.rec || null;
+    var cnt = Math.min(BOSS_MAX, node.poolCount);
+    var need = Math.ceil(cnt * BOSS_PASS_RATE);
+    var inner = '<span class="boss-crown" aria-hidden="true">👑</span>';
+    if (bst === 'done') inner += '<span class="node-check is-gold" aria-hidden="true">' + icon('check', 'sm') + '</span>';
+    var sub;
+    if (bst === 'done') sub = '통과 · 최고 ' + rec.best + ' / ' + rec.total;
+    else if (bst === 'ready') sub = cnt + '문제 · ' + need + '/' + cnt + ' 통과';
+    else sub = '문제 준비 중';
+    if (bst === 'soon') {
+      return '<div class="map-item map-boss-item is-soon">' +
+        '<div class="map-node-box"><span class="map-node map-boss is-boss-soon" role="img" aria-label="Unit ' + node.unitNo + ' 보스 퀴즈 문제 준비 중">' + inner + '</span></div>' +
+        '<div class="map-stars"></div>' +
+        '<div class="map-boss-label">단원 마스터 도전</div>' +
+        '<div class="map-boss-sub">' + esc(sub) + '</div>' +
+      '</div>';
+    }
+    var stateLabel = bst === 'done' ? '통과 완료' : '도전 가능';
+    return '<div class="map-item map-boss-item ' + (bst === 'done' ? 'is-done' : 'is-ready') + '">' +
+      '<div class="map-node-box">' +
+        '<button type="button" class="map-node map-boss is-boss-' + bst + '" data-action="boss-open" data-unit="' + node.unitNo + '" aria-label="Unit ' + node.unitNo + ' 단원 마스터 도전 · ' + stateLabel + '">' + inner + '</button>' +
+      '</div>' +
+      '<div class="map-stars"></div>' +
+      '<div class="map-boss-label">단원 마스터 도전</div>' +
+      '<div class="map-boss-sub">' + esc(sub) + '</div>' +
+    '</div>';
+  }
+
+  function mapBodyInnerHTML(u) {
+    var nodes = mapUnitNodes(u);
+    MAP_NODES['u' + u.unit_no] = nodes;
+    var rows = '';
+    for (var i = 0; i < nodes.length; i++) rows += mapRowHTML(nodes[i], i);
+    return '<div class="map-stage"><svg class="map-svg" aria-hidden="true" focusable="false"></svg>' + rows + '</div>';
+  }
+
+  function mapUnitHTML(u) {
+    var items = unitLessons(u);
+    var done = countDone(items);
+    var open = isMapUnitOpen(u);
+    var isPreview = u.section === 'preview' || u.unit_no === 0;
+    return '<section class="map-unit ' + unitGroup(u.unit_no) + (isPreview ? ' unit-preview' : '') + '" data-map-unit="' + u.unit_no + '">' +
+      mapUnitHeadHTML(u, items, done, open) +
+      '<div class="map-body" id="map-body-' + u.unit_no + '"' + (open ? '' : ' hidden') + '>' + (open ? mapBodyInnerHTML(u) : '') + '</div>' +
+    '</section>';
+  }
+
+  /* SVG 경로: 실제 픽셀 폭을 viewBox로 삼아 좌·중·우 노드 중심을 S자 베지어 곡선으로 잇는다 */
+  function drawMapPaths() {
+    if (state.curView !== 'map') return;
+    var wrap = $('curriculumMap');
+    if (!wrap || wrap.hidden) return;
+    var bodies = wrap.querySelectorAll('.map-body');
+    for (var k = 0; k < bodies.length; k++) {
+      var body = bodies[k];
+      if (body.hidden) continue;
+      var unitNo = body.id.replace('map-body-', '');
+      var nodes = MAP_NODES['u' + unitNo];
+      var svg = body.querySelector('.map-svg');
+      var stage = body.querySelector('.map-stage');
+      if (!nodes || !svg || !stage) continue;
+      var W = Math.round(stage.clientWidth);
+      if (!W) continue;
+      var H = nodes.length * MAP_ROW_H;
+      svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+      svg.style.width = W + 'px';
+      svg.style.height = H + 'px';
+      var xs = { l: W / 6, c: W / 2, r: W * 5 / 6 };
+      var paths = '';
+      for (var i = 0; i < nodes.length - 1; i++) {
+        var a = nodes[i], b = nodes[i + 1];
+        var x1 = Math.round(xs[MAP_POS[i % MAP_POS.length]]);
+        var x2 = Math.round(xs[MAP_POS[(i + 1) % MAP_POS.length]]);
+        var y1 = i * MAP_ROW_H + MAP_NODE_CY;
+        var y2 = (i + 1) * MAP_ROW_H + MAP_NODE_CY;
+        var dy = y2 - y1;
+        var solid = a.state === 'done' || a.state === 'boss-done';
+        var cls = 'map-path ' + (solid ? 'is-solid' : 'is-dashed') + (b.kind === 'boss' ? ' is-boss-edge' : '');
+        paths += '<path class="' + cls + '" d="M' + x1 + ' ' + y1 + ' C' + x1 + ' ' + Math.round(y1 + dy * 0.5) + ' ' + x2 + ' ' + Math.round(y2 - dy * 0.5) + ' ' + x2 + ' ' + y2 + '"/>';
+      }
+      svg.innerHTML = paths;
+    }
+  }
+
+  function toggleMapUnit(unitNo) {
+    var u = findUnit(unitNo);
+    if (!u) return;
+    state.mapOpen['u' + unitNo] = !isMapUnitOpen(u);
+    renderCurriculum();
+    var btn = document.querySelector('.map-unit-head[data-unit="' + unitNo + '"]');
+    if (btn) focusEl(btn);
+  }
+
+  function setCurriculumView(view) {
+    var v = view === 'list' ? 'list' : 'map';
+    if (state.curView === v) return;
+    state.curView = v;
+    lsSet('curriculum_view', v);
+    renderCurriculum();
+    if (state.tab === 'curriculum' && v === 'map') drawMapPaths();
+    try { window.scrollTo(0, 0); } catch (e) {}
+    var tb = v === 'list' ? $('viewTab-list') : $('viewTab-map');
+    if (tb) focusEl(tb);
+  }
+
+  /* 길 노드 탭: 잠긴 강의만 잠금 시트로, 나머지는 (안내만 가볍게 띄우고) 바로 플레이어를 연다 */
+  function onMapNode(code) {
+    var l = byCode[code];
+    if (!l) return;
+    var st = lessonNodeState(l);
+    if (st === 'locked') { openLock(code); return; }
+    openPlayer(code);
+    if (st === 'ahead') toast('순서대로 들으면 더 쉬워요!');
+  }
+
+  /* 홈 '지금 여기!' 카드 → 커리큘럼 길 뷰의 지금 여기! 노드로 이동 */
+  function goHereFromHome() {
+    var l = hereLesson();
+    if (l && state.curView !== 'map') {
+      state.curView = 'map';
+      lsSet('curriculum_view', 'map');
+    }
+    if (l) {
+      var un = l.section === 'preview' ? 0 : l.unit_no;
+      if (findUnit(un)) state.mapOpen['u' + un] = true;
+    }
+    renderCurriculum();
+    switchTab('curriculum');
+    if (!l) return;
+    var node = document.querySelector('.map-node[data-code="' + l.code + '"]');
+    if (node) {
+      try { node.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) { try { node.scrollIntoView(); } catch (e2) {} }
+      node.classList.add('is-flash');
+      setTimeout(function () { node.classList.remove('is-flash'); }, 1600);
+    }
   }
 
   function toggleUnit(unitNo) {
@@ -483,7 +837,7 @@
   function toast(msg) {
     var el = $('toast');
     el.textContent = msg;
-    el.classList.toggle('toast-player', !$('playerOverlay').hidden || !$('revengeOverlay').hidden || !$('taOverlay').hidden);
+    el.classList.toggle('toast-player', !$('playerOverlay').hidden || !$('revengeOverlay').hidden || !$('taOverlay').hidden || !$('bossOverlay').hidden);
     el.classList.add('show');
     clearTimeout(toastTimer);
     toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2200);
@@ -505,7 +859,7 @@
   }
 
   /* ------------------------------------------------------------ 오버레이 관리 */
-  var OVERLAYS = ['playerOverlay', 'revengeOverlay', 'taOverlay', 'lockOverlay', 'resetOverlay'];
+  var OVERLAYS = ['playerOverlay', 'revengeOverlay', 'taOverlay', 'bossOverlay', 'lockOverlay', 'resetOverlay'];
 
   function updateScrollLock() {
     var open = false;
@@ -519,6 +873,7 @@
     if (id === 'playerOverlay') stopVideo();
     if (id === 'taOverlay') { taClearTimer(); taState = null; }
     if (id === 'revengeOverlay') revengeState = null;
+    if (id === 'bossOverlay') bossState = null;
     if (id === 'lockOverlay') state.lockCode = null;
     el.hidden = true;
   }
@@ -2376,6 +2731,329 @@
     restoreFocus();
   }
 
+  /* ============================================================ 👑 단원 보스 퀴즈 (전체 화면) */
+  var bossState = null;
+
+  function pickBossItems(pool) {
+    var copy = shuffleArr(pool.slice());
+    return copy.slice(0, Math.min(BOSS_MAX, copy.length));
+  }
+
+  function openBoss(unitNo) {
+    var u = findUnit(unitNo);
+    if (!u) return;
+    var pool = bossPool(unitNo);
+    if (!pool.length) { toast('이 단원의 보스 퀴즈는 문제 준비 중이에요'); return; }
+    startBoss(u, pickBossItems(pool));
+  }
+
+  function startBoss(u, items) {
+    if ($('bossOverlay').hidden) state.lastFocus = document.activeElement;
+    bossState = {
+      unitNo: u.unit_no,
+      unitTitle: u.unit_no === 0 ? '프리뷰' : u.unit_title,
+      items: items, pos: 0, view: 'play',
+      score: 0, combo: 0, maxCombo: 0,
+      quizPicked: -1, orderQ: null, orderStatus: 'idle', shake: false,
+      passed: false, need: Math.ceil(items.length * BOSS_PASS_RATE), best: 0,
+      newBest: false, justEarned: false, results: []
+    };
+    $('bossTopLabel').textContent = '👑 Unit ' + u.unit_no + ' · ' + (u.unit_no === 0 ? '프리뷰' : u.unit_title) + ' 마스터';
+    loadBossItem();
+    showOverlay('bossOverlay');
+    renderBoss();
+    scrollGameTop('bossOverlay');
+    focusEl($('bossClose'));
+  }
+
+  function loadBossItem() {
+    var bs = bossState;
+    if (!bs) return;
+    bs.quizPicked = -1;
+    bs.orderQ = null;
+    bs.orderStatus = 'idle';
+    bs.shake = false;
+    var it = bs.items[bs.pos];
+    if (!it || it.kind !== 'order') return;
+    var s = studyFor(it.code);
+    if (s && s.order[it.idx]) bs.orderQ = makeOrderQ(s.order[it.idx]);
+  }
+
+  function bossQuizHTML(bs, it, s, shake) {
+    var q = s.quiz[it.idx];
+    var picked = bs.quizPicked;
+    var answered = picked >= 0;
+    var ok = answered && picked === q.answer;
+    var html = '<div class="card quiz-card boss-card' + (shake ? ' is-shake' : '') + '">';
+    html += '<p class="quiz-q"><span class="q-no">Q' + (bs.pos + 1) + '</span><span>' + esc(q.q) + '</span></p>';
+    html += '<div class="quiz-options">';
+    for (var i = 0; i < q.options.length; i++) {
+      var cls = 'quiz-opt';
+      var mark = '';
+      if (answered) {
+        if (i === q.answer) { cls += ' is-correct'; mark = icon('check', 'sm'); }
+        else if (i === picked) { cls += ' is-wrong'; mark = icon('x', 'sm'); }
+        else cls += ' is-dim';
+      }
+      html += '<button type="button" class="' + cls + '" data-action="boss-pick" data-opt="' + i + '"' + (answered ? ' aria-disabled="true"' : '') + '>' +
+        '<span class="opt-no">' + OPT_NO[i] + '</span><span class="opt-text">' + esc(q.options[i]) + '</span>' +
+        (mark ? '<span class="opt-mark">' + mark + '</span>' : '') +
+      '</button>';
+    }
+    html += '</div>';
+    if (answered) {
+      html += '<div class="explain-card ' + (ok ? 'is-correct' : 'is-wrong') + '" role="status">' +
+        '<p class="explain-title">' + icon(ok ? 'check' : 'x', 'sm') + (ok ? '정답이에요!' : '아쉬워요! 정답은 ' + OPT_NO[q.answer] + '번이에요.') + '</p>' +
+        '<p class="explain-text">' + esc(q.explain) + '</p>' +
+      '</div>';
+      html += '<div class="order-main"><button type="button" class="btn btn-primary" data-action="boss-next">' + bossNextLabel(bs) + icon('chev-right', 'sm') + '</button></div>';
+    }
+    html += '</div>';
+    return html;
+  }
+
+  function bossNextLabel(bs) {
+    return bs.pos >= bs.items.length - 1 ? '보스 결과 보기' : '다음 문제';
+  }
+
+  function bossOrderHTML(bs, it, s, shake) {
+    var q = bs.orderQ;
+    if (!q) return '';
+    var status = bs.orderStatus;
+    var done = status === 'correct' || status === 'wrong';
+    var html = '<div class="card order-card boss-card' + (shake ? ' is-shake' : '') + '">';
+    html += '<p class="order-ko">' + esc(q.def.ko) + '</p>';
+    html += '<div class="order-answer' + (status === 'correct' ? ' is-correct' : status === 'wrong' ? ' is-wrong' : '') + '" aria-label="정답 영역">';
+    if (!q.placed.length) {
+      html += '<span class="order-placeholder">아래 단어를 탭해서 순서대로 놓아 보세요</span>';
+    } else {
+      q.placed.forEach(function (tid) {
+        var w = esc(q.tokens[tid].word);
+        if (done) html += '<span class="word-chip is-placed' + (status === 'correct' ? ' is-correct' : ' is-wrong') + '">' + w + '</span>';
+        else html += '<button type="button" class="word-chip is-placed" data-action="boss-placed" data-tid="' + tid + '">' + w + '</button>';
+      });
+    }
+    html += '</div>';
+    if (!done) {
+      if (q.pool.length) {
+        html += '<div class="order-pool" aria-label="단어 보관함">';
+        q.pool.forEach(function (tid) {
+          html += '<button type="button" class="word-chip" data-action="boss-pool" data-tid="' + tid + '">' + esc(q.tokens[tid].word) + '</button>';
+        });
+        html += '</div>';
+      }
+      html += '<p class="order-feedback" role="status" aria-live="polite">단어를 모두 놓고 정답 확인을 눌러요.</p>';
+      html += '<div class="order-main"><button type="button" class="btn btn-primary" data-action="boss-check"' + (q.pool.length ? ' disabled' : '') + '>정답 확인</button></div>';
+    } else if (status === 'correct') {
+      html += '<div class="study-banner is-correct">' + icon('check', 'sm') + '<span>정답이에요! 문장이 완성됐어요.</span></div>';
+      html += '<div class="order-main"><button type="button" class="btn btn-primary" data-action="boss-next">' + bossNextLabel(bs) + icon('chev-right', 'sm') + '</button></div>';
+    } else {
+      var ansLine = q.tokens.map(function (t) { return esc(t.word); }).join(' ');
+      html += '<div class="explain-card is-wrong" role="status">' +
+        '<p class="explain-title">' + icon('x', 'sm') + '아쉬워요! 정답은 이 순서예요</p>' +
+        '<p class="revenge-answer-line">' + ansLine + '</p>' +
+        '<p class="explain-text">이 문제는 오답 리벤지 큐에 담겨 있어요.</p>' +
+      '</div>';
+      html += '<div class="order-main"><button type="button" class="btn btn-primary" data-action="boss-next">' + bossNextLabel(bs) + icon('chev-right', 'sm') + '</button></div>';
+    }
+    html += '</div>';
+    return html;
+  }
+
+  function renderBoss() {
+    var bs = bossState;
+    if (!bs) return;
+    var body = $('bossBody');
+    var countEl = $('bossCount');
+    if (bs.view === 'result') {
+      if (countEl) countEl.textContent = '';
+      body.innerHTML = bossResultHTML(bs);
+      return;
+    }
+    var total = bs.items.length;
+    var it = bs.items[bs.pos];
+    if (!it) { finishBoss(); return; }
+    if (countEl) countEl.textContent = (bs.pos + 1) + ' / ' + total;
+    var l = byCode[it.code];
+    var s = studyFor(it.code);
+    var shake = bs.shake;
+    bs.shake = false;
+    var html = '<div class="study-head">' +
+      '<span class="code-chip">' + esc(it.code) + '</span>' +
+      '<div class="study-head-main">' +
+        '<p class="study-head-kicker">단원 보스 · ' + (it.kind === 'order' ? '어순 ' : '퀴즈 ') + (it.idx + 1) + '번</p>' +
+        '<h3 class="study-head-title">' + esc(l ? l.title : it.code) + '</h3>' +
+      '</div>' +
+      '<span class="study-badge is-boss">👑 보스</span>' +
+    '</div>' +
+    '<div class="boss-progress-row">' +
+      '<span class="order-count"><b>' + (bs.pos + 1) + '</b> / ' + total + '</span>' +
+      '<span class="game-top-right">' + comboBadgeHTML(bs.combo, bs.combo >= 2, true) + '<span class="order-score">맞힘 ' + bs.score + '</span></span>' +
+    '</div>' +
+    '<div class="bar game-progress boss-progress" role="progressbar" aria-label="보스 퀴즈 진행" aria-valuemin="0" aria-valuemax="' + total + '" aria-valuenow="' + (bs.pos + 1) + '"><span style="width:' + Math.round(((bs.pos + 1) / total) * 100) + '%"></span></div>';
+    html += it.kind === 'order' ? bossOrderHTML(bs, it, s, shake) : bossQuizHTML(bs, it, s, shake);
+    body.innerHTML = html;
+  }
+
+  function bossResultHTML(bs) {
+    var total = bs.items.length;
+    var need = bs.need;
+    var dots = '';
+    for (var i = 0; i < total; i++) {
+      var ok = !!bs.results[i];
+      dots += '<span class="result-dot ' + (ok ? 'is-correct' : 'is-wrong') + '">' + (i + 1) + '</span>';
+    }
+    var msg;
+    if (bs.passed) {
+      msg = bs.justEarned ? '통과! 👑 왕관 배지를 획득했어요. 유닛 헤더에 표시돼요!' : '통과! 👑 왕관 배지를 지켰어요.';
+    } else {
+      msg = '아쉬워요! ' + need + ' / ' + total + ' 이상 맞히면 👑 왕관 배지를 받아요.';
+    }
+    return '<div class="card result-card boss-result' + (bs.passed ? ' is-pass' : '') + '">' +
+      '<p class="result-kicker">👑 Unit ' + bs.unitNo + ' · ' + esc(bs.unitTitle) + ' 단원 마스터</p>' +
+      '<p class="game-result-emoji" aria-hidden="true">' + (bs.passed ? '👑' : '💪') + '</p>' +
+      '<p class="result-score"><span class="big">' + bs.score + '</span><span class="den"> / ' + total + '</span></p>' +
+      '<p class="result-msg">' + esc(msg) + '</p>' +
+      '<div class="result-dots">' + dots + '</div>' +
+      '<p class="result-best">' + esc('최고 점수 ' + bs.best + ' / ' + total + (bs.newBest ? ' · 새 기록!' : '')) + '</p>' +
+      (bs.maxCombo >= 2 ? '<p class="result-combo">🔥 최고 콤보 ' + bs.maxCombo + ' COMBO</p>' : '') +
+    '</div>' +
+    '<div class="result-actions">' +
+      '<button type="button" class="btn btn-primary" data-action="boss-restart">다시 도전' + icon('chev-right', 'sm') + '</button>' +
+      '<button type="button" class="btn btn-fill" data-action="boss-close">길로 돌아가기</button>' +
+    '</div>';
+  }
+
+  function onBossPick(opt) {
+    var bs = bossState;
+    if (!bs || bs.view !== 'play') return;
+    var it = bs.items[bs.pos];
+    if (!it || it.kind !== 'quiz' || bs.quizPicked >= 0) return;
+    var s = studyFor(it.code);
+    var q = s.quiz[it.idx];
+    bs.quizPicked = opt;
+    if (opt === q.answer) {
+      bs.score += 1;
+      bs.combo += 1;
+      if (bs.combo > bs.maxCombo) bs.maxCombo = bs.combo;
+      bs.results.push(true);
+      removeWrong('quiz', it.code, it.idx);
+      sfx(bs.combo >= 2 ? 'combo' : 'correct');
+    } else {
+      bs.combo = 0;
+      bs.shake = true;
+      bs.results.push(false);
+      addWrong('quiz', it.code, it.idx);
+      sfx('wrong');
+    }
+    renderBoss();
+  }
+
+  function onBossPool(tid) {
+    var bs = bossState;
+    if (!bs || bs.view !== 'play') return;
+    var q = bs.orderQ;
+    if (!q || bs.orderStatus !== 'idle') return;
+    var pos = q.pool.indexOf(tid);
+    if (pos === -1) return;
+    q.pool.splice(pos, 1);
+    q.placed.push(tid);
+    renderBoss();
+  }
+
+  function onBossPlaced(tid) {
+    var bs = bossState;
+    if (!bs || bs.view !== 'play') return;
+    var q = bs.orderQ;
+    if (!q || bs.orderStatus !== 'idle') return;
+    var idx = q.placed.indexOf(tid);
+    if (idx === -1) return;
+    q.placed.splice(idx, 1);
+    q.pool.push(tid);
+    q.pool.sort(function (a, b) { return q.order0.indexOf(a) - q.order0.indexOf(b); });
+    renderBoss();
+  }
+
+  function onBossCheck() {
+    var bs = bossState;
+    if (!bs || bs.view !== 'play') return;
+    var q = bs.orderQ;
+    var it = bs.items[bs.pos];
+    if (!q || !it || bs.orderStatus !== 'idle' || q.pool.length) return;
+    if (isCorrectSeq(q, q.placed)) {
+      bs.orderStatus = 'correct';
+      bs.score += 1;
+      bs.combo += 1;
+      if (bs.combo > bs.maxCombo) bs.maxCombo = bs.combo;
+      bs.results.push(true);
+      removeWrong('order', it.code, it.idx);
+      sfx(bs.combo >= 2 ? 'combo' : 'correct');
+    } else {
+      bs.orderStatus = 'wrong';
+      bs.combo = 0;
+      bs.shake = true;
+      bs.results.push(false);
+      addWrong('order', it.code, it.idx);
+      sfx('wrong');
+    }
+    renderBoss();
+  }
+
+  function onBossNext() {
+    var bs = bossState;
+    if (!bs || bs.view !== 'play') return;
+    var it = bs.items[bs.pos];
+    if (!it) return;
+    var resolved = it.kind === 'quiz' ? bs.quizPicked >= 0 : (bs.orderStatus === 'correct' || bs.orderStatus === 'wrong');
+    if (!resolved) return;
+    if (bs.pos >= bs.items.length - 1) { finishBoss(); return; }
+    bs.pos += 1;
+    loadBossItem();
+    renderBoss();
+    scrollGameTop('bossOverlay');
+  }
+
+  function finishBoss() {
+    var bs = bossState;
+    if (!bs || bs.view === 'result') return;
+    var total = bs.items.length;
+    var need = Math.ceil(total * BOSS_PASS_RATE);
+    var pass = bs.score >= need;
+    var prev = getBossRec(bs.unitNo) || {};
+    var prevBest = (typeof prev.best === 'number') ? prev.best : -1;
+    var best = Math.max(prevBest, bs.score);
+    var nowDone = pass || !!prev.done;
+    writeRec('boss_' + bs.unitNo, { done: nowDone, best: best, total: total, at: new Date().toISOString() });
+    bs.passed = pass;
+    bs.need = need;
+    bs.best = best;
+    bs.newBest = bs.score > prevBest;
+    bs.justEarned = pass && !prev.done;
+    bs.view = 'result';
+    sfx(pass ? 'complete' : 'pass');
+    if (bs.score > 0) recordActivity(); else renderAll();
+    renderBoss();
+    scrollGameTop('bossOverlay');
+  }
+
+  function restartBoss() {
+    var bs = bossState;
+    if (!bs) return;
+    var u = findUnit(bs.unitNo);
+    if (!u) return;
+    var pool = bossPool(bs.unitNo);
+    if (!pool.length) { closeBoss(); return; }
+    startBoss(u, pickBossItems(pool));
+  }
+
+  function closeBoss() {
+    hideOverlayEl('bossOverlay');
+    bossState = null;
+    updateScrollLock();
+    renderAll();
+    restoreFocus();
+  }
+
   /* ------------------------------------------------------------ 진도 초기화 */
   function resetCounts() {
     var done = 0, bm = 0, note = 0, study = 0;
@@ -2386,7 +3064,7 @@
       if (getNoteRec(l.code) || getOrderRec(l.code) || getQuizRec(l.code)) study++;
     });
     var game = getRevengeQueue().length + (lsGet('streak_last') ? 1 : 0) + (lsGet('ta_best_score') ? 1 : 0);
-    return { done: done, bm: bm, note: note, study: study, recent: getRecent().length, game: game };
+    return { done: done, bm: bm, note: note, study: study, recent: getRecent().length, game: game, crowns: countBossDone() };
   }
 
   function resetProgressData() {
@@ -2408,18 +3086,28 @@
     lsRemove('ta_best_combo');
     lsRemove('last_lesson');
     lsRemove('recent');
+    /* 단원 보스 기록(boss_*)만 지우고 curriculum_view · sfx_muted · unlock_preview는 유지 */
+    var bossKeys = [];
+    try {
+      for (var i = 0; i < window.localStorage.length; i++) {
+        var k = window.localStorage.key(i);
+        if (k && k.indexOf('boss_') === 0) bossKeys.push(k);
+      }
+    } catch (e) {}
+    bossKeys.forEach(lsRemove);
+    UNITS.forEach(function (u) { lsRemove('boss_' + u.unit_no); });
     renderAll();
   }
 
   function openReset() {
     var c = resetCounts();
-    var total = c.done + c.bm + c.note + c.study + c.recent + c.game;
+    var total = c.done + c.bm + c.note + c.study + c.recent + c.game + c.crowns;
     var box = $('resetSummary');
     if (!total) {
       box.innerHTML = '지울 진도 기록이 없어요.';
       $('resetConfirm').disabled = true;
     } else {
-      box.innerHTML = '완료 체크 <strong>' + c.done + '개</strong>, 북마크 <strong>' + c.bm + '개</strong>, 메모 <strong>' + c.note + '개</strong>, 학습 기록(노트·어순·퀴즈) <strong>' + c.study + '개 강</strong>, 게임 기록(연속 학습일·오답 큐·타임어택 최고 기록) <strong>' + c.game + '개</strong>, 최근 시청 기록 <strong>' + c.recent + '개</strong>가 지워져요. 되돌릴 수 없어요.';
+      box.innerHTML = '완료 체크 <strong>' + c.done + '개</strong>, 북마크 <strong>' + c.bm + '개</strong>, 메모 <strong>' + c.note + '개</strong>, 학습 기록(노트·어순·퀴즈) <strong>' + c.study + '개 강</strong>, 단원 보스 왕관 <strong>' + c.crowns + '개</strong>, 게임 기록(연속 학습일·오답 큐·타임어택 최고 기록) <strong>' + c.game + '개</strong>, 최근 시청 기록 <strong>' + c.recent + '개</strong>가 지워져요. 되돌릴 수 없어요.';
       $('resetConfirm').disabled = false;
     }
     state.lastFocus = document.activeElement;
@@ -2444,6 +3132,7 @@
     });
     if (tab === 'home') renderSearch();
     try { window.scrollTo(0, 0); } catch (e) {}
+    if (tab === 'curriculum' && state.curView === 'map') drawMapPaths();
   }
 
   /* ------------------------------------------------------------ 포커스 가두기 · 키보드 */
@@ -2473,6 +3162,7 @@
       if (!$('resetOverlay').hidden) { closeSheetOverlay('resetOverlay'); ev.preventDefault(); return; }
       if (!$('revengeOverlay').hidden) { closeRevenge(); ev.preventDefault(); return; }
       if (!$('taOverlay').hidden) { closeTimeattack(); ev.preventDefault(); return; }
+      if (!$('bossOverlay').hidden) { closeBoss(); ev.preventDefault(); return; }
       if (!$('playerOverlay').hidden) { closePlayer(); ev.preventDefault(); return; }
       return;
     }
@@ -2489,8 +3179,32 @@
       var code = t.getAttribute('data-code');
       if (action === 'tab') {
         switchTab(t.getAttribute('data-tab'));
+      } else if (action === 'curview') {
+        setCurriculumView(t.getAttribute('data-view'));
       } else if (action === 'unit') {
         toggleUnit(Number(t.getAttribute('data-unit')));
+      } else if (action === 'map-unit') {
+        toggleMapUnit(Number(t.getAttribute('data-unit')));
+      } else if (action === 'map-node') {
+        onMapNode(code);
+      } else if (action === 'go-here') {
+        goHereFromHome();
+      } else if (action === 'boss-open') {
+        openBoss(Number(t.getAttribute('data-unit')));
+      } else if (action === 'boss-close') {
+        closeBoss();
+      } else if (action === 'boss-restart') {
+        restartBoss();
+      } else if (action === 'boss-pick') {
+        onBossPick(Number(t.getAttribute('data-opt')));
+      } else if (action === 'boss-pool') {
+        onBossPool(Number(t.getAttribute('data-tid')));
+      } else if (action === 'boss-placed') {
+        onBossPlaced(Number(t.getAttribute('data-tid')));
+      } else if (action === 'boss-check') {
+        onBossCheck();
+      } else if (action === 'boss-next') {
+        onBossNext();
       } else if (action === 'open') {
         attemptOpen(code);
       } else if (action === 'unbookmark') {
@@ -2715,7 +3429,16 @@
     // 오답 리벤지 · 타임어택 · 효과음
     $('revengeClose').addEventListener('click', closeRevenge);
     $('taClose').addEventListener('click', closeTimeattack);
+    $('bossClose').addEventListener('click', closeBoss);
     $('sfxSwitch').addEventListener('click', toggleSfx);
+
+    // 길 뷰 경로 다시 그리기 (창 폭 변경 시)
+    var mapResizeTimer = null;
+    window.addEventListener('resize', function () {
+      if (state.curView !== 'map' || state.tab !== 'curriculum') return;
+      clearTimeout(mapResizeTimer);
+      mapResizeTimer = setTimeout(drawMapPaths, 120);
+    });
 
     document.addEventListener('keydown', onKeydown);
   }
@@ -2754,7 +3477,7 @@
 
   /* 테스트·확장용 공개 API (화면에는 쓰이지 않음) */
   window.Grammar238 = {
-    version: '0.3.0-game',
+    version: '0.4.0-roadmap',
     data: DATA,
     study: STUDY,
     open: attemptOpen,
@@ -2769,6 +3492,13 @@
     taStart: startTimeattack,
     taFinish: finishTimeattack,
     taState: function () { return taState; },
-    resetProgress: resetProgressData
+    resetProgress: resetProgressData,
+    curriculumView: function () { return state.curView; },
+    setCurriculumView: setCurriculumView,
+    here: hereLesson,
+    bossPool: bossPool,
+    openBoss: openBoss,
+    bossState: function () { return bossState; },
+    drawMapPaths: drawMapPaths
   };
 })();
