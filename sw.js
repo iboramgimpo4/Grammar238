@@ -10,7 +10,7 @@
  * - 파일을 바꿔 배포할 때는 아래 CACHE_VERSION을 올린다. */
 
 var CACHE_PREFIX = 'grammar238-';
-var CACHE_VERSION = CACHE_PREFIX + 'v6';
+var CACHE_VERSION = CACHE_PREFIX + 'v7';
 
 var CORE = [
   './',
@@ -18,6 +18,7 @@ var CORE = [
   'style.css',
   'data.js',
   'study_data.js',
+  'avatar_data.js',
   'app.js',
   'manifest.json',
   'icons/icon-192.png',
@@ -28,10 +29,40 @@ var CORE = [
   'assets/hero-grammar.png',
   'assets/card-preview.png',
   'assets/card-special.png',
-  'assets/player-stage.png'
+  'assets/player-stage.png',
+  /* 꾸미기 캐릭터 · 의상 · 가방 · 펫 (avatar_data.js · 2026-12-28) */
+  'assets/avatar/b1_base.webp',
+  'assets/avatar/b2_base.webp',
+  'assets/avatar/b3_base.webp',
+  'assets/avatar/b4_base.webp',
+  'assets/avatar/b5_base.webp',
+  'assets/avatar/g1_base.webp',
+  'assets/avatar/g2_base.webp',
+  'assets/avatar/g3_base.webp',
+  'assets/avatar/g4_base.webp',
+  'assets/avatar/g5_base.webp',
+  'assets/avatar/b1_school_v.webp',
+  'assets/avatar/b1_hero_v.webp',
+  'assets/avatar/b1_galaxy_v.webp',
+  'assets/avatar/g1_school_v.webp',
+  'assets/avatar/g1_hero_v.webp',
+  'assets/avatar/g1_galaxy_v.webp',
+  'assets/avatar/b2_school_v.webp',
+  'assets/avatar/bag_1.webp',
+  'assets/avatar/bag_2.webp',
+  'assets/avatar/bag_3.webp',
+  'assets/avatar/bag_4.webp',
+  'assets/avatar/bag_5.webp',
+  'assets/avatar/bag_6.webp',
+  'assets/avatar/pet_1.webp',
+  'assets/avatar/pet_2.webp',
+  'assets/avatar/pet_3.webp',
+  'assets/avatar/pet_4.webp',
+  'assets/avatar/pet_5.webp',
+  'assets/avatar/pet_6.webp'
 ];
 
-var NETWORK_FIRST_FILES = ['index.html', 'style.css', 'data.js', 'study_data.js', 'app.js', 'manifest.json'];
+var NETWORK_FIRST_FILES = ['index.html', 'style.css', 'data.js', 'study_data.js', 'avatar_data.js', 'app.js', 'manifest.json'];
 
 self.addEventListener('install', function (event) {
   event.waitUntil(

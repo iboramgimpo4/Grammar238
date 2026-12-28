@@ -2220,3 +2220,425 @@ button.word-chip:active:not(:disabled) { transform: scale(.95); }
   .map-boss-label { font-size: 12px; }
   .map-boss-sub { font-size: 11px; }
 }
+
+/* ================================================================== 꾸미기 캐릭터 · 상시 동행 · 옷장 · 보상 상자 (2026-12-28) */
+
+/* ---------- 1) 홈 메인 스테이지 ---------- */
+.avatar-stage {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  gap: 12px;
+  margin-bottom: 14px;
+  padding: 14px 14px 14px 16px;
+  border-radius: 28px;
+  background: linear-gradient(135deg, #EEF2FF 0%, #E0F7F0 52%, #FEF3C7 100%);
+  border: 1px solid #DDE3FF;
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+.avatar-stage::before {
+  content: "";
+  position: absolute;
+  width: 220px; height: 220px;
+  right: -80px; top: -100px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, .85) 0%, rgba(255, 255, 255, 0) 70%);
+  pointer-events: none;
+}
+.stage-left { position: relative; z-index: 1; flex: none; }
+.stage-char { position: relative; display: block; width: 128px; height: 128px; border-radius: 28px; }
+.stage-img {
+  display: block;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  border-radius: 28px;
+  border: 3px solid #FFFFFF;
+  background: #FAF5EC;
+  box-shadow: 0 10px 22px rgba(79, 70, 229, .22);
+}
+.stage-bag {
+  position: absolute; left: -10px; bottom: -8px;
+  width: 46px; height: 46px;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 6px rgba(20, 24, 36, .24));
+  pointer-events: none;
+}
+.stage-pet {
+  position: absolute; right: -12px; bottom: -8px;
+  width: 54px; height: 54px;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 6px rgba(20, 24, 36, .24));
+  pointer-events: none;
+}
+.stage-right {
+  position: relative; z-index: 1;
+  flex: 1; min-width: 0;
+  display: flex; flex-direction: column; align-items: flex-start; justify-content: center;
+  gap: 8px;
+}
+.stage-bubble {
+  position: relative;
+  width: 100%;
+  padding: 10px 12px 10px 14px;
+  border-radius: 18px;
+  background: var(--card);
+  box-shadow: var(--shadow-sm);
+}
+.stage-bubble::before {
+  content: "";
+  position: absolute; left: -6px; top: 50%;
+  width: 13px; height: 13px;
+  margin-top: -6px;
+  border-radius: 3px;
+  background: var(--card);
+  transform: rotate(45deg);
+}
+.stage-kicker {
+  position: relative;
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 11px; font-weight: 800; letter-spacing: -.01em;
+  color: var(--primary-ink);
+}
+.stage-kicker .icon { width: 12px; height: 12px; color: var(--amber); }
+.stage-say {
+  position: relative;
+  margin-top: 2px;
+  font-size: 15px; font-weight: 800; letter-spacing: -.02em; line-height: 1.36;
+  color: var(--text);
+  text-wrap: balance;
+}
+.stage-say b { color: var(--primary-ink); font-weight: 800; }
+.stage-meta {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 4px;
+  margin-top: 4px;
+  font-size: 11.5px; font-weight: 700; color: var(--quiet);
+}
+.stage-wardrobe {
+  display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+  min-height: 44px;
+  padding: 0 15px;
+  border-radius: var(--r-pill);
+  background: linear-gradient(135deg, #4F46E5 0%, #7C3AED 100%);
+  color: #FFFFFF;
+  font-size: 13px; font-weight: 800; letter-spacing: -.01em;
+  box-shadow: 0 6px 16px rgba(79, 70, 229, .28);
+}
+.stage-wardrobe:active { filter: brightness(.95); }
+.stage-wardrobe:focus-visible { outline-color: #4F46E5; }
+.stage-gear {
+  width: 100%;
+  font-size: 11px; font-weight: 600; color: var(--quiet); line-height: 1.35;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+@media (prefers-color-scheme: dark) {
+  .avatar-stage {
+    background: linear-gradient(135deg, rgba(99, 102, 241, .30) 0%, rgba(52, 211, 153, .16) 52%, rgba(251, 191, 36, .14) 100%);
+    border-color: rgba(129, 140, 248, .30);
+  }
+  .stage-img { border-color: rgba(255, 255, 255, .86); }
+}
+@media (min-width: 640px) {
+  .avatar-stage { padding: 18px 20px; gap: 18px; }
+  .stage-char, .stage-img { width: 164px; height: 164px; }
+  .stage-img { border-radius: 34px; }
+  .stage-char { border-radius: 34px; }
+  .stage-bag { width: 58px; height: 58px; left: -14px; bottom: -10px; }
+  .stage-pet { width: 68px; height: 68px; right: -16px; bottom: -10px; }
+  .stage-say { font-size: 18px; }
+  .stage-wardrobe { font-size: 14px; }
+}
+
+/* ---------- 2) 길(맵) 뷰 · 지금 여기! 노드 옆의 내 캐릭터 ---------- */
+.map-here-ava {
+  position: absolute; bottom: 14px; z-index: 3;
+  width: 50px; height: 50px;
+  padding: 0;
+  border-radius: 16px;
+  background: transparent;
+}
+.map-here-ava.side-r { left: calc(50% + 24px); }
+.map-here-ava.side-l { right: calc(50% + 24px); }
+.mha-char {
+  display: block; width: 50px; height: 50px;
+  object-fit: cover;
+  border-radius: 16px;
+  border: 2.5px solid var(--primary);
+  background: #FAF5EC;
+  box-shadow: 0 8px 16px rgba(79, 70, 229, .35);
+}
+.mha-pet {
+  position: absolute; right: -10px; bottom: -7px;
+  width: 26px; height: 26px;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 4px rgba(20, 24, 36, .30));
+  pointer-events: none;
+}
+.map-here-ava:active { transform: scale(.96); }
+
+/* ---------- 3) 공부 중 미니 동행 바 (플레이어 · 게임 헤더) ---------- */
+.buddy-ava {
+  position: relative; flex: none;
+  display: inline-block;
+  width: 44px; height: 44px;
+  border-radius: 16px;
+}
+.buddy-face {
+  display: block; width: 44px; height: 44px;
+  border-radius: 15px; overflow: hidden;
+  background: #FAF5EC;
+  border: 2px solid var(--primary);
+  box-shadow: 0 4px 12px var(--primary-shadow);
+}
+.buddy-char { display: block; width: 100%; height: 100%; object-fit: cover; }
+.buddy-pet {
+  position: absolute; right: -7px; bottom: -6px;
+  width: 24px; height: 24px;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 4px rgba(20, 24, 36, .28));
+  pointer-events: none;
+  transform-origin: 50% 100%;
+}
+.buddy-spark {
+  position: absolute; left: -8px; top: -12px;
+  font-size: 16px; line-height: 1;
+  opacity: 0; pointer-events: none;
+  transform: scale(.4);
+}
+.buddy-static { cursor: default; }
+.buddy-say { flex: 1; min-width: 0; text-align: center; }
+.buddy-text {
+  font-size: 12.5px; font-weight: 800; letter-spacing: -.01em; line-height: 1.3;
+  color: var(--text);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.buddy-sub {
+  margin-top: 1px;
+  font-size: 10.5px; font-weight: 700; line-height: 1.3;
+  color: var(--quiet);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+@keyframes buddy-hop {
+  0% { transform: translateY(0) scale(1); }
+  30% { transform: translateY(-7px) scale(1.12) rotate(-4deg); }
+  60% { transform: translateY(0) scale(1.04) rotate(3deg); }
+  100% { transform: none; }
+}
+@keyframes buddy-wobble {
+  0%, 100% { transform: none; }
+  25% { transform: translateX(-3px) rotate(-3deg); }
+  75% { transform: translateX(3px) rotate(3deg); }
+}
+@keyframes buddy-pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+@keyframes buddy-spark {
+  0% { opacity: 0; transform: scale(.4) translateY(4px) rotate(-20deg); }
+  40% { opacity: 1; transform: scale(1.25) translateY(-4px) rotate(10deg); }
+  100% { opacity: 0; transform: scale(.9) translateY(-10px) rotate(20deg); }
+}
+@keyframes buddy-pet-hop {
+  0% { transform: none; }
+  35% { transform: translateY(-6px) rotate(-10deg); }
+  70% { transform: translateY(0) rotate(6deg); }
+  100% { transform: none; }
+}
+.player-top-buddy.mood-correct .buddy-face { border-color: var(--mint); box-shadow: 0 0 0 4px var(--mint-soft), 0 6px 16px rgba(16, 185, 129, .30); }
+.player-top-buddy.mood-correct .buddy-ava { animation: buddy-hop 480ms cubic-bezier(.3, 1.4, .5, 1); }
+.player-top-buddy.mood-correct .buddy-spark { animation: buddy-spark 700ms ease-out; }
+.player-top-buddy.mood-correct .buddy-text { color: var(--mint-ink); }
+.player-top-buddy.mood-combo .buddy-face { border-color: var(--amber); box-shadow: 0 0 0 5px var(--amber-soft), 0 8px 18px rgba(245, 158, 11, .36); }
+.player-top-buddy.mood-combo .buddy-ava { animation: buddy-hop 560ms cubic-bezier(.3, 1.5, .5, 1) 2; }
+.player-top-buddy.mood-combo .buddy-pet { animation: buddy-pet-hop 520ms ease-out 2; }
+.player-top-buddy.mood-combo .buddy-spark { animation: buddy-spark 820ms ease-out 2; font-size: 20px; }
+.player-top-buddy.mood-combo .buddy-text { color: var(--amber-ink); }
+.player-top-buddy.mood-oops .buddy-face { border-color: var(--rose); box-shadow: 0 0 0 4px var(--rose-soft); }
+.player-top-buddy.mood-oops .buddy-ava { animation: buddy-wobble 420ms ease-in-out; }
+.player-top-buddy.mood-oops .buddy-text { color: var(--rose-ink); }
+.player-top-buddy.mood-shown .buddy-ava { animation: buddy-pulse 520ms ease-out; }
+.player-top-buddy.mood-shown .buddy-text { color: var(--primary-ink); }
+.player-top-buddy.mood-done .buddy-face { border-color: var(--mint); box-shadow: 0 0 0 5px var(--mint-soft), 0 8px 18px rgba(16, 185, 129, .34); }
+.player-top-buddy.mood-done .buddy-ava { animation: buddy-hop 620ms cubic-bezier(.3, 1.5, .5, 1) 2; }
+.player-top-buddy.mood-done .buddy-pet { animation: buddy-pet-hop 600ms ease-out 2; }
+.player-top-buddy.mood-done .buddy-spark { animation: buddy-spark 900ms ease-out 2; font-size: 20px; }
+.player-top-buddy.mood-done .buddy-text { color: var(--mint-ink); }
+@media (prefers-reduced-motion: reduce) {
+  .player-top-buddy .buddy-ava, .player-top-buddy .buddy-pet, .player-top-buddy .buddy-spark { animation: none !important; }
+}
+
+/* ---------- 4) 꾸미기 옷장 · 첫 실행 선택 ---------- */
+.overlay-top { z-index: 80; }
+.wardrobe-sheet { max-width: 600px; padding: 18px 16px 16px; }
+#wardrobeBody { display: flex; flex-direction: column; gap: 10px; }
+.wd-preview {
+  display: flex; align-items: center; gap: 14px;
+  padding: 12px 14px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #EEF2FF 0%, #E0F7F0 100%);
+  border: 1px solid var(--line);
+}
+.wd-stage { position: relative; flex: none; width: 104px; height: 104px; }
+.wd-char-img {
+  display: block; width: 104px; height: 104px;
+  object-fit: cover;
+  border-radius: 24px;
+  border: 3px solid #FFFFFF;
+  background: #FAF5EC;
+  box-shadow: 0 8px 18px rgba(79, 70, 229, .20);
+}
+.wd-bag-img {
+  position: absolute; left: -8px; bottom: -6px;
+  width: 38px; height: 38px; object-fit: contain;
+  filter: drop-shadow(0 3px 5px rgba(20, 24, 36, .22));
+}
+.wd-pet-img {
+  position: absolute; right: -10px; bottom: -6px;
+  width: 46px; height: 46px; object-fit: contain;
+  filter: drop-shadow(0 3px 5px rgba(20, 24, 36, .22));
+}
+.wd-who { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.wd-name { font-size: 16px; font-weight: 800; color: var(--text); }
+.wd-gear { font-size: 12px; font-weight: 600; color: var(--quiet); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wd-reward { margin-top: 4px; font-size: 12px; font-weight: 700; color: var(--primary-ink); }
+.wd-next-reward {
+  display: flex; align-items: center; gap: 8px;
+  padding: 9px 12px;
+  border-radius: 14px;
+  background: var(--amber-soft);
+  color: var(--amber-ink);
+  font-size: 12.5px; font-weight: 700; line-height: 1.4;
+}
+.wd-next-reward.is-all { background: var(--mint-soft); color: var(--mint-ink); }
+.wd-gift { font-size: 20px; line-height: 1; }
+.wd-next-main { flex: 1; min-width: 0; }
+.wd-next-cond { font-weight: 600; opacity: .92; }
+.wd-lock-info { padding: 12px 14px; border-radius: 16px; background: var(--fill); border: 1px solid var(--line); }
+.wd-lock-title { font-size: 13.5px; font-weight: 700; color: var(--text); line-height: 1.4; }
+.wd-lock-title b { color: var(--primary-ink); }
+.wd-lock-bar { height: 8px; margin-top: 8px; }
+.wd-lock-progress { margin-top: 6px; font-size: 12px; font-weight: 600; color: var(--quiet); }
+.wd-lock-progress b { color: var(--text); font-weight: 800; }
+.wd-lock-soon { margin-top: 6px; font-size: 11.5px; font-weight: 600; color: var(--quiet); line-height: 1.45; }
+.wd-tabs {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px;
+  padding: 4px;
+  border-radius: 18px;
+  background: var(--fill);
+  border: 1px solid var(--line);
+}
+.wd-tab {
+  min-height: 44px; padding: 0 4px;
+  border-radius: 14px;
+  font-size: 12.5px; font-weight: 800; letter-spacing: -.02em;
+  color: var(--quiet);
+  white-space: nowrap;
+  text-align: center;
+}
+.wd-tab.is-active { background: var(--card); color: var(--primary-ink); box-shadow: var(--shadow-sm); }
+@media (prefers-color-scheme: dark) { .wd-tab.is-active { background: var(--primary-soft); } }
+.wd-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+@media (min-width: 480px) { .wd-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.wd-item {
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  padding: 8px 4px 7px;
+  border-radius: 18px;
+  background: var(--fill-2);
+  border: 1.5px solid var(--line);
+  text-align: center;
+  min-height: 112px;
+}
+.wd-item.is-on { border-color: var(--primary); background: var(--primary-soft); box-shadow: 0 6px 14px var(--primary-shadow); }
+.wd-thumb {
+  position: relative; flex: none;
+  display: flex; align-items: center; justify-content: center;
+  width: 64px; height: 64px;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #FAF5EC;
+}
+.wd-thumb-char img, .wd-thumb-outfit img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.wd-thumb-item { background: transparent; }
+.wd-thumb-item img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.wd-thumb.is-locked img { filter: grayscale(.55) opacity(.55); }
+.wd-thumb.is-soon .wd-emoji { opacity: .5; filter: grayscale(.4); }
+.wd-emoji { font-size: 30px; line-height: 1; }
+.wd-badge {
+  position: absolute; right: 2px; top: 2px;
+  display: inline-flex; align-items: center; justify-content: center;
+  height: 20px; padding: 0 5px;
+  border-radius: 8px;
+  font-size: 10px; font-weight: 800; letter-spacing: -.02em;
+}
+.wd-badge-lock { background: var(--card); box-shadow: var(--shadow-sm); font-size: 11px; padding: 0 4px; }
+.wd-badge-soon { right: 0; top: 0; border-radius: 0 0 0 10px; background: var(--fill); color: var(--quiet); padding: 0 6px; }
+.wd-item-name {
+  font-size: 11.5px; font-weight: 800; color: var(--text); line-height: 1.3; letter-spacing: -.02em;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  min-height: 2.6em;
+}
+.wd-item-state { font-size: 10.5px; font-weight: 700; color: var(--quiet); line-height: 1.3; }
+.wd-item.is-on .wd-item-state { color: var(--primary-ink); }
+.wd-tip { font-size: 11.5px; font-weight: 600; color: var(--quiet); text-align: center; }
+@media (prefers-color-scheme: dark) {
+  .wd-preview { background: linear-gradient(135deg, rgba(99, 102, 241, .26) 0%, rgba(52, 211, 153, .14) 100%); }
+  .wd-char-img { border-color: rgba(255, 255, 255, .85); }
+}
+
+.picker-overlay { align-items: center; padding-top: calc(16px + env(safe-area-inset-top)); }
+.picker-sheet { max-width: 560px; }
+.pick-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+@media (min-width: 520px) { .pick-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+.pick-item {
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  padding: 8px 6px 8px;
+  border-radius: 20px;
+  background: var(--fill-2);
+  border: 2px solid var(--line);
+}
+@media (hover: hover) { .pick-item:hover { border-color: var(--primary); } }
+.pick-face {
+  display: block; width: 100%; max-width: 104px; aspect-ratio: 1 / 1;
+  border-radius: 20px; overflow: hidden;
+  background: #FAF5EC;
+}
+.pick-face img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.pick-name { font-size: 13px; font-weight: 800; color: var(--text); }
+
+/* ---------- 어디서나 1탭 옷장 FAB ---------- */
+.wardrobe-fab {
+  position: fixed;
+  right: 14px;
+  bottom: calc(96px + env(safe-area-inset-bottom));
+  z-index: 39;
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 58px; height: 58px;
+  padding: 3px;
+  border-radius: 50%;
+  background: var(--card);
+  border: 2px solid var(--primary);
+  box-shadow: 0 10px 24px rgba(79, 70, 229, .32), var(--shadow-sm);
+}
+.fab-face { display: block; width: 100%; height: 100%; border-radius: 50%; overflow: hidden; background: #FAF5EC; }
+.fab-face img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.wardrobe-fab::after {
+  content: "옷장";
+  position: absolute; left: 50%; bottom: -13px;
+  transform: translateX(-50%);
+  padding: 1px 6px;
+  border-radius: var(--r-pill);
+  background: var(--card);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-sm);
+  font-size: 9.5px; font-weight: 800; line-height: 1.4; letter-spacing: -.01em;
+  color: var(--primary-ink);
+  white-space: nowrap;
+}
+@media (min-width: 900px) {
+  .wardrobe-fab { right: max(16px, calc((100vw - 1040px) / 2 + 8px)); bottom: 104px; }
+}

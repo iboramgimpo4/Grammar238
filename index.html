@@ -240,9 +240,13 @@
 <!-- ============================== 강의 상세 / 플레이어 (전체 화면) ============================== -->
 <div class="overlay-player" id="playerOverlay" hidden>
   <div class="player-wrap" role="dialog" aria-modal="true" aria-labelledby="playerTitle">
-    <header class="player-top">
+    <header class="player-top player-top-buddy" id="playerTopBar">
       <button type="button" class="icon-btn" id="playerClose" aria-label="강의 닫기"><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"></use></svg></button>
-      <span class="player-top-label" id="playerTop"></span>
+      <button type="button" class="buddy-ava" id="playerBuddyAva" data-action="wardrobe-open" aria-label="꾸미기 옷장 열기"></button>
+      <div class="buddy-say" role="status" aria-live="polite">
+        <p class="buddy-text" id="playerBuddyText"></p>
+        <p class="buddy-sub" id="playerTop"></p>
+      </div>
       <button type="button" class="icon-btn" id="playerBmTop" aria-label="북마크" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-bookmark"></use></svg></button>
     </header>
 
@@ -368,9 +372,13 @@
 <!-- ============================== 오답 리벤지 (전체 화면) ============================== -->
 <div class="overlay-game" id="revengeOverlay" hidden>
   <div class="game-wrap" role="dialog" aria-modal="true" aria-labelledby="revengeTopLabel">
-    <header class="player-top">
+    <header class="player-top player-top-buddy" id="revengeTopBar">
       <button type="button" class="icon-btn" id="revengeClose" aria-label="오답 리벤지 닫기"><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"></use></svg></button>
-      <span class="player-top-label" id="revengeTopLabel">⚔️ 오답 리벤지</span>
+      <span class="buddy-ava buddy-static" id="revengeBuddyAva" aria-hidden="true"></span>
+      <div class="buddy-say" role="status" aria-live="polite">
+        <p class="buddy-text" id="revengeBuddyText"></p>
+        <p class="buddy-sub" id="revengeTopLabel">⚔️ 오답 리벤지</p>
+      </div>
       <span class="game-top-count" id="revengeCount"></span>
     </header>
     <div id="revengeBody"></div>
@@ -380,9 +388,13 @@
 <!-- ============================== 1분 어순 타임어택 (전체 화면) ============================== -->
 <div class="overlay-game" id="taOverlay" hidden>
   <div class="game-wrap" role="dialog" aria-modal="true" aria-labelledby="taTopLabel">
-    <header class="player-top">
+    <header class="player-top player-top-buddy" id="taTopBar">
       <button type="button" class="icon-btn" id="taClose" aria-label="타임어택 닫기"><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"></use></svg></button>
-      <span class="player-top-label" id="taTopLabel">⏱️ 1분 어순 타임어택</span>
+      <span class="buddy-ava buddy-static" id="taBuddyAva" aria-hidden="true"></span>
+      <div class="buddy-say" role="status" aria-live="polite">
+        <p class="buddy-text" id="taBuddyText"></p>
+        <p class="buddy-sub" id="taTopLabel">⏱️ 1분 어순 타임어택</p>
+      </div>
       <span class="game-top-ghost" aria-hidden="true"></span>
     </header>
     <div id="taBody"></div>
@@ -392,19 +404,52 @@
 <!-- ============================== 단원 보스 퀴즈 (전체 화면) ============================== -->
 <div class="overlay-game" id="bossOverlay" hidden>
   <div class="game-wrap" role="dialog" aria-modal="true" aria-labelledby="bossTopLabel">
-    <header class="player-top">
+    <header class="player-top player-top-buddy" id="bossTopBar">
       <button type="button" class="icon-btn" id="bossClose" aria-label="단원 보스 닫기"><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"></use></svg></button>
-      <span class="player-top-label" id="bossTopLabel">👑 단원 마스터 도전</span>
+      <span class="buddy-ava buddy-static" id="bossBuddyAva" aria-hidden="true"></span>
+      <div class="buddy-say" role="status" aria-live="polite">
+        <p class="buddy-text" id="bossBuddyText"></p>
+        <p class="buddy-sub" id="bossTopLabel">👑 단원 마스터 도전</p>
+      </div>
       <span class="game-top-count" id="bossCount"></span>
     </header>
     <div id="bossBody"></div>
   </div>
 </div>
 
+<!-- ============================== 꾸미기 옷장 (어디서나 1탭) ============================== -->
+<div class="overlay overlay-top" id="wardrobeOverlay" hidden>
+  <div class="sheet wardrobe-sheet" role="dialog" aria-modal="true" aria-labelledby="wardrobeTitle">
+    <div class="sheet-head">
+      <h2 id="wardrobeTitle">🧸 꾸미기 옷장</h2>
+      <button type="button" class="icon-btn" data-action="wardrobe-close" aria-label="옷장 닫기"><svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg></button>
+    </div>
+    <div id="wardrobeBody"></div>
+  </div>
+</div>
+
+<!-- ============================== 첫 실행 캐릭터 선택 ============================== -->
+<div class="overlay overlay-top picker-overlay" id="avatarPickOverlay" hidden>
+  <div class="sheet picker-sheet" role="dialog" aria-modal="true" aria-labelledby="pickTitle">
+    <div class="sheet-head">
+      <h2 id="pickTitle">함께 공부할 친구를 골라 주세요!</h2>
+    </div>
+    <p class="sheet-text">내 캐릭터가 홈 · 길 · 공부 화면에 계속 함께해요. 강을 완료하고 옷 · 가방 · 펫을 모아 꾸며 보세요. 언제든 옷장에서 바꿀 수 있어요.</p>
+    <div class="pick-grid" id="pickerGrid"></div>
+    <div class="sheet-actions">
+      <button type="button" class="btn btn-fill" data-action="pick-later">나중에 고르기</button>
+    </div>
+  </div>
+</div>
+
+<!-- 꾸미기 옷장 1탭 진입 버튼 (모든 화면 공통) -->
+<button type="button" class="wardrobe-fab" id="wardrobeFab" data-action="wardrobe-open" aria-label="꾸미기 옷장 열기"><span class="fab-face" id="fabFace"></span></button>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="data.js"></script>
 <script src="study_data.js"></script>
+<script src="avatar_data.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

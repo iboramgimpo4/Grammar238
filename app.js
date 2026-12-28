@@ -23,6 +23,12 @@
  *           ── 길(로드맵) 뷰 · 단원 보스 (2026-12-27 추가) ──
  *           curriculum_view  커리큘럼 보기 방식 ('map' | 'list' — 기본값 'map')
  *           boss_{unitId}    단원 보스 최고 기록 JSON { done, best, total, at }
+ *           ── 캐릭터 동행 · 꾸미기 옷장 · 보상 (2026-12-28 추가) ──
+ *           avatar_id        고른 기본 캐릭터 id (b1~b5 · g1~g5). 없으면 첫 실행 선택 모달
+ *           avatar_outfit    입고 있는 의상 id (기본 'base')
+ *           avatar_bag       장착한 가방 id (bag_1~bag_6 · 없으면 미장착)
+ *           avatar_pet       장착한 펫 id (pet_1~pet_6 · 없으면 미장착)
+ *           avatar_unlocked  조건을 채워 해금된 아이템 id 목록 JSON 배열 (예: ["school_v","bag_1"])
  *         페이지를 열 때 저장값을 덮어쓰지 않는다(쓰기는 사용자가 누르거나 입력할 때만).
  *         브라우저 기본 대화상자(경고·확인·입력창)는 쓰지 않고, 확인이 필요한 단계는 모두 페이지 안 시트로 처리한다. */
 (function () {
@@ -49,6 +55,9 @@
   var MAP_POS = ['l', 'c', 'r', 'c'];
   var BOSS_MAX = 15;
   var BOSS_PASS_RATE = 0.8;
+  /* 꾸미기 캐릭터 데이터(avatar_data.js) · 자산은 모두 assets/avatar/ 로컬 WebP */
+  var AV = window.AVATAR_DATA || { basePath: 'assets/avatar/', defaultChar: 'g1', characters: [], outfits: [], bags: [], pets: [] };
+  var AVA_BASE = AV.basePath || 'assets/avatar/';
 
   var byCode = Object.create(null);
   var orderIndex = Object.create(null);
@@ -69,7 +78,10 @@
     playerCode: null,
     step: 'video',
     lockCode: null,
-    lastFocus: null
+    lastFocus: null,
+    wdTab: 'char',
+    wdLock: null,
+    wdFocus: null
   };
 
   /* ------------------------------------------------------------ 유틸 */
@@ -341,6 +353,7 @@
     var starsNow = computeStars();
     var sfxOn = !isSfxMuted();
     $('heroBlock').innerHTML =
+      homeStageHTML() +
       '<div class="hero-banner">' +
         '<div class="hero-copy">' +
           '<div class="hero-topbar">' +
@@ -606,10 +619,12 @@
       stars = starHTML(l.code) || '<span class="map-done-word">완료</span>';
     }
     var stateLabel = st === 'done' ? '수강 완료' : (st === 'here' ? '지금 여기' : (st === 'locked' ? '잠김' : '아직 안 들음'));
-    return '<div class="map-row pos-' + pos + '">' +
-      '<div class="map-item">' +
+    var hereAva = st === 'here' ? mapHereAvaHTML(pos) : '';
+    return '<div class="map-row pos-' + pos + (st === 'here' ? ' is-here-row' : '') + '">' +
+      '<div class="map-item' + (st === 'here' ? ' is-here-item' : '') + '">' +
         '<div class="map-node-box">' + bubble +
           '<button type="button" class="map-node is-' + st + '" data-action="map-node" data-code="' + esc(l.code) + '" aria-label="' + esc(l.code + ' ' + l.title + ' · ' + stateLabel) + '">' + inner + '</button>' +
+          hereAva +
         '</div>' +
         '<div class="map-stars">' + stars + '</div>' +
         '<div class="map-node-title">' + esc(l.title) + '</div>' +
@@ -830,17 +845,18 @@
     renderProgress();
     syncUnlockUI();
     syncSfxUI();
+    syncAvatarChrome();
   }
 
   /* ------------------------------------------------------------ 토스트 · 포커스 */
   var toastTimer = null;
-  function toast(msg) {
+  function toast(msg, ms) {
     var el = $('toast');
     el.textContent = msg;
     el.classList.toggle('toast-player', !$('playerOverlay').hidden || !$('revengeOverlay').hidden || !$('taOverlay').hidden || !$('bossOverlay').hidden);
     el.classList.add('show');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2200);
+    toastTimer = setTimeout(function () { el.classList.remove('show'); }, ms || 2200);
   }
 
   function focusEl(el) {
@@ -860,10 +876,13 @@
 
   /* ------------------------------------------------------------ 오버레이 관리 */
   var OVERLAYS = ['playerOverlay', 'revengeOverlay', 'taOverlay', 'bossOverlay', 'lockOverlay', 'resetOverlay'];
+  /* 풀 플레이어·게임(60~65) 위에 뜨는 시트: 첫 실행 캐릭터 선택 · 꾸미기 옷장 (80) */
+  var TOP_LAYERS = ['avatarPickOverlay', 'wardrobeOverlay'];
 
   function updateScrollLock() {
     var open = false;
-    OVERLAYS.forEach(function (id) { if (!$(id).hidden) open = true; });
+    OVERLAYS.forEach(function (id) { if ($(id) && !$(id).hidden) open = true; });
+    TOP_LAYERS.forEach(function (id) { if ($(id) && !$(id).hidden) open = true; });
     document.documentElement.classList.toggle('no-scroll', open);
   }
 
@@ -888,6 +907,9 @@
   }
 
   function activeOverlay() {
+    for (var t = 0; t < TOP_LAYERS.length; t++) {
+      if ($(TOP_LAYERS[t]) && !$(TOP_LAYERS[t]).hidden) return $(TOP_LAYERS[t]);
+    }
     for (var i = 0; i < OVERLAYS.length; i++) {
       if (!$(OVERLAYS[i]).hidden) return $(OVERLAYS[i]);
     }
@@ -984,6 +1006,7 @@
     fillPlayer(l);
     renderStepBar();
     renderStepPanels();
+    buddyIdle('player', 'video');
     renderAll();
     focusEl($('playerClose'));
   }
@@ -1191,6 +1214,7 @@
     else if (prev === 'video') stopVideo();
     renderStepBar();
     renderStepPanels();
+    buddyIdle('player', step);
     if (!opts.keepScroll) scrollPlayerTop();
   }
 
@@ -1428,10 +1452,14 @@
       noteSetMsg('correct', '모든 빈칸을 맞혔어요! 노트 학습을 마쳤어요.');
       checkAllStagesDone(code);
       renderStepBar();
+      buddyReact('player', 'done');
+      refreshAvatarUnlocks({});
     } else if (s.wrong) {
       noteSetMsg('wrong', s.wrong + '개 빈칸이 아직 비었거나 달라요. 고쳐서 다시 채점해 보세요.');
+      buddyReact('player', 'oops');
     } else {
       noteSetMsg('info', '정답을 확인한 빈칸이 있어요. 다시 풀기를 누르고 직접 써 보면 완료로 기록돼요.');
+      buddyReact('player', 'shown');
     }
   }
 
@@ -1449,6 +1477,7 @@
     if (!any) return;
     syncNoteDom();
     noteSetMsg('info', '정답을 빈칸에 채워 넣었어요. 직접 써 보려면 다시 풀기를 눌러 주세요.');
+    buddyReact('player', 'shown');
   }
 
   function noteReset() {
@@ -1460,6 +1489,7 @@
     st.msgKind = '';
     syncNoteDom();
     syncNoteBanner();
+    buddyIdle('player', 'note');
   }
 
   /* ------------------------------------------------------------ 어순 10 (터치 배열) */
@@ -1656,6 +1686,7 @@
       if (o.combo > o.maxCombo) o.maxCombo = o.combo;
       removeWrong('order', o.code, o.idx);
       sfx(o.combo >= 2 ? 'combo' : 'correct');
+      if (o.combo >= 2) buddyReact('player', 'combo', o.combo); else buddyReact('player', 'correct');
     } else {
       q.status = 'wrong';
       q.canReveal = true;
@@ -1663,6 +1694,7 @@
       o.combo = 0;
       addWrong('order', o.code, o.idx);
       sfx('wrong');
+      buddyReact('player', 'oops');
     }
     renderOrderPanel(byCode[o.code]);
   }
@@ -1679,6 +1711,7 @@
       addWrong('order', o.code, o.idx);
     }
     sfx('pass');
+    buddyReact('player', 'shown');
     renderOrderPanel(byCode[orderState.code]);
   }
 
@@ -1689,6 +1722,7 @@
     if (o.idx >= o.qs.length - 1) { finishOrder(); return; }
     o.idx += 1;
     renderOrderPanel(byCode[o.code]);
+    buddyIdle('player', 'order');
     scrollPlayerTop();
   }
 
@@ -1709,6 +1743,7 @@
     sfx('complete');
     recordActivity();
     checkAllStagesDone(code);
+    buddyReact('player', 'done');
     renderStepBar();
     renderOrderPanel(byCode[code]);
     scrollPlayerTop();
@@ -1717,6 +1752,7 @@
   function onOrderRestart() {
     if (!orderState) return;
     orderState = buildOrderState(orderState.code);
+    buddyIdle('player', 'order');
     renderOrderPanel(byCode[orderState.code]);
     scrollPlayerTop();
   }
@@ -1847,6 +1883,7 @@
       if (qz.review.picked[qi] != null) return;
       qz.review.picked[qi] = opt;
       sfx(opt === s.quiz[qi].answer ? 'correct' : 'wrong');
+      buddyReact('player', opt === s.quiz[qi].answer ? 'correct' : 'oops');
       renderQuizPanel(byCode[qz.code]);
       return;
     }
@@ -1859,11 +1896,13 @@
       qz.shake = false;
       removeWrong('quiz', qz.code, qz.idx);
       sfx(qz.combo >= 2 ? 'combo' : 'correct');
+      if (qz.combo >= 2) buddyReact('player', 'combo', qz.combo); else buddyReact('player', 'correct');
     } else {
       qz.combo = 0;
       qz.shake = true;
       addWrong('quiz', qz.code, qz.idx);
       sfx('wrong');
+      buddyReact('player', 'oops');
     }
     renderQuizPanel(byCode[qz.code]);
   }
@@ -1875,6 +1914,7 @@
     if (qz.review) {
       if (qz.review.pos >= qz.review.list.length - 1) { qz.review = null; qz.view = 'summary'; }
       else qz.review.pos += 1;
+      buddyIdle('player', 'quiz');
       renderQuizPanel(byCode[qz.code]);
       scrollPlayerTop();
       return;
@@ -1882,6 +1922,7 @@
     if (qz.picked[qz.idx] < 0) return;
     if (qz.idx >= s.quiz.length - 1) { finishQuiz(); return; }
     qz.idx += 1;
+    buddyIdle('player', 'quiz');
     renderQuizPanel(byCode[qz.code]);
     scrollPlayerTop();
   }
@@ -1910,6 +1951,7 @@
     sfx('complete');
     recordActivity();
     checkAllStagesDone(code);
+    buddyReact('player', 'done');
     renderStepBar();
     renderQuizPanel(byCode[code]);
     scrollPlayerTop();
@@ -1920,6 +1962,7 @@
     if (!qz || !qz.wrong.length) return;
     qz.review = { list: qz.wrong.slice(), pos: 0, picked: {} };
     qz.view = 'quiz';
+    buddyIdle('player', 'quiz');
     renderQuizPanel(byCode[qz.code]);
     scrollPlayerTop();
   }
@@ -1927,6 +1970,7 @@
   function onQuizRestart() {
     if (!quizState) return;
     quizState = buildQuizState(quizState.code);
+    buddyIdle('player', 'quiz');
     renderQuizPanel(byCode[quizState.code]);
     scrollPlayerTop();
   }
@@ -1965,6 +2009,7 @@
       changed = true;
     }
     /* 스트릭이 이미 오늘 기록됐어도 별점·오답 카드가 바로 갱신되도록 항상 다시 그린다 */
+    refreshAvatarUnlocks({});
     renderAll();
     return changed;
   }
@@ -2238,6 +2283,7 @@
     state.lastFocus = document.activeElement;
     showOverlay('revengeOverlay');
     renderRevenge();
+    buddyIdle('revenge', 'revenge');
     focusEl($('revengeClose'));
   }
 
@@ -2427,10 +2473,12 @@
       rs.solved += 1;
       removeWrong('order', cur.item.code, cur.item.idx);
       sfx('correct');
+      buddyReact('revenge', 'correct');
       renderAll();
     } else {
       cur.status = 'wrong';
       sfx('wrong');
+      buddyReact('revenge', 'oops');
     }
     renderRevenge();
   }
@@ -2446,9 +2494,11 @@
       rs.solved += 1;
       removeWrong('quiz', cur.item.code, cur.item.idx);
       sfx('correct');
+      buddyReact('revenge', 'correct');
       renderAll();
     } else {
       sfx('wrong');
+      buddyReact('revenge', 'oops');
     }
     renderRevenge();
   }
@@ -2462,6 +2512,7 @@
     if (rs.pos >= rs.items.length) {
       rs.view = 'clear';
       sfx('complete');
+      buddyReact('revenge', 'done');
       renderRevenge();
       scrollGameTop('revengeOverlay');
       return;
@@ -2470,10 +2521,12 @@
     if (!rs.cur) {
       rs.view = 'clear';
       sfx('complete');
+      buddyReact('revenge', 'done');
       renderRevenge();
       scrollGameTop('revengeOverlay');
       return;
     }
+    buddyIdle('revenge', 'revenge');
     renderRevenge();
     scrollGameTop('revengeOverlay');
   }
@@ -2524,6 +2577,7 @@
     taState.deadline = Date.now() + TA_DURATION_MS;
     taState.timeLeft = TA_DURATION_MS;
     taNextQuestion();
+    buddyIdle('ta', 'ta');
     taTimerId = setInterval(taTick, 100);
     focusEl($('taClose'));
   }
@@ -2596,6 +2650,7 @@
       ts.flash = { pts: pts, sec: extraSec };
       sfx(ts.combo >= 2 ? 'combo' : 'correct');
       if (extraSec) sfx('bonus');
+      if (ts.combo >= 2) buddyReact('ta', 'combo', ts.combo); else buddyReact('ta', 'correct');
       if (Date.now() >= ts.deadline) { finishTimeattack(); return; }
       taNextQuestion();
     } else {
@@ -2604,6 +2659,7 @@
       ts.combo = 0;
       ts.flash = null;
       sfx('wrong');
+      buddyReact('ta', 'oops');
       renderTa();
     }
   }
@@ -2614,6 +2670,7 @@
     ts.combo = 0;
     ts.flash = null;
     sfx('pass');
+    buddyReact('ta', 'pass');
     if (Date.now() >= ts.deadline) { finishTimeattack(); return; }
     taNextQuestion();
   }
@@ -2698,6 +2755,7 @@
     if (ts.newBestCombo) lsSet('ta_best_combo', String(ts.maxCombo));
     ts.flash = null;
     sfx('complete');
+    buddyReact('ta', 'done');
     if (ts.correct > 0) recordActivity();
     renderTa();
     scrollGameTop('taOverlay');
@@ -2762,6 +2820,7 @@
     loadBossItem();
     showOverlay('bossOverlay');
     renderBoss();
+    buddyIdle('boss', 'boss');
     scrollGameTop('bossOverlay');
     focusEl($('bossClose'));
   }
@@ -2939,12 +2998,14 @@
       bs.results.push(true);
       removeWrong('quiz', it.code, it.idx);
       sfx(bs.combo >= 2 ? 'combo' : 'correct');
+      if (bs.combo >= 2) buddyReact('boss', 'combo', bs.combo); else buddyReact('boss', 'correct');
     } else {
       bs.combo = 0;
       bs.shake = true;
       bs.results.push(false);
       addWrong('quiz', it.code, it.idx);
       sfx('wrong');
+      buddyReact('boss', 'oops');
     }
     renderBoss();
   }
@@ -2988,6 +3049,7 @@
       bs.results.push(true);
       removeWrong('order', it.code, it.idx);
       sfx(bs.combo >= 2 ? 'combo' : 'correct');
+      if (bs.combo >= 2) buddyReact('boss', 'combo', bs.combo); else buddyReact('boss', 'correct');
     } else {
       bs.orderStatus = 'wrong';
       bs.combo = 0;
@@ -2995,6 +3057,7 @@
       bs.results.push(false);
       addWrong('order', it.code, it.idx);
       sfx('wrong');
+      buddyReact('boss', 'oops');
     }
     renderBoss();
   }
@@ -3009,6 +3072,7 @@
     if (bs.pos >= bs.items.length - 1) { finishBoss(); return; }
     bs.pos += 1;
     loadBossItem();
+    buddyIdle('boss', 'boss');
     renderBoss();
     scrollGameTop('bossOverlay');
   }
@@ -3031,6 +3095,7 @@
     bs.justEarned = pass && !prev.done;
     bs.view = 'result';
     sfx(pass ? 'complete' : 'pass');
+    buddyReact('boss', pass ? 'done' : 'pass');
     if (bs.score > 0) recordActivity(); else renderAll();
     renderBoss();
     scrollGameTop('bossOverlay');
@@ -3052,6 +3117,494 @@
     updateScrollLock();
     renderAll();
     restoreFocus();
+  }
+
+  /* ============================================================ 꾸미기 캐릭터 · 상시 동행 · 옷장 · 보상 상자 (2026-12-28) */
+
+  /* ---------- 데이터 조회 · 장착 상태 ---------- */
+  function avChar(id) {
+    for (var i = 0; i < AV.characters.length; i++) if (AV.characters[i].id === id) return AV.characters[i];
+    return null;
+  }
+  function avOutfit(id) {
+    for (var i = 0; i < AV.outfits.length; i++) if (AV.outfits[i].id === id) return AV.outfits[i];
+    return null;
+  }
+  function avBag(id) {
+    for (var i = 0; i < AV.bags.length; i++) if (AV.bags[i].id === id) return AV.bags[i];
+    return null;
+  }
+  function avPet(id) {
+    for (var i = 0; i < AV.pets.length; i++) if (AV.pets[i].id === id) return AV.pets[i];
+    return null;
+  }
+  function avDefaultChar() {
+    return avChar(AV.defaultChar) ? AV.defaultChar : (AV.characters[0] ? AV.characters[0].id : 'g1');
+  }
+  function getAvatarId() {
+    var id = lsGet('avatar_id');
+    return (id && avChar(id)) ? id : null;
+  }
+  function hasPickedAvatar() { return !!getAvatarId(); }
+  function currentChar() { return avChar(getAvatarId()) || avChar(avDefaultChar()) || { id: 'g1', name: '여1' }; }
+  function outfitHasArt(o, charId) { return !!(o && o.art && o.art.indexOf(charId) !== -1); }
+  function getEquippedOutfitId(charId) {
+    var oid = lsGet('avatar_outfit') || 'base';
+    if (oid === 'base') return 'base';
+    var o = avOutfit(oid);
+    if (!o || !isAvatarUnlocked(oid) || !outfitHasArt(o, charId)) return 'base';
+    return oid;
+  }
+  function getEquippedBagId() {
+    var id = lsGet('avatar_bag');
+    return (id && avBag(id) && isAvatarUnlocked(id)) ? id : '';
+  }
+  function getEquippedPetId() {
+    var id = lsGet('avatar_pet');
+    return (id && avPet(id) && isAvatarUnlocked(id)) ? id : '';
+  }
+  function charImgFile(charId, outfitId) {
+    if (!outfitId || outfitId === 'base') return charId + '_base.webp';
+    return charId + '_' + outfitId + '.webp';
+  }
+  function charImgSrc(charId, outfitId) { return AVA_BASE + charImgFile(charId, outfitId); }
+  function itemImgSrc(item) { return (item && item.file) ? (AVA_BASE + item.file) : ''; }
+
+  /* ---------- 해금 조건 · 보상 상자 ---------- */
+  function completedLessonCount() {
+    var n = 0;
+    LESSONS.forEach(function (l) { if (isLessonComplete(l)) n++; });
+    return n;
+  }
+  function streakDaysStored() {
+    var n = parseInt(lsGet('streak_days') || '0', 10);
+    return (isFinite(n) && n > 0) ? n : 0;
+  }
+  function avatarCondValue(type) {
+    if (type === 'stars') return computeStars().earned;
+    if (type === 'done') return completedLessonCount();
+    if (type === 'boss') return countBossDone();
+    if (type === 'streak') return streakDaysStored();
+    if (type === 'ta') return taBest().score;
+    return 0;
+  }
+  function avatarCondMet(cond) { return !!cond && avatarCondValue(cond.type) >= cond.target; }
+  function readAvatarUnlocked() {
+    var raw = lsGet('avatar_unlocked');
+    if (!raw) return [];
+    try {
+      var a = JSON.parse(raw);
+      if (Array.isArray(a)) return a.filter(function (v) { return typeof v === 'string'; });
+    } catch (e) {}
+    return [];
+  }
+  function writeAvatarUnlocked(arr) { lsSet('avatar_unlocked', JSON.stringify(arr)); }
+  function avatarAllItems() {
+    var out = [];
+    AV.outfits.forEach(function (o) {
+      if (o.free || !o.cond) return;
+      out.push({ id: o.id, kind: 'outfit', name: o.name, emoji: o.emoji || '👗', cond: o.cond });
+    });
+    AV.bags.forEach(function (b) {
+      out.push({ id: b.id, kind: 'bag', name: b.name, emoji: b.emoji || '🎒', cond: b.cond });
+    });
+    AV.pets.forEach(function (p) {
+      out.push({ id: p.id, kind: 'pet', name: p.name, emoji: p.emoji || '🐾', cond: p.cond });
+    });
+    return out;
+  }
+  function findAvatarItem(id) {
+    var list = avatarAllItems();
+    for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
+    return null;
+  }
+  function isAvatarUnlocked(id) {
+    if (id === 'base') return true;
+    var it = findAvatarItem(id);
+    if (!it) return false;
+    if (avatarCondMet(it.cond)) return true;
+    return readAvatarUnlocked().indexOf(id) !== -1;
+  }
+  /* 조건을 이미 채운 아이템을 avatar_unlocked에 저장하고 새 해금 토스트를 띄운다.
+     (기존 진도가 있는 사용자도 처음 열 때 즉시 해금 · 완료 시 보상 루프) */
+  function refreshAvatarUnlocks(opts) {
+    opts = opts || {};
+    var saved = readAvatarUnlocked();
+    var added = [];
+    avatarAllItems().forEach(function (it) {
+      if (saved.indexOf(it.id) === -1 && avatarCondMet(it.cond)) { saved.push(it.id); added.push(it); }
+    });
+    if (!added.length) return added;
+    writeAvatarUnlocked(saved);
+    if (opts.toast !== false) {
+      var names = added.slice(0, 2).map(function (a) { return a.emoji + ' ' + a.name; }).join(', ');
+      var msg = '🎁 새 아이템 ' + added.length + '개 해금! ' + names + (added.length > 2 ? ' 외' : '') + ' — 옷장에서 확인해 보세요';
+      if (opts.delay) setTimeout(function () { toast(msg, 3800); }, opts.delay);
+      else toast(msg, 3800);
+    }
+    return added;
+  }
+
+  /* ---------- 1) 홈 메인 스테이지 ---------- */
+  function stageSpeechText() {
+    var hl = hereLesson();
+    var streak = currentStreakDays();
+    var main = hl ? ('오늘은 <b>' + esc(hl.code) + '</b>강 도전해 볼까?') : '오늘 배운 걸 복습해 볼까?';
+    if (streak >= 2) main = '🔥 ' + streak + '일 연속! ' + main;
+    return main;
+  }
+  function homeStageHTML() {
+    var c = currentChar();
+    var oid = getEquippedOutfitId(c.id);
+    var o = avOutfit(oid);
+    var bag = avBag(getEquippedBagId());
+    var pet = avPet(getEquippedPetId());
+    var stars = computeStars();
+    var streak = currentStreakDays();
+    var gear = [o ? o.name : '', bag ? bag.name : '', pet ? pet.name : ''].filter(Boolean).join(' · ');
+    return '<section class="avatar-stage" id="homeStage" aria-label="내 캐릭터 스테이지">' +
+      '<div class="stage-left">' +
+        '<button type="button" class="stage-char" data-action="wardrobe-open" aria-label="내 캐릭터 ' + esc(c.name) + (o ? ' · ' + esc(o.name) : '') + ' · 꾸미기 옷장 열기">' +
+          '<img class="stage-img" src="' + charImgSrc(c.id, oid) + '" alt="내 캐릭터 ' + esc(c.name) + '" width="384" height="384">' +
+          (bag ? '<img class="stage-bag" src="' + itemImgSrc(bag) + '" alt="장착한 가방 ' + esc(bag.name) + '" width="256" height="256">' : '') +
+          (pet ? '<img class="stage-pet" src="' + itemImgSrc(pet) + '" alt="장착한 펫 ' + esc(pet.name) + '" width="256" height="256">' : '') +
+        '</button>' +
+      '</div>' +
+      '<div class="stage-right">' +
+        '<div class="stage-bubble">' +
+          '<span class="stage-kicker">' + icon('spark', 'sm fill') + '<span>내 캐릭터 · ' + esc(c.name) + '</span></span>' +
+          '<p class="stage-say" id="stageSay">' + stageSpeechText() + '</p>' +
+          '<p class="stage-meta"><span>🔥 ' + streak + '일 연속</span><span aria-hidden="true">·</span><span>⭐ ' + stars.earned + ' / ' + stars.total + '</span></p>' +
+        '</div>' +
+        '<button type="button" class="stage-wardrobe" data-action="wardrobe-open">👗 옷장에서 꾸미기</button>' +
+        '<p class="stage-gear">' + esc(gear) + '</p>' +
+      '</div>' +
+    '</section>';
+  }
+
+  /* ---------- 2) 길(맵) 뷰 · 지금 여기! 노드 옆의 내 캐릭터 ---------- */
+  function mapHereAvaHTML(pos) {
+    var c = currentChar();
+    var oid = getEquippedOutfitId(c.id);
+    var pet = avPet(getEquippedPetId());
+    var side = pos === 'r' ? ' side-l' : ' side-r';
+    return '<button type="button" class="map-here-ava' + side + '" data-action="wardrobe-open" aria-label="길 위의 내 캐릭터 ' + esc(c.name) + ' · 꾸미기 옷장 열기">' +
+      '<img class="mha-char" src="' + charImgSrc(c.id, oid) + '" alt="" width="384" height="384">' +
+      (pet ? '<img class="mha-pet" src="' + itemImgSrc(pet) + '" alt="" width="256" height="256">' : '') +
+    '</button>';
+  }
+
+  /* ---------- 3) 공부 중 미니 동행 바 (플레이어 · 타임어택 · 보스 · 리벤지 헤더) ---------- */
+  var BUDDY_SCOPES = {
+    player: { bar: 'playerTopBar', ava: 'playerBuddyAva', text: 'playerBuddyText' },
+    ta: { bar: 'taTopBar', ava: 'taBuddyAva', text: 'taBuddyText' },
+    boss: { bar: 'bossTopBar', ava: 'bossBuddyAva', text: 'bossBuddyText' },
+    revenge: { bar: 'revengeTopBar', ava: 'revengeBuddyAva', text: 'revengeBuddyText' }
+  };
+  var BUDDY_MOODS = ['idle', 'correct', 'combo', 'oops', 'shown', 'done'];
+  var BUDDY_IDLE = {
+    video: '영상부터 차근차근 시작해 볼까요?',
+    note: '빈칸을 하나씩 채워 보세요. 내가 옆에 있어요!',
+    order: '단어를 차례대로 눌러 문장을 만들어 봐요!',
+    quiz: '천천히 골라봐요. 정답을 같이 확인해요!',
+    ta: '1분 안에 최대한 많이! 준비됐죠?',
+    boss: '단원 마스터 도전! 같이 힘내 봐요 👑',
+    revenge: '틀린 문제만 다시! 하나씩 정복해 봐요 ⚔️'
+  };
+  var BUDDY_LINES = {
+    correct: ['정답! 정말 잘했어요 ✨', '딩동댕! 최고예요!', '완벽해요, 이 기세로 가요! 💪'],
+    combo: ['{n} 콤보! 불꽃이에요 🔥', '{n} 콤보! 멈출 수 없어요 ✨', '{n} 콤보! 대단해요 🎉'],
+    oops: ['괜찮아요, 다음엔 맞힐 수 있어요!', '틀려도 괜찮아요! 해설을 봐요 💪', '한 번 더 보면 돼요. 힘내요!'],
+    shown: ['정답을 확인했어요. 눈에 익혀 둬요!', '같이 읽어 봐요. 다음엔 혼자서도 돼요!'],
+    done: ['완료! 정말 수고했어요 🎉', '끝까지 해냈어요! 멋져요 ✨'],
+    pass: ['건너뛰었어요. 다음 문제 가 볼까요?', '괜찮아요! 다음 문제로 가요 →']
+  };
+  var buddyTurn = 0;
+  function buddyAvaHTML() {
+    var c = currentChar();
+    var oid = getEquippedOutfitId(c.id);
+    var pet = avPet(getEquippedPetId());
+    return '<span class="buddy-face"><img class="buddy-char" src="' + charImgSrc(c.id, oid) + '" alt="" width="384" height="384"></span>' +
+      (pet ? '<img class="buddy-pet" src="' + itemImgSrc(pet) + '" alt="" width="256" height="256">' : '') +
+      '<span class="buddy-spark" aria-hidden="true">✨</span>';
+  }
+  function syncAvatarChrome() {
+    Object.keys(BUDDY_SCOPES).forEach(function (k) {
+      var el = $(BUDDY_SCOPES[k].ava);
+      if (el) el.innerHTML = buddyAvaHTML();
+    });
+    var fab = $('fabFace');
+    if (fab) {
+      var c = currentChar();
+      fab.innerHTML = '<img src="' + charImgSrc(c.id, getEquippedOutfitId(c.id)) + '" alt="" width="384" height="384">';
+    }
+  }
+  function buddyReactText(kind, n) {
+    var arr = BUDDY_LINES[kind] || BUDDY_LINES.correct;
+    buddyTurn += 1;
+    var t = arr[buddyTurn % arr.length];
+    return String(t).replace('{n}', String(n == null ? '' : n));
+  }
+  /* mood 클래스를 바꾸고 reflow를 강제해 CSS 애니메이션을 매번 처음부터 다시 재생 */
+  function setBuddyMood(scope, mood, text) {
+    var sc = BUDDY_SCOPES[scope];
+    if (!sc) return;
+    var bar = $(sc.bar);
+    if (!bar) return;
+    for (var i = 0; i < BUDDY_MOODS.length; i++) bar.classList.remove('mood-' + BUDDY_MOODS[i]);
+    void bar.offsetWidth;
+    bar.classList.add('mood-' + (mood || 'idle'));
+    if (text != null) {
+      var t = $(sc.text);
+      if (t) t.textContent = text;
+    }
+  }
+  function buddyIdle(scope, key) { setBuddyMood(scope, 'idle', BUDDY_IDLE[key] || BUDDY_IDLE.quiz); }
+  function buddyReact(scope, kind, n) {
+    var mood = kind === 'pass' ? 'shown' : kind;
+    setBuddyMood(scope, mood, buddyReactText(kind, n));
+  }
+
+  /* ---------- 첫 실행 캐릭터 선택 ---------- */
+  function renderPicker() {
+    var grid = $('pickerGrid');
+    if (!grid) return;
+    grid.innerHTML = AV.characters.map(function (c) {
+      return '<button type="button" class="pick-item" data-action="pick-char" data-char="' + esc(c.id) + '">' +
+        '<span class="pick-face"><img src="' + AVA_BASE + esc(c.id) + '_base.webp" alt="" width="384" height="384"></span>' +
+        '<span class="pick-name">' + esc(c.name) + '</span>' +
+      '</button>';
+    }).join('');
+  }
+  function openAvatarPicker() {
+    renderPicker();
+    $('avatarPickOverlay').hidden = false;
+    updateScrollLock();
+    var first = $('pickerGrid').querySelector('.pick-item');
+    if (first) focusEl(first);
+  }
+  function pickCharacter(id, opts) {
+    opts = opts || {};
+    var c = avChar(id);
+    if (!c) return;
+    lsSet('avatar_id', c.id);
+    var ov = $('avatarPickOverlay');
+    if (ov && !ov.hidden) { ov.hidden = true; updateScrollLock(); }
+    /* 고른 캐릭터에 아직 없는 의상을 입고 있었다면 기본 의상으로 */
+    var oid = lsGet('avatar_outfit') || 'base';
+    var o = avOutfit(oid);
+    if (oid !== 'base' && (!o || !outfitHasArt(o, c.id))) lsSet('avatar_outfit', 'base');
+    renderAll();
+    toast(opts.later ? (c.name + ' 친구와 함께 시작해요! 옷장에서 언제든 바꿀 수 있어요') : (c.name + ' 친구 선택! 함께 공부해요 🎉'));
+  }
+
+  /* ---------- 4) 꾸미기 옷장 (어디서나 1탭) ---------- */
+  function wdThumbHTML(cls, imgSrc, emoji, locked, soon) {
+    var inner = imgSrc
+      ? '<img src="' + imgSrc + '" alt="" width="256" height="256">'
+      : '<span class="wd-emoji" aria-hidden="true">' + esc(emoji || '👗') + '</span>';
+    var badge = soon
+      ? '<span class="wd-badge wd-badge-soon">준비 중</span>'
+      : (locked ? '<span class="wd-badge wd-badge-lock" aria-hidden="true">🔒</span>' : '');
+    return '<span class="wd-thumb ' + cls + (locked ? ' is-locked' : '') + (soon ? ' is-soon' : '') + '">' + inner + badge + '</span>';
+  }
+  function wdCharTileHTML(c, on) {
+    return '<button type="button" class="wd-item' + (on ? ' is-on' : '') + '" data-action="wd-char" data-id="' + esc(c.id) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
+      wdThumbHTML('wd-thumb-char', AVA_BASE + esc(c.id) + '_base.webp', '', false, false) +
+      '<span class="wd-item-name">' + esc(c.name) + '</span>' +
+      '<span class="wd-item-state">' + (on ? '함께 공부 중' : '눌러서 선택') + '</span>' +
+    '</button>';
+  }
+  function wdOutfitTileHTML(o, c, oid) {
+    var hasArt = outfitHasArt(o, c.id);
+    var locked = !o.free && !isAvatarUnlocked(o.id);
+    var on = oid === o.id;
+    var soon = !hasArt;
+    var action = locked ? 'wd-lock' : 'wd-outfit';
+    var stateTxt = soon ? '그림 준비 중' : (locked ? o.cond.short : (on ? '입고 있음' : '입어 보기'));
+    return '<button type="button" class="wd-item' + (on ? ' is-on' : '') + (locked ? ' is-locked-item' : '') + (soon ? ' is-soon-item' : '') + '" data-action="' + action + '" data-id="' + esc(o.id) + '"' + (locked ? ' aria-label="' + esc(o.name + ' 잠금 · ' + o.cond.label) + '"' : '') + '>' +
+      wdThumbHTML('wd-thumb-outfit', hasArt ? charImgSrc(c.id, o.id) : '', o.emoji, locked, soon) +
+      '<span class="wd-item-name">' + esc(o.name) + '</span>' +
+      '<span class="wd-item-state">' + esc(stateTxt) + '</span>' +
+    '</button>';
+  }
+  function wdGearTileHTML(it, kind, on) {
+    var locked = !isAvatarUnlocked(it.id);
+    var action = locked ? 'wd-lock' : (kind === 'bag' ? 'wd-bag' : 'wd-pet');
+    var stateTxt = locked ? it.cond.short : (on ? '장착 중 · 눌러서 빼기' : '눌러서 장착');
+    return '<button type="button" class="wd-item' + (on ? ' is-on' : '') + (locked ? ' is-locked-item' : '') + '" data-action="' + action + '" data-id="' + esc(it.id) + '"' + (locked ? ' aria-label="' + esc(it.name + ' 잠금 · ' + it.cond.label) + '"' : '') + '>' +
+      wdThumbHTML('wd-thumb-item', itemImgSrc(it), it.emoji, locked, false) +
+      '<span class="wd-item-name">' + esc(it.name) + '</span>' +
+      '<span class="wd-item-state">' + esc(stateTxt) + '</span>' +
+    '</button>';
+  }
+  function wdLockInfoHTML(id) {
+    var it = findAvatarItem(id);
+    if (!it) return '';
+    var cur = avatarCondValue(it.cond.type);
+    var target = it.cond.target;
+    var shown = Math.min(cur, target);
+    var p = target ? Math.round((shown / target) * 100) : 0;
+    var remain = Math.max(0, target - cur);
+    var soonNote = '';
+    if (it.kind === 'outfit') {
+      var o = avOutfit(id);
+      if (o && !outfitHasArt(o, currentChar().id)) {
+        soonNote = '<p class="wd-lock-soon">이 캐릭터의 의상 그림은 아직 준비 중이에요. 조건을 채워 두면 그림이 들어오는 대로 바로 입을 수 있어요!</p>';
+      }
+    }
+    return '<div class="wd-lock-info" id="wdLockInfo" role="status">' +
+      '<p class="wd-lock-title">🔒 ' + it.emoji + ' ' + esc(it.name) + ' — <b>' + esc(it.cond.label) + ' 시 해금!</b></p>' +
+      '<div class="bar wd-lock-bar" role="progressbar" aria-label="' + esc(it.cond.label) + ' 진행도" aria-valuemin="0" aria-valuemax="' + target + '" aria-valuenow="' + shown + '"><span style="width:' + (shown > 0 ? Math.max(p, 4) : 0) + '%"></span></div>' +
+      '<p class="wd-lock-progress"><b>' + shown + ' / ' + target + '</b> · ' + (remain > 0 ? remain + '개 더 모으면 해금!' : '조건을 채웠어요!') + '</p>' +
+      soonNote +
+    '</div>';
+  }
+  function renderWardrobe() {
+    var body = $('wardrobeBody');
+    if (!body) return;
+    var c = currentChar();
+    var oid = getEquippedOutfitId(c.id);
+    var o = avOutfit(oid);
+    var bag = avBag(getEquippedBagId());
+    var pet = avPet(getEquippedPetId());
+    var all = avatarAllItems();
+    var unlockedN = 0;
+    all.forEach(function (it) { if (isAvatarUnlocked(it.id)) unlockedN++; });
+    var html = '';
+
+    html += '<div class="wd-preview">' +
+      '<div class="wd-stage">' +
+        '<img class="wd-char-img" src="' + charImgSrc(c.id, oid) + '" alt="' + esc(c.name) + ' ' + esc(o ? o.name : '기본 의상') + '" width="384" height="384">' +
+        (bag ? '<img class="wd-bag-img" src="' + itemImgSrc(bag) + '" alt="' + esc(bag.name) + '" width="256" height="256">' : '') +
+        (pet ? '<img class="wd-pet-img" src="' + itemImgSrc(pet) + '" alt="' + esc(pet.name) + '" width="256" height="256">' : '') +
+      '</div>' +
+      '<div class="wd-who">' +
+        '<p class="wd-name">' + esc(c.name) + '</p>' +
+        '<p class="wd-gear">👕 ' + esc(o ? o.name : '기본 의상') + '</p>' +
+        '<p class="wd-gear">' + (bag ? '🎒 ' + esc(bag.name) : '🎒 가방 없음') + '</p>' +
+        '<p class="wd-gear">' + (pet ? '🐾 ' + esc(pet.name) : '🐾 펫 없음') + '</p>' +
+        '<p class="wd-reward">🎁 모은 아이템 <b>' + unlockedN + '</b> / ' + all.length + '</p>' +
+      '</div>' +
+    '</div>';
+
+    /* 다음 보상 상자: 해금 조건에 가장 가까운 아이템 */
+    var bestItem = null, bestRatio = -1, bestCur = 0;
+    all.forEach(function (it) {
+      if (isAvatarUnlocked(it.id)) return;
+      var cur = avatarCondValue(it.cond.type);
+      var r = Math.min(1, cur / it.cond.target);
+      if (r > bestRatio) { bestRatio = r; bestItem = it; bestCur = cur; }
+    });
+    if (bestItem) {
+      html += '<div class="wd-next-reward"><span class="wd-gift" aria-hidden="true">🎁</span><span class="wd-next-main"><b>다음 보상 상자:</b> ' + bestItem.emoji + ' ' + esc(bestItem.name) + ' <span class="wd-next-cond">' + esc(bestItem.cond.label) + ' (' + Math.min(bestCur, bestItem.cond.target) + ' / ' + bestItem.cond.target + ')</span></span></div>';
+    } else {
+      html += '<div class="wd-next-reward is-all"><span class="wd-gift" aria-hidden="true">🏆</span><span class="wd-next-main"><b>모든 아이템을 모았어요!</b> 최고예요 🎉</span></div>';
+    }
+
+    if (state.wdLock) html += wdLockInfoHTML(state.wdLock);
+
+    var tabs = [
+      { id: 'char', label: '🧒 캐릭터' },
+      { id: 'outfit', label: '👕 의상' },
+      { id: 'bag', label: '🎒 가방' },
+      { id: 'pet', label: '🐾 펫' }
+    ];
+    var tab = state.wdTab || 'char';
+    html += '<div class="wd-tabs" role="tablist" aria-label="옷장 분류">' + tabs.map(function (t) {
+      var on = t.id === tab;
+      return '<button type="button" class="wd-tab' + (on ? ' is-active' : '') + '" role="tab" aria-selected="' + (on ? 'true' : 'false') + '" data-action="wd-tab" data-tab="' + t.id + '">' + t.label + '</button>';
+    }).join('') + '</div>';
+
+    var tiles = '';
+    if (tab === 'char') {
+      tiles = AV.characters.map(function (ch) { return wdCharTileHTML(ch, ch.id === c.id); }).join('');
+    } else if (tab === 'outfit') {
+      tiles = AV.outfits.map(function (of) { return wdOutfitTileHTML(of, c, oid); }).join('');
+    } else if (tab === 'bag') {
+      tiles = AV.bags.map(function (b) { return wdGearTileHTML(b, 'bag', bag && bag.id === b.id); }).join('');
+    } else {
+      tiles = AV.pets.map(function (p) { return wdGearTileHTML(p, 'pet', pet && pet.id === p.id); }).join('');
+    }
+    html += '<div class="wd-grid" role="tabpanel">' + tiles + '</div>';
+    html += '<p class="wd-tip">잠긴 아이템을 누르면 해금 조건과 진행도를 볼 수 있어요.</p>';
+    body.innerHTML = html;
+  }
+  function openWardrobe(tab) {
+    if (!hasPickedAvatar()) { openAvatarPicker(); return; }
+    if (tab) state.wdTab = tab;
+    if (!state.wdTab) state.wdTab = 'char';
+    state.wdLock = null;
+    renderWardrobe();
+    var ov = $('wardrobeOverlay');
+    if (ov.hidden) {
+      state.wdFocus = document.activeElement;
+      ov.hidden = false;
+      updateScrollLock();
+    }
+    focusEl(ov.querySelector('.icon-btn'));
+  }
+  function closeWardrobe() {
+    var ov = $('wardrobeOverlay');
+    if (!ov || ov.hidden) return;
+    ov.hidden = true;
+    state.wdLock = null;
+    updateScrollLock();
+    var f = state.wdFocus;
+    state.wdFocus = null;
+    if (f && document.body.contains(f) && f.offsetParent !== null) focusEl(f);
+    else focusEl($('wardrobeFab'));
+  }
+  function wdPickChar(id) {
+    var c = avChar(id);
+    if (!c || getAvatarId() === id) return;
+    lsSet('avatar_id', id);
+    var oid = lsGet('avatar_outfit') || 'base';
+    var o = avOutfit(oid);
+    if (oid !== 'base' && (!o || !outfitHasArt(o, id))) {
+      lsSet('avatar_outfit', 'base');
+      toast(c.name + ' 친구 선택! 이 친구는 아직 그 의상이 없어서 기본 의상으로 바꿨어요');
+    } else {
+      toast(c.name + ' 친구 선택! 오늘도 함께 공부해요 ✨');
+    }
+    state.wdLock = null;
+    renderAll();
+    renderWardrobe();
+  }
+  function wdPickOutfit(id) {
+    var c = currentChar();
+    var o = avOutfit(id);
+    if (!o) return;
+    if ((!o.free && !isAvatarUnlocked(id)) || !outfitHasArt(o, c.id)) { state.wdLock = id; renderWardrobe(); return; }
+    if (getEquippedOutfitId(c.id) === id) return;
+    lsSet('avatar_outfit', id);
+    state.wdLock = null;
+    toast('👕 ' + o.name + ' 갈아입기 완료!');
+    renderAll();
+    renderWardrobe();
+  }
+  function wdToggleGear(id, kind) {
+    var isBag = kind === 'bag';
+    var item = isBag ? avBag(id) : avPet(id);
+    if (!item) return;
+    if (!isAvatarUnlocked(id)) { state.wdLock = id; renderWardrobe(); return; }
+    var cur = isBag ? getEquippedBagId() : getEquippedPetId();
+    if (cur === id) {
+      lsRemove(isBag ? 'avatar_bag' : 'avatar_pet');
+      toast(item.name + (isBag ? ' 가방을 뺐어요' : ' 펫과 잠시 헤어져요'));
+    } else {
+      lsSet(isBag ? 'avatar_bag' : 'avatar_pet', id);
+      toast((isBag ? '🎒 ' : '🐾 ') + item.name + (isBag ? ' 장착!' : ' 등장!'));
+    }
+    state.wdLock = null;
+    renderAll();
+    renderWardrobe();
+  }
+  function wdShowLock(id) {
+    state.wdLock = id;
+    renderWardrobe();
+    var el = $('wdLockInfo');
+    if (el) { try { el.scrollIntoView({ block: 'nearest' }); } catch (e) {} }
   }
 
   /* ------------------------------------------------------------ 진도 초기화 */
@@ -3158,6 +3711,8 @@
 
   function onKeydown(ev) {
     if (ev.key === 'Escape' || ev.key === 'Esc') {
+      if (!$('avatarPickOverlay').hidden) { pickCharacter(avDefaultChar(), { later: true }); ev.preventDefault(); return; }
+      if (!$('wardrobeOverlay').hidden) { closeWardrobe(); ev.preventDefault(); return; }
       if (!$('lockOverlay').hidden) { closeSheetOverlay('lockOverlay'); ev.preventDefault(); return; }
       if (!$('resetOverlay').hidden) { closeSheetOverlay('resetOverlay'); ev.preventDefault(); return; }
       if (!$('revengeOverlay').hidden) { closeRevenge(); ev.preventDefault(); return; }
@@ -3279,6 +3834,28 @@
         taPlace(Number(t.getAttribute('data-tid')));
       } else if (action === 'ta-placed') {
         taUnplace(Number(t.getAttribute('data-tid')));
+      } else if (action === 'wardrobe-open') {
+        openWardrobe();
+      } else if (action === 'wardrobe-close') {
+        closeWardrobe();
+      } else if (action === 'wd-tab') {
+        state.wdTab = t.getAttribute('data-tab') || 'char';
+        state.wdLock = null;
+        renderWardrobe();
+      } else if (action === 'wd-char') {
+        wdPickChar(t.getAttribute('data-id'));
+      } else if (action === 'wd-outfit') {
+        wdPickOutfit(t.getAttribute('data-id'));
+      } else if (action === 'wd-bag') {
+        wdToggleGear(t.getAttribute('data-id'), 'bag');
+      } else if (action === 'wd-pet') {
+        wdToggleGear(t.getAttribute('data-id'), 'pet');
+      } else if (action === 'wd-lock') {
+        wdShowLock(t.getAttribute('data-id'));
+      } else if (action === 'pick-char') {
+        pickCharacter(t.getAttribute('data-char'));
+      } else if (action === 'pick-later') {
+        pickCharacter(avDefaultChar(), { later: true });
       }
     });
 
@@ -3362,6 +3939,9 @@
         if (ev.target === this) closeSheetOverlay(id);
       });
     });
+    $('wardrobeOverlay').addEventListener('click', function (ev) {
+      if (ev.target === this) closeWardrobe();
+    });
 
     // 플레이어
     $('playerClose').addEventListener('click', closePlayer);
@@ -3375,6 +3955,7 @@
       syncPlayerButtons();
       renderStepBar();
       renderAll();
+      refreshAvatarUnlocks({});
     });
     function toggleBookmark() {
       var code = state.playerCode;
@@ -3470,6 +4051,9 @@
     renderAll();
     switchTab('home');
     registerPwa();
+    /* 이미 진도가 있는 사용자: 조건을 채운 아이템 즉시 해금 + 새 해금 토스트 */
+    refreshAvatarUnlocks({ delay: 700 });
+    if (!hasPickedAvatar()) openAvatarPicker();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
@@ -3477,7 +4061,7 @@
 
   /* 테스트·확장용 공개 API (화면에는 쓰이지 않음) */
   window.Grammar238 = {
-    version: '0.4.0-roadmap',
+    version: '0.5.0-avatar',
     data: DATA,
     study: STUDY,
     open: attemptOpen,
@@ -3499,6 +4083,24 @@
     bossPool: bossPool,
     openBoss: openBoss,
     bossState: function () { return bossState; },
-    drawMapPaths: drawMapPaths
+    drawMapPaths: drawMapPaths,
+    avatar: {
+      char: currentChar,
+      equipped: function () {
+        var c = currentChar();
+        return { charId: c.id, outfitId: getEquippedOutfitId(c.id), bagId: getEquippedBagId(), petId: getEquippedPetId() };
+      },
+      unlocked: readAvatarUnlocked,
+      isUnlocked: isAvatarUnlocked,
+      condValue: avatarCondValue,
+      items: avatarAllItems,
+      refresh: refreshAvatarUnlocks,
+      openWardrobe: openWardrobe,
+      closeWardrobe: closeWardrobe,
+      pick: pickCharacter,
+      state: function () {
+        return { tab: state.wdTab, lock: state.wdLock, pickerOpen: !$('avatarPickOverlay').hidden, wardrobeOpen: !$('wardrobeOverlay').hidden };
+      }
+    }
   };
 })();
