@@ -3167,8 +3167,10 @@
     if (!outfitId || outfitId === 'base') return charId + '_base.webp';
     return charId + '_' + outfitId + '.webp';
   }
-  function charImgSrc(charId, outfitId) { return AVA_BASE + charImgFile(charId, outfitId); }
-  function itemImgSrc(item) { return (item && item.file) ? (AVA_BASE + item.file) : ''; }
+  /* 파일 이름 → 실제 src. AV.inline(피클 미니앱용 data URI 모음)이 있으면 그리로, 없으면 로컬 WebP 경로 */
+  function avatarUrl(file) { return (AV.inline && AV.inline[file]) ? AV.inline[file] : (AVA_BASE + file); }
+  function charImgSrc(charId, outfitId) { return avatarUrl(charImgFile(charId, outfitId)); }
+  function itemImgSrc(item) { return (item && item.file) ? avatarUrl(item.file) : ''; }
 
   /* ---------- 해금 조건 · 보상 상자 ---------- */
   function completedLessonCount() {
@@ -3371,7 +3373,7 @@
     if (!grid) return;
     grid.innerHTML = AV.characters.map(function (c) {
       return '<button type="button" class="pick-item" data-action="pick-char" data-char="' + esc(c.id) + '">' +
-        '<span class="pick-face"><img src="' + AVA_BASE + esc(c.id) + '_base.webp" alt="" width="384" height="384"></span>' +
+        '<span class="pick-face"><img src="' + avatarUrl(esc(c.id) + '_base.webp') + '" alt="" width="384" height="384"></span>' +
         '<span class="pick-name">' + esc(c.name) + '</span>' +
       '</button>';
     }).join('');
@@ -3410,7 +3412,7 @@
   }
   function wdCharTileHTML(c, on) {
     return '<button type="button" class="wd-item' + (on ? ' is-on' : '') + '" data-action="wd-char" data-id="' + esc(c.id) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
-      wdThumbHTML('wd-thumb-char', AVA_BASE + esc(c.id) + '_base.webp', '', false, false) +
+      wdThumbHTML('wd-thumb-char', avatarUrl(esc(c.id) + '_base.webp'), '', false, false) +
       '<span class="wd-item-name">' + esc(c.name) + '</span>' +
       '<span class="wd-item-state">' + (on ? '함께 공부 중' : '눌러서 선택') + '</span>' +
     '</button>';
