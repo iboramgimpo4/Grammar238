@@ -36,15 +36,15 @@ window.AVATAR_DATA = {
   ],
   outfits: [
     { id: 'base', name: '기본 의상', emoji: '👕', free: true, art: ['b1', 'b2', 'b3', 'b4', 'b5', 'g1', 'g2', 'g3', 'g4', 'g5'] },
-    { id: 'school_v', name: '로열 교복', emoji: '🎓', cond: { type: 'stars', target: 3, label: '별 3개 모으기', short: '⭐ 별 3개' }, art: ['b1', 'g1', 'b2'] },
-    { id: 'hero_v', name: '에메랄드 망토', emoji: '🦸', cond: { type: 'boss', target: 1, label: '단원 보스 1개 클리어', short: '👑 보스 1개' }, art: ['b1', 'g1'] },
-    { id: 'galaxy_v', name: '갤럭시 파티룩', emoji: '🌌', cond: { type: 'streak', target: 3, label: '3일 연속 학습', short: '🔥 3일 연속' }, art: ['b1', 'g1'] },
-    { id: 'street', name: '체리 레드 스트릿', emoji: '🧥', cond: { type: 'stars', target: 9, label: '별 9개 모으기', short: '⭐ 별 9개' }, art: [] },
-    { id: 'marine', name: '선샤인 마린', emoji: '⛵', cond: { type: 'done', target: 5, label: '5강 완료', short: '📘 5강 완료' }, art: [] },
-    { id: 'neon_hood', name: '네온 팝 후드', emoji: '🧢', cond: { type: 'ta', target: 500, label: '타임어택 500점', short: '⏱️ 500점' }, art: [] },
-    { id: 'royal_rose', name: '로즈골드 예복', emoji: '🌹', cond: { type: 'boss', target: 2, label: '단원 보스 2개 클리어', short: '👑 보스 2개' }, art: [] },
-    { id: 'angel_gold', name: '화이트·골드 엔젤', emoji: '👼', cond: { type: 'stars', target: 18, label: '별 18개 모으기', short: '⭐ 별 18개' }, art: [] },
-    { id: 'wizard', name: '선셋 페어리 마법사', emoji: '🪄', cond: { type: 'streak', target: 7, label: '7일 연속 학습', short: '🔥 7일 연속' }, art: [] }
+    { id: 'school_v', name: '로열 교복', emoji: '🎓', cond: { type: 'stars', target: 3, label: '별 3개 모으기', short: '⭐ 별 3개' }, art: ['b1', 'b2', 'b3', 'b4', 'b5', 'g1', 'g2', 'g3', 'g4', 'g5'] },
+    { id: 'hero_v', name: '에메랄드 망토', emoji: '🦸', cond: { type: 'boss', target: 1, label: '단원 보스 1개 클리어', short: '👑 보스 1개' }, art: ['b1', 'b2', 'b3', 'b4', 'b5', 'g1', 'g2', 'g3', 'g4', 'g5'] },
+    { id: 'galaxy_v', name: '갤럭시 파티룩', emoji: '🌌', cond: { type: 'streak', target: 3, label: '3일 연속 학습', short: '🔥 3일 연속' }, art: ['b1', 'b2', 'b3', 'b4', 'b5', 'g1', 'g2', 'g3', 'g4', 'g5'] },
+    { id: 'street', name: '체리 레드 스트릿', emoji: '🧥', cond: { type: 'stars', target: 9, label: '별 9개 모으기', short: '⭐ 별 9개' }, art: ['b1', 'b2', 'b3', 'b4', 'b5', 'g1', 'g2', 'g3', 'g4', 'g5'] },
+    { id: 'marine', name: '선샤인 마린', emoji: '⛵', cond: { type: 'done', target: 5, label: '5강 완료', short: '📘 5강 완료' }, art: ['b1', 'b2', 'b3', 'b4', 'b5', 'g1', 'g2', 'g3', 'g4', 'g5'] },
+    { id: 'neon_hood', name: '네온 팝 후드', emoji: '🧢', cond: { type: 'ta', target: 500, label: '타임어택 500점', short: '⏱️ 500점' }, art: ['b1', 'b2', 'b3', 'b4', 'b5', 'g1', 'g2', 'g3', 'g4', 'g5'] },
+    { id: 'royal_rose', name: '로즈골드 예복', emoji: '🌹', cond: { type: 'boss', target: 2, label: '단원 보스 2개 클리어', short: '👑 보스 2개' }, art: ['b1', 'b2', 'b3', 'b4', 'b5', 'g1', 'g2', 'g3', 'g4', 'g5'] },
+    { id: 'angel_gold', name: '화이트·골드 엔젤', emoji: '👼', cond: { type: 'stars', target: 18, label: '별 18개 모으기', short: '⭐ 별 18개' }, art: ['b1', 'b2', 'b3', 'b4', 'b5', 'g1', 'g2', 'g3', 'g4', 'g5'] },
+    { id: 'wizard', name: '선셋 페어리 마법사', emoji: '🪄', cond: { type: 'streak', target: 7, label: '7일 연속 학습', short: '🔥 7일 연속' }, art: ['b1', 'b2', 'b3', 'b4', 'b5', 'g1', 'g2', 'g3', 'g4', 'g5'] }
   ],
   bags: [
     { id: 'bag_1', name: '클래식 네이비 스쿨 백팩', emoji: '🎒', file: 'bag_1.webp', cond: { type: 'done', target: 1, label: '1강 완료', short: '📘 1강 완료' } },

@@ -4061,7 +4061,7 @@
 
   /* 테스트·확장용 공개 API (화면에는 쓰이지 않음) */
   window.Grammar238 = {
-    version: '0.5.0-avatar',
+    version: '0.6.0-full-wardrobe',
     data: DATA,
     study: STUDY,
     open: attemptOpen,
