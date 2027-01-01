@@ -1,12 +1,12 @@
-/* 중학 영문법 238 — 4단계 학습 데이터 (무료 체험 13편: P01 · P02 · 001~010 · S01)
+/* 중학 영문법 238 — 4단계 학습 데이터 (33편: 무료 체험 13편 P01 · P02 · 001~010 · S01 + 본편 011~030)
  * 강의 대본(work/grammar_app_videos/lessons/{code}/script/)의 내용·예문·설명을 바탕으로 제작.
  * - notes : 노트 빈칸 채우기 (6~8줄 · 빈칸 8~12개). text의 {0} {1} … 자리에 blanks[i]가 들어감.
  *           각 빈칸 = { blank: 정답, hint: 초성·짧은 힌트, accept?: 함께 인정할 답(선택) }
  * - order : 어순 배열 정확히 10문제. { ko: 한국어 뜻, words: 올바른 순서의 단어 토큰, hint: 힌트 }
  * - quiz  : 4지선다 정확히 10문제. { q, options: [보기 4개], answer: 0..3, explain: 해설 }
  * 규칙: 학생용 영어 예문에 사람 이름 금지(가족·역할·대명사만) · 3연속 동일 정답 금지 · 독립 문항.
- * 검증: python3 work/grammar_app_study_tools/validate_study.py
- * 나머지 225편은 준비 중이며 가짜 문제를 넣지 않는다. */
+ * 검증: python3 work/grammar_app_study_tools/validate_study.py --all
+ * 나머지 205편은 준비 중이며 가짜 문제를 넣지 않는다. */
 window.STUDY_DATA = {
   "P01": {
     "notes": [
@@ -1415,6 +1415,2309 @@ window.STUDY_DATA = {
         "options": ["be동사 - not을 뒤에", "일반동사 - not을 뒤에", "be동사 - don't를 앞에", "일반동사 - be를 앞에"],
         "answer": 0,
         "explain": "be동사는 뒤에 not, 일반동사는 앞에 don't나 doesn't를 써요."
+      }
+    ]
+  },
+  "011": {
+    "notes": [
+      {
+        "text": "일반동사 현재형은 반복되는 일이나 사실을 나타내요. I play soccer.는 '나는 축구를 해'라는 {0}이에요.",
+        "blanks": [{ "blank": "습관", "hint": "ㅅㄱ · 매일 반복하는 일" }]
+      },
+      {
+        "text": "주어가 I, you, we, they이거나 {0}이면 동사는 원형 그대로예요.",
+        "blanks": [{ "blank": "복수", "hint": "ㅂㅅ · 여럿" }]
+      },
+      {
+        "text": "he, she, it처럼 나와 너를 뺀 하나, 즉 {0} 단수 주어에는 동사 뒤에 s를 붙여요.",
+        "blanks": [{ "blank": "3인칭", "hint": "3ㅇㅊ · 나와 너를 뺀 사람" }]
+      },
+      {
+        "text": "She {0} the piano well. He {1} books every night.처럼 3인칭 단수 주어에는 동사에 s가 붙어요.",
+        "blanks": [
+          { "blank": "plays", "hint": "pㅇㅅ · play + s" },
+          { "blank": "reads", "hint": "rㅇㄷㅅ · read + s" }
+        ]
+      },
+      {
+        "text": "하나인 주어에는 s 배지를 붙인다고 생각해요. The dog {0} water.처럼 주어가 하나면 동사에 s!",
+        "blanks": [{ "blank": "likes", "hint": "lㅇㅋㅅ · like + s" }]
+      },
+      {
+        "text": "명사에 s가 붙으면 복수예요. My brothers {0} soccer.에서 brothers는 여럿이라 동사는 원형이에요.",
+        "blanks": [{ "blank": "play", "hint": "pㅇ · 여럿이면 동사원형" }]
+      },
+      {
+        "text": "모두라는 뜻의 Everyone은 하나로 보는 {0} 주어라서 동사에 s를 붙여요.",
+        "blanks": [{ "blank": "단수", "hint": "ㄷㅅ · 하나로 봄" }]
+      },
+      {
+        "text": "And로 주어가 둘이 되면 원형이에요. You and I {0} music.에서 주어가 둘이니까 동사원형을 써요.",
+        "blanks": [{ "blank": "like", "hint": "lㅇㅋ · 좋아하다" }]
+      }
+    ],
+    "order": [
+      { "ko": "나는 방과 후에 축구를 해.", "words": ["I", "play", "soccer", "after", "school."], "hint": "주어 I 뒤에는 동사원형 play!" },
+      { "ko": "너는 피자를 좋아해.", "words": ["You", "like", "pizza."], "hint": "you는 원형, like!" },
+      { "ko": "우리는 함께 영어를 공부해.", "words": ["We", "study", "English", "together."], "hint": "We도 원형 study!" },
+      { "ko": "그들은 서울에 살아.", "words": ["They", "live", "in", "Seoul."], "hint": "they는 원형 live! 장소는 맨 뒤에." },
+      { "ko": "그녀는 피아노를 잘 쳐.", "words": ["She", "plays", "the", "piano", "well."], "hint": "She는 한 명이라 play에 s!" },
+      { "ko": "그는 밤마다 책을 읽어.", "words": ["He", "reads", "books", "every", "night."], "hint": "He는 3인칭 단수라 read에 s!" },
+      { "ko": "그 개는 물을 좋아해.", "words": ["The", "dog", "likes", "water."], "hint": "The dog은 하나라 like에 s!" },
+      { "ko": "우리 형은 축구를 해.", "words": ["My", "brother", "plays", "soccer."], "hint": "형이 한 명이라 play에 s!" },
+      { "ko": "형들은 축구를 해.", "words": ["My", "brothers", "play", "soccer."], "hint": "brothers는 여럿이라 동사원형 play!" },
+      { "ko": "내 여동생과 나는 음악을 좋아해.", "words": ["My", "sister", "and", "I", "like", "music."], "hint": "and로 둘이 되면 동사원형 like!" }
+    ],
+    "quiz": [
+      {
+        "q": "빈칸에 알맞은 것은? She ______ the piano well.",
+        "options": ["play", "plays", "playing", "to play"],
+        "answer": 1,
+        "explain": "She는 3인칭 단수라서 동사 play에 -s를 붙여 plays를 써요."
+      },
+      {
+        "q": "다음 중 문장이 바르게 된 것은 무엇일까요?",
+        "options": ["She play soccer.", "She playing soccer.", "She plays soccer.", "She to play soccer."],
+        "answer": 2,
+        "explain": "3인칭 단수 She 뒤에는 동사에 -s를 붙인 plays가 와요."
+      },
+      {
+        "q": "빈칸에 알맞은 것은? My brothers ______ soccer.",
+        "options": ["play", "plays", "playing", "is play"],
+        "answer": 0,
+        "explain": "brothers는 여럿이라 복수 주어예요. 복수 주어에는 동사원형 play를 써요."
+      },
+      {
+        "q": "3인칭 단수 주어가 아닌 것은 무엇일까요?",
+        "options": ["He", "She", "My dog", "They"],
+        "answer": 3,
+        "explain": "They는 여럿을 가리키는 복수 주어라서 3인칭 단수가 아니에요."
+      },
+      {
+        "q": "빈칸에 알맞은 것은? He ______ books every night.",
+        "options": ["read", "reading", "reads", "to read"],
+        "answer": 2,
+        "explain": "He는 3인칭 단수 주어라서 read에 -s를 붙여 reads를 써요."
+      },
+      {
+        "q": "다음 중 어법상 알맞은 문장은 무엇일까요?",
+        "options": ["Everyone likes pizza.", "Everyone like pizza.", "Everyone is like pizza.", "Everyone liking pizza."],
+        "answer": 0,
+        "explain": "Everyone은 '모두'지만 하나로 보는 단수 주어라서 동사에 -s를 붙인 likes를 써요."
+      },
+      {
+        "q": "빈칸에 알맞은 것은? You and I ______ music.",
+        "options": ["likes", "like", "liking", "is like"],
+        "answer": 1,
+        "explain": "and로 주어가 둘이 되면 복수 주어라서 동사원형 like를 써요."
+      },
+      {
+        "q": "'My cat sleeps on my bed.'에서 동사에 -s가 붙은 까닭은 무엇일까요?",
+        "options": ["주어가 하나라서", "주어가 여럿이라서", "과거 일이라서", "명령문이라서"],
+        "answer": 0,
+        "explain": "My cat은 하나인 3인칭 단수 주어라서 sleep에 -s를 붙여요."
+      },
+      {
+        "q": "빈칸에 알맞은 것은? I ______ soccer after school.",
+        "options": ["plays", "playes", "playing", "play"],
+        "answer": 3,
+        "explain": "I는 3인칭 단수가 아니라서 동사원형 play를 그대로 써요."
+      },
+      {
+        "q": "다음 중 동사에 -s를 붙여야 하는 주어는 무엇일까요?",
+        "options": ["I", "We", "My sister", "They"],
+        "answer": 2,
+        "explain": "My sister는 한 명인 3인칭 단수 주어라서 동사에 -s를 붙여요."
+      }
+    ]
+  },
+  "012": {
+    "notes": [
+      {
+        "text": "3인칭 단수 주어일 때 동사에 s를 붙이는 방법은 세 가지예요. 대부분은 동사원형 뒤에 그냥 s만 붙여요. play는 {0}가 돼요.",
+        "blanks": [{ "blank": "plays", "hint": "pㅇㅅ · play + s" }]
+      },
+      {
+        "text": "동사가 s, x, ch, sh, o로 끝나면 {0}를 붙여요.",
+        "blanks": [{ "blank": "es", "hint": "ㅇㅅ · e를 먼저 붙여요" }]
+      },
+      {
+        "text": "watch는 {0}, go는 {1}처럼 변해요.",
+        "blanks": [
+          { "blank": "watches", "hint": "wㅇㅊㅅ · watch + es" },
+          { "blank": "goes", "hint": "gㅇㅅ · go + es" }
+        ]
+      },
+      {
+        "text": "y로 끝날 때는 y 앞 글자를 봐요. y 앞이 {0}이면 y를 i로 바꾸고 es를 붙여요.",
+        "blanks": [{ "blank": "자음", "hint": "ㅈㅇ · a, e, i, o, u가 아닌 글자" }]
+      },
+      {
+        "text": "y 앞이 {0}이면 y를 그대로 두고 s만 붙여요. play → plays, buy → buys.",
+        "blanks": [{ "blank": "모음", "hint": "ㅁㅇ · a, e, i, o, u" }]
+      },
+      {
+        "text": "자음 + y: The baby {0} every night.처럼 cry를 바꿔요.",
+        "blanks": [{ "blank": "cries", "hint": "cㅇㅅ · cry의 3인칭 단수" }]
+      },
+      {
+        "text": "have는 특별해요. She {0} a cute cat.처럼 have가 변신해요.",
+        "blanks": [{ "blank": "has", "hint": "hㅇㅅ · have의 3인칭 단수" }]
+      },
+      {
+        "text": "She {0} the piano well.은 y 앞이 모음이라 그냥 s만 붙여요.",
+        "blanks": [{ "blank": "plays", "hint": "pㅇㅅ · play + s" }]
+      }
+    ],
+    "order": [
+      { "ko": "그녀는 피자를 좋아해.", "words": ["She", "likes", "pizza."], "hint": "like + s = likes!" },
+      { "ko": "그는 최선을 다해.", "words": ["He", "tries", "his", "best."], "hint": "try는 자음 + y라서 tries!" },
+      { "ko": "그녀는 버스로 학교에 가.", "words": ["She", "goes", "to", "school", "by", "bus."], "hint": "go는 o로 끝나서 goes!" },
+      { "ko": "그는 매일 저녁 TV를 봐.", "words": ["He", "watches", "TV", "every", "evening."], "hint": "watch는 ch로 끝나서 watches!" },
+      { "ko": "그녀는 공을 패스해.", "words": ["She", "passes", "the", "ball."], "hint": "pass는 s로 끝나서 passes!" },
+      { "ko": "그는 자전거를 고쳐.", "words": ["He", "fixes", "his", "bike."], "hint": "fix는 x로 끝나서 fixes!" },
+      { "ko": "내 엄마는 설거지를 해.", "words": ["My", "mom", "washes", "the", "dishes."], "hint": "wash는 sh로 끝나서 washes!" },
+      { "ko": "그는 숙제를 해.", "words": ["He", "does", "his", "homework."], "hint": "do는 o로 끝나서 does!" },
+      { "ko": "내 여동생은 자기 방에서 공부해.", "words": ["My", "sister", "studies", "in", "her", "room."], "hint": "study는 자음 + y라서 studies!" },
+      { "ko": "그 아기는 매일 밤 울어.", "words": ["The", "baby", "cries", "every", "night."], "hint": "cry는 자음 + y라서 cries!" }
+    ],
+    "quiz": [
+      {
+        "q": "빈칸에 알맞은 것은? He ______ TV every evening.",
+        "options": ["watch", "watchs", "watches", "watchies"],
+        "answer": 2,
+        "explain": "watch는 ch로 끝나서 -es를 붙여 watches가 돼요."
+      },
+      {
+        "q": "빈칸에 알맞은 것은? The baby ______ every night.",
+        "options": ["cries", "crys", "cryes", "cry"],
+        "answer": 0,
+        "explain": "cry는 자음 r + y라서 y를 i로 바꾸고 -es를 붙여 cries가 돼요."
+      },
+      {
+        "q": "빈칸에 알맞은 것은? She ______ to school by bus.",
+        "options": ["go", "gos", "goies", "goes"],
+        "answer": 3,
+        "explain": "go는 o로 끝나서 -es를 붙여 goes가 돼요."
+      },
+      {
+        "q": "빈칸에 알맞은 것은? She ______ the piano well.",
+        "options": ["plaies", "plays", "playes", "play"],
+        "answer": 1,
+        "explain": "play는 모음 a + y라서 y를 그대로 두고 -s만 붙여 plays가 돼요."
+      },
+      {
+        "q": "빈칸에 알맞은 것은? My mom ______ the dishes.",
+        "options": ["washes", "washs", "washies", "wash"],
+        "answer": 0,
+        "explain": "wash는 sh로 끝나서 -es를 붙여 washes가 돼요."
+      },
+      {
+        "q": "빈칸에 알맞은 것은? She ______ a cute cat.",
+        "options": ["have", "haves", "has", "having"],
+        "answer": 2,
+        "explain": "have는 3인칭 단수에서 has로 통째로 변해요. haves라고 쓰지 않아요."
+      },
+      {
+        "q": "빈칸에 알맞은 것은? My sister ______ in her room.",
+        "options": ["study", "studies", "studys", "studyies"],
+        "answer": 1,
+        "explain": "study는 자음 d + y라서 y를 i로 바꾸고 -es를 붙여 studies가 돼요."
+      },
+      {
+        "q": "다음 중 -es가 아니라 -s만 붙이는 동사는 무엇일까요?",
+        "options": ["watch", "wash", "fix", "buy"],
+        "answer": 3,
+        "explain": "buy는 모음 u + y라서 y를 그대로 두고 -s만 붙여 buys가 돼요."
+      },
+      {
+        "q": "다음 중 어법상 알맞은 문장은 무엇일까요?",
+        "options": ["He fixs his bike.", "He fixies his bike.", "He fixes his bike.", "He fix his bike."],
+        "answer": 2,
+        "explain": "fix는 x로 끝나서 -es를 붙여 fixes가 돼요."
+      },
+      {
+        "q": "빈칸에 알맞은 것은? He ______ his homework.",
+        "options": ["does", "dos", "doies", "do"],
+        "answer": 0,
+        "explain": "do는 o로 끝나서 -es를 붙여 does가 돼요."
+      }
+    ]
+  },
+  "013": {
+    "notes": [
+      {
+        "text": "과거에 끝난 일은 동사 뒤에 -ed를 붙여요. 과거형은 주어가 누구든 {0} 모양이에요.",
+        "blanks": [{ "blank": "똑같은", "hint": "ㄸㄱㅇ · I, he, she 다 같아요" }]
+      },
+      {
+        "text": "그는 어제 축구를 했어. He {0} soccer yesterday.에서 he여도 s는 없어요.",
+        "blanks": [{ "blank": "played", "hint": "pㅇㅇ · play의 과거형" }]
+      },
+      {
+        "text": "규칙 하나! 대부분의 동사는 동사원형 뒤에 {0}만 붙이면 끝이에요.",
+        "blanks": [{ "blank": "ed", "hint": "ㅇㄷ · 과거형 꼬리" }]
+      },
+      {
+        "text": "예: walk는 {0}, watch는 {1}이 돼요.",
+        "blanks": [
+          { "blank": "walked", "hint": "wㅇㅋㄷ · walk + ed" },
+          { "blank": "watched", "hint": "wㅇㅊㄷ · watch + ed" }
+        ]
+      },
+      {
+        "text": "규칙 둘! e로 끝나는 동사에는 d만 붙여요. like는 {0}가 돼요.",
+        "blanks": [{ "blank": "liked", "hint": "lㅇㅋㄷ · like + d" }]
+      },
+      {
+        "text": "규칙 셋! 자음 + y로 끝나면 y를 i로 바꾸고 ed를 붙여요. study는 {0}, cry는 {1}가 돼요.",
+        "blanks": [
+          { "blank": "studied", "hint": "sㅌㄷㄷ · study의 과거형" },
+          { "blank": "cried", "hint": "cㄹㄷ · cry의 과거형" }
+        ]
+      },
+      {
+        "text": "규칙 넷! 단모음 + 단자음으로 끝나면 자음을 하나 더 쓰고 ed를 붙여요. stop은 {0}, plan은 {1}이 돼요.",
+        "blanks": [
+          { "blank": "stopped", "hint": "sㅌㅍㄷ · p를 하나 더!" },
+          { "blank": "planned", "hint": "pㄹㄴㄷ · n을 하나 더!" }
+        ]
+      },
+      {
+        "text": "함정! y 앞이 모음이면 y를 그대로 두고 ed만 붙여요. enjoy는 {0}, play는 {1}이에요.",
+        "blanks": [
+          { "blank": "enjoyed", "hint": "eㅈㅇㄷ · enjoy + ed" },
+          { "blank": "played", "hint": "pㅇㅇ · play + ed" }
+        ]
+      }
+    ],
+    "order": [
+      { "ko": "나는 어제 야구를 했어.", "words": ["I", "played", "baseball", "yesterday."], "hint": "play + ed!" },
+      { "ko": "우리는 학교까지 걸어갔어.", "words": ["We", "walked", "to", "school."], "hint": "walk + ed!" },
+      { "ko": "그녀는 TV를 봤어.", "words": ["She", "watched", "TV."], "hint": "watch + ed!" },
+      { "ko": "나는 그 피자를 좋아했어.", "words": ["I", "liked", "the", "pizza."], "hint": "like는 e로 끝나니 d만!" },
+      { "ko": "우리는 그 영화를 사랑했어.", "words": ["We", "loved", "the", "movie."], "hint": "love도 e로 끝나니 d만!" },
+      { "ko": "그들은 파티에서 춤을 췄어.", "words": ["They", "danced", "at", "the", "party."], "hint": "dance는 e로 끝나니 d만!" },
+      { "ko": "그녀는 열심히 영어를 공부했어.", "words": ["She", "studied", "English", "hard."], "hint": "자음 + y라서 y를 i로!" },
+      { "ko": "그 아기는 밤새 울었어.", "words": ["The", "baby", "cried", "all", "night."], "hint": "cry는 자음 + y!" },
+      { "ko": "버스는 여기서 멈췄어.", "words": ["The", "bus", "stopped", "here."], "hint": "단모음 + 단자음이라 p를 하나 더!" },
+      { "ko": "그녀는 그녀의 휴대폰을 떨어뜨렸어.", "words": ["She", "dropped", "her", "phone."], "hint": "drop은 단모음 + 단자음!" }
+    ],
+    "quiz": [
+      {
+        "q": "빈칸에 알맞은 것은? We ______ the movie yesterday.",
+        "options": ["loved", "loveed", "lovd", "loving"],
+        "answer": 0,
+        "explain": "love는 e로 끝나서 d만 붙여 loved가 돼요."
+      },
+      {
+        "q": "빈칸에 알맞은 것은? My brother ______ soccer yesterday.",
+        "options": ["plaied", "play", "played", "playd"],
+        "answer": 2,
+        "explain": "play는 모음 a + y라서 그냥 -ed를 붙여 played가 돼요."
+      },
+      {
+        "q": "빈칸에 알맞은 것은? She ______ English hard.",
+        "options": ["studyed", "studied", "studed", "study"],
+        "answer": 1,
+        "explain": "study는 자음 d + y라서 y를 i로 바꾸고 -ed를 붙여 studied가 돼요."
+      },
+      {
+        "q": "빈칸에 알맞은 것은? The bus ______ here.",
+        "options": ["stoped", "stopping", "stops", "stopped"],
+        "answer": 3,
+        "explain": "stop은 단모음 + 단자음이라 p를 하나 더 쓰고 -ed를 붙여 stopped가 돼요."
+      },
+      {
+        "q": "다음 중 과거형이 바르게 바뀐 것은 무엇일까요?",
+        "options": ["love - loveed", "study - studyed", "cry - cried", "plan - planed"],
+        "answer": 2,
+        "explain": "cry는 자음 + y라서 y를 i로 바꾸고 -ed를 붙여 cried가 돼요."
+      },
+      {
+        "q": "빈칸에 알맞은 것은? He ______ TV yesterday.",
+        "options": ["watched", "watch", "watchd", "watching"],
+        "answer": 0,
+        "explain": "watch는 일반 동사라 -ed를 붙여 watched가 돼요."
+      },
+      {
+        "q": "다음 중 어법상 알맞은 문장은 무엇일까요?",
+        "options": ["He playeds soccer.", "He was played soccer.", "He play soccer.", "He played soccer."],
+        "answer": 3,
+        "explain": "과거형은 he여도 s를 붙이지 않고 played 하나만 써요."
+      },
+      {
+        "q": "빈칸에 알맞은 것은? We ______ a picnic.",
+        "options": ["planed", "planned", "planet", "plan"],
+        "answer": 1,
+        "explain": "plan은 단모음 + 단자음이라 n을 하나 더 쓰고 -ed를 붙여 planned가 돼요."
+      },
+      {
+        "q": "빈칸에 알맞은 것은? They ______ at the party.",
+        "options": ["danced", "danceed", "dancd", "dancing"],
+        "answer": 0,
+        "explain": "dance는 e로 끝나서 d만 붙여 danced가 돼요."
+      },
+      {
+        "q": "빈칸에 알맞은 것은? I ______ the soup.",
+        "options": ["tryed", "tryd", "tried", "trying"],
+        "answer": 2,
+        "explain": "try는 자음 r + y라서 y를 i로 바꾸고 -ed를 붙여 tried가 돼요."
+      }
+    ]
+  },
+  "014": {
+    "notes": [
+      {
+        "text": "불규칙 동사는 -ed를 붙이지 않고 형태가 {0} 바뀌어요. go → went, eat → ate.",
+        "blanks": [{ "blank": "통째로", "hint": "ㅌㅉㄹ · 완전히 다른 모양" }]
+      },
+      {
+        "text": "과거형은 주어의 인칭과 수에 관계없이 {0} 형태예요. I went, she went, they went.",
+        "blanks": [{ "blank": "한 가지", "hint": "ㅎㄱㅈ · 다 똑같아요" }]
+      },
+      {
+        "text": "I {0} to the park yesterday. He {1} two apples. They {2} a big whale.",
+        "blanks": [
+          { "blank": "went", "hint": "wㅇㅌ · go의 과거형" },
+          { "blank": "ate", "hint": "aㅌ · eat의 과거형" },
+          { "blank": "saw", "hint": "sㅇ · see의 과거형" }
+        ]
+      },
+      {
+        "text": "have → {0}, make → {1}, take → took, get → got처럼 매일 쓰는 동사도 변해요.",
+        "blanks": [
+          { "blank": "had", "hint": "hㅇㄷ · have의 과거형" },
+          { "blank": "made", "hint": "mㅇㄷ · make의 과거형" }
+        ]
+      },
+      {
+        "text": "buy는 {0}, think는 {1}, teach는 {2}로, 셋 다 ought로 끝나요.",
+        "blanks": [
+          { "blank": "bought", "hint": "bㅇㅌ · buy의 과거형" },
+          { "blank": "thought", "hint": "tㅇㅌ · think의 과거형" },
+          { "blank": "taught", "hint": "tㅇㅌ · teach의 과거형" }
+        ]
+      },
+      {
+        "text": "모양이 그대로인 동사도 있어요. put은 put, read는 철자가 같고 발음만 {0}예요.",
+        "blanks": [{ "blank": "레드", "hint": "ㄹㄷ · read의 과거 발음" }]
+      },
+      {
+        "text": "함정! She {0} a cake for me.처럼 he, she여도 과거형에는 s가 없어요.",
+        "blanks": [{ "blank": "made", "hint": "mㅇㄷ · make의 과거형" }]
+      }
+    ],
+    "order": [
+      { "ko": "나는 어제 공원에 갔어.", "words": ["I", "went", "to", "the", "park", "yesterday."], "hint": "go의 과거형은 went!" },
+      { "ko": "그는 사과 두 개를 먹었어.", "words": ["He", "ate", "two", "apples."], "hint": "eat의 과거형은 ate!" },
+      { "ko": "그들은 큰 고래를 봤어.", "words": ["They", "saw", "a", "big", "whale."], "hint": "see의 과거형은 saw!" },
+      { "ko": "나는 아침을 많이 먹었어.", "words": ["I", "had", "a", "big", "breakfast."], "hint": "have의 과거형은 had!" },
+      { "ko": "그녀는 나를 위해 케이크를 만들었어.", "words": ["She", "made", "a", "cake", "for", "me."], "hint": "make의 과거형은 made!" },
+      { "ko": "나는 버스를 탔어.", "words": ["I", "took", "the", "bus."], "hint": "take의 과거형은 took!" },
+      { "ko": "그는 새 자전거를 얻었어.", "words": ["He", "got", "a", "new", "bike."], "hint": "get의 과거형은 got!" },
+      { "ko": "그녀는 그 영화가 재미있다고 생각했어.", "words": ["She", "thought", "the", "movie", "was", "fun."], "hint": "think의 과거형은 thought!" },
+      { "ko": "내 친구는 우리 집에 왔어.", "words": ["My", "friend", "came", "to", "my", "house."], "hint": "come의 과거형은 came!" },
+      { "ko": "그녀는 나에게 선물을 줬어.", "words": ["She", "gave", "me", "a", "present."], "hint": "give의 과거형은 gave!" }
+    ],
+    "quiz": [
+      {
+        "q": "빈칸에 알맞은 것은? She ______ a cake for me yesterday.",
+        "options": ["maked", "maed", "make", "made"],
+        "answer": 3,
+        "explain": "make의 과거형은 made예요. maked나 maed라고 쓰지 않아요."
+      },
+      {
+        "q": "빈칸에 알맞은 것은? He ______ two apples.",
+        "options": ["eated", "ate", "eat", "eating"],
+        "answer": 1,
+        "explain": "eat의 과거형은 ate예요. 과거형에는 he여도 -s를 붙이지 않아요."
+      },
+      {
+        "q": "빈칸에 알맞은 것은? I ______ to the park yesterday.",
+        "options": ["went", "goed", "go", "gone"],
+        "answer": 0,
+        "explain": "go의 과거형은 went예요."
+      },
+      {
+        "q": "빈칸에 알맞은 것은? I ______ a big breakfast.",
+        "options": ["haved", "have", "had", "has"],
+        "answer": 2,
+        "explain": "have의 과거형은 had예요."
+      },
+      {
+        "q": "빈칸에 알맞은 것은? They ______ a big whale.",
+        "options": ["seed", "see", "looked", "saw"],
+        "answer": 3,
+        "explain": "see의 과거형은 saw예요."
+      },
+      {
+        "q": "빈칸에 알맞은 것은? She ______ the movie was fun.",
+        "options": ["think", "thought", "thinked", "thoughed"],
+        "answer": 1,
+        "explain": "think의 과거형은 thought예요."
+      },
+      {
+        "q": "빈칸에 알맞은 것은? My friend ______ to my house.",
+        "options": ["come", "comed", "came", "coming"],
+        "answer": 2,
+        "explain": "come의 과거형은 came이에요."
+      },
+      {
+        "q": "다음 중 과거형이 바르게 짝지어진 것은 무엇일까요?",
+        "options": ["teach - taught", "teach - teached", "buy - buyed", "take - taked"],
+        "answer": 0,
+        "explain": "teach의 과거형은 taught예요. buy는 bought, take는 took이에요."
+      },
+      {
+        "q": "빈칸에 알맞은 것은? I ______ the bus.",
+        "options": ["taked", "took", "take", "taking"],
+        "answer": 1,
+        "explain": "take의 과거형은 took이에요."
+      },
+      {
+        "q": "다음 중 과거형이 현재형과 철자가 같은 동사는 무엇일까요?",
+        "options": ["go", "eat", "see", "put"],
+        "answer": 3,
+        "explain": "put은 현재형과 과거형이 둘 다 put이에요. read도 철자는 같고 발음만 '레드'로 달라요."
+      }
+    ]
+  },
+  "015": {
+    "notes": [
+      {
+        "text": "일반동사 부정문은 동사 {0}에 don't, doesn't, didn't를 세워요.",
+        "blanks": [{ "blank": "앞", "hint": "ㅇㅍ · 동사보다 먼저 와요" }]
+      },
+      {
+        "text": "현재 I, you, we, they 뒤에는 {0}를 쓰고, 3인칭 단수 현재에는 {1}를 써요.",
+        "blanks": [
+          { "blank": "don't", "hint": "dㅇㅌ · do not의 줄임말", "accept": ["dont"] },
+          { "blank": "doesn't", "hint": "dㅅㄴ · 3인칭 단수 부정", "accept": ["doesnt"] }
+        ]
+      },
+      {
+        "text": "과거 부정문에는 주어가 누구든 {0}를 써요.",
+        "blanks": [{ "blank": "didn't", "hint": "dㄷㄴ · did not의 줄임말", "accept": ["didnt"] }]
+      },
+      {
+        "text": "도둑 규칙! doesn't는 동사의 s를 훔쳐 가고, didn't는 과거를 훔쳐 가요. 그래서 뒤에는 언제나 동사{0}이 와요.",
+        "blanks": [{ "blank": "원형", "hint": "ㅇㅎ · -s 없는 기본 모양" }]
+      },
+      {
+        "text": "확인! She doesn't {0} TV at night. He didn't {1} to school. 둘 다 동사원형이에요.",
+        "blanks": [
+          { "blank": "watch", "hint": "wㅇㅊ · 보다" },
+          { "blank": "go", "hint": "gㅇ · 가다" }
+        ]
+      },
+      {
+        "text": "함정! doesn't 뒤에 s를 또 붙이면 안 돼요. He doesn't {0} soccer.가 맞아요.",
+        "blanks": [{ "blank": "like", "hint": "lㅇㅋ · 좋아하다" }]
+      },
+      {
+        "text": "함정! didn't 뒤에는 과거형을 쓰지 않아요. She didn't {0} breakfast.처럼 동사원형을 써요.",
+        "blanks": [{ "blank": "eat", "hint": "eㅌ · 먹다" }]
+      },
+      {
+        "text": "함정! He doesn't {0} a bike.처럼 부정문 뒤에서는 원래 모양으로 돌아가요.",
+        "blanks": [{ "blank": "have", "hint": "hㅇㅂ · 가지고 있다" }]
+      }
+    ],
+    "order": [
+      { "ko": "나는 당근을 좋아하지 않아.", "words": ["I", "don't", "like", "carrots."], "hint": "I 뒤에는 don't!" },
+      { "ko": "너는 도움이 필요 없어.", "words": ["You", "don't", "need", "help."], "hint": "You도 don't!" },
+      { "ko": "우리는 평일에 TV를 안 봐.", "words": ["We", "don't", "watch", "TV", "on", "weekdays."], "hint": "We도 don't + 동사원형!" },
+      { "ko": "그녀는 밤에 TV를 안 봐.", "words": ["She", "doesn't", "watch", "TV", "at", "night."], "hint": "3인칭 단수 부정은 doesn't!" },
+      { "ko": "그는 고기를 안 먹어.", "words": ["He", "doesn't", "eat", "meat."], "hint": "doesn't 뒤에는 동사원형 eat!" },
+      { "ko": "그는 어제 학교에 오지 않았어.", "words": ["He", "didn't", "come", "to", "school", "yesterday."], "hint": "과거 부정은 didn't + 동사원형!" },
+      { "ko": "나는 어젯밤에 숙제를 안 했어.", "words": ["I", "didn't", "do", "my", "homework", "last", "night."], "hint": "didn't 뒤에도 동사원형 do!" },
+      { "ko": "우리는 어제 축구를 안 했어.", "words": ["We", "didn't", "play", "soccer", "yesterday."], "hint": "과거 부정은 didn't!" },
+      { "ko": "그녀는 아침을 안 먹었어.", "words": ["She", "didn't", "eat", "breakfast."], "hint": "didn't 뒤에는 동사원형 eat!" },
+      { "ko": "내 개는 밤에 짖지 않아.", "words": ["My", "dog", "doesn't", "bark", "at", "night."], "hint": "My dog은 하나라 doesn't!" }
+    ],
+    "quiz": [
+      {
+        "q": "빈칸에 알맞은 것은? He ______ like soccer.",
+        "options": ["don't", "doesn't", "didn't", "isn't"],
+        "answer": 1,
+        "explain": "He는 3인칭 단수라서 doesn't를 쓰고, 뒤에는 동사원형 like가 와요."
+      },
+      {
+        "q": "빈칸에 알맞은 것은? She ______ go to the party yesterday.",
+        "options": ["doesn't", "don't", "wasn't", "didn't"],
+        "answer": 3,
+        "explain": "yesterday가 있으니 과거 부정문이에요. 과거 부정은 누구든 didn't를 써요."
+      },
+      {
+        "q": "다음 중 어법상 알맞은 문장은 무엇일까요?",
+        "options": ["He doesn't likes soccer.", "He don't like soccer.", "He doesn't like soccer.", "He not like soccer."],
+        "answer": 2,
+        "explain": "doesn't 뒤에는 동사원형 like가 와요. doesn't likes처럼 s를 또 붙이면 틀려요."
+      },
+      {
+        "q": "빈칸에 알맞은 것은? I ______ like carrots.",
+        "options": ["don't", "doesn't", "didn't", "isn't"],
+        "answer": 0,
+        "explain": "I 뒤에는 don't를 써요."
+      },
+      {
+        "q": "빈칸에 알맞은 것은? She didn't ______ breakfast.",
+        "options": ["ate", "eats", "eating", "eat"],
+        "answer": 3,
+        "explain": "didn't 뒤에는 동사원형 eat이 와요. 과거형 ate를 또 쓰지 않아요."
+      },
+      {
+        "q": "다음 중 어법상 알맞은 문장은 무엇일까요?",
+        "options": ["She didn't went home.", "She didn't go home.", "She doesn't went home.", "She not go home."],
+        "answer": 1,
+        "explain": "didn't가 이미 과거를 나타내니 뒤에는 동사원형 go를 써요."
+      },
+      {
+        "q": "빈칸에 알맞은 것은? He doesn't ______ a bike.",
+        "options": ["have", "has", "had", "having"],
+        "answer": 0,
+        "explain": "doesn't 뒤에는 have를 그대로 써요. has를 쓰지 않아요."
+      },
+      {
+        "q": "빈칸에 알맞은 것은? We ______ watch TV on weekdays.",
+        "options": ["doesn't", "isn't", "don't", "didn't"],
+        "answer": 2,
+        "explain": "We는 1인칭 복수라서 don't를 써요."
+      },
+      {
+        "q": "빈칸에 알맞은 것은? My dog ______ bark at night.",
+        "options": ["don't", "isn't", "aren't", "doesn't"],
+        "answer": 3,
+        "explain": "My dog은 한 마리, 즉 3인칭 단수라서 doesn't를 써요."
+      },
+      {
+        "q": "다음 중 일반동사 부정문이 바르게 된 것은 무엇일까요?",
+        "options": ["He not eat meat.", "He doesn't eat meat.", "He doesn't eats meat.", "He don't eat meat."],
+        "answer": 1,
+        "explain": "3인칭 단수 부정문은 doesn't + 동사원형이에요."
+      }
+    ]
+  },
+  "016": {
+    "notes": [
+      {
+        "text": "일반동사 의문문은 Do, Does, Did를 주어 {0}으로 보내요.",
+        "blanks": [{ "blank": "앞", "hint": "ㅇㅍ · 주어보다 먼저 와요" }]
+      },
+      {
+        "text": "현재 일반 주어에는 {0}, 3인칭 단수에는 {1}, 과거에는 {2}를 맨 앞에 써요.",
+        "blanks": [
+          { "blank": "Do", "hint": "Dㅇ · 현재 일반 주어" },
+          { "blank": "Does", "hint": "Dㅅ · 현재 3인칭 단수" },
+          { "blank": "Did", "hint": "Dㄷ · 과거" }
+        ]
+      },
+      {
+        "text": "의문문에서 Do, Does, Did 뒤에는 무조건 동사{0}이 와요.",
+        "blanks": [{ "blank": "원형", "hint": "ㅇㅎ · -s, -ed 없는 기본 모양" }]
+      },
+      {
+        "text": "Does는 동사의 s를 훔쳐 가요. 그래서 공부하는 문장은 Does she {0} English?가 돼요.",
+        "blanks": [{ "blank": "study", "hint": "sㅌㄷ · 공부하다" }]
+      },
+      {
+        "text": "Did는 동사의 과거를 훔쳐 가요. Did you {0} to the beach?처럼 went가 아니라 원형을 써요.",
+        "blanks": [{ "blank": "go", "hint": "gㅇ · 가다" }]
+      },
+      {
+        "text": "대답은 짝꿍! Do로 물으면 Yes, I {0}. Does로 물으면 Yes, she {1}. Did로 물으면 Yes, they did.",
+        "blanks": [
+          { "blank": "do", "hint": "dㅇ · Do 질문의 짝꿍" },
+          { "blank": "does", "hint": "dㅅ · Does 질문의 짝꿍" }
+        ]
+      },
+      {
+        "text": "함정! Does she {0} tennis?처럼 Does 뒤에 s를 또 붙이면 안 돼요.",
+        "blanks": [{ "blank": "like", "hint": "lㅇㅋ · 좋아하다" }]
+      },
+      {
+        "text": "함정! 일반동사 의문문에 Are나 Is를 쓰면 안 돼요. {0} you play soccer?가 맞아요.",
+        "blanks": [{ "blank": "Do", "hint": "Dㅇ · 일반동사 의문문" }]
+      }
+    ],
+    "order": [
+      { "ko": "음악을 좋아하니?", "words": ["Do", "you", "like", "music?"], "hint": "일반동사 의문문은 Do가 맨 앞!" },
+      { "ko": "그들은 축구를 하니?", "words": ["Do", "they", "play", "soccer?"], "hint": "they도 Do!" },
+      { "ko": "우리는 티켓이 필요해?", "words": ["Do", "we", "need", "tickets?"], "hint": "we도 Do!" },
+      { "ko": "그녀는 테니스를 치니?", "words": ["Does", "she", "play", "tennis?"], "hint": "3인칭 단수는 Does!" },
+      { "ko": "그는 영어를 공부하니?", "words": ["Does", "he", "study", "English?"], "hint": "Does 뒤에는 동사원형 study!" },
+      { "ko": "너의 개는 물을 좋아하니?", "words": ["Does", "your", "dog", "like", "water?"], "hint": "your dog은 하나라 Does!" },
+      { "ko": "너는 아침을 먹었니?", "words": ["Did", "you", "eat", "breakfast?"], "hint": "과거 의문문은 Did!" },
+      { "ko": "그들은 바다에 갔었니?", "words": ["Did", "they", "go", "to", "the", "beach?"], "hint": "Did 뒤에는 동사원형 go!" },
+      { "ko": "그녀는 그 영화를 봤니?", "words": ["Did", "she", "see", "the", "movie?"], "hint": "Did 뒤에는 동사원형 see!" },
+      { "ko": "그는 매일 저녁 TV를 보니?", "words": ["Does", "he", "watch", "TV", "every", "evening?"], "hint": "Does 뒤에는 동사원형 watch!" }
+    ],
+    "quiz": [
+      {
+        "q": "빈칸에 알맞은 것은? ______ she play tennis every day?",
+        "options": ["Do", "Is", "Does", "Did"],
+        "answer": 2,
+        "explain": "she는 3인칭 단수라서 Does를 맨 앞에 쓰고, 뒤에는 동사원형 play가 와요."
+      },
+      {
+        "q": "빈칸에 알맞은 것은? Did you ______ to the beach?",
+        "options": ["go", "went", "goes", "going"],
+        "answer": 0,
+        "explain": "Did가 과거를 나타내니 뒤에는 동사원형 go를 써요."
+      },
+      {
+        "q": "다음 중 어법상 알맞은 문장은 무엇일까요?",
+        "options": ["Does she likes tennis?", "Are you play soccer?", "Did you went home?", "Does she like tennis?"],
+        "answer": 3,
+        "explain": "Does 뒤에는 동사원형 like가 와요. Did 뒤에도 went가 아니라 go를 써요."
+      },
+      {
+        "q": "빈칸에 알맞은 것은? ______ they play soccer?",
+        "options": ["Is", "Do", "Does", "Am"],
+        "answer": 1,
+        "explain": "they는 복수 주어라서 Do를 맨 앞에 써요."
+      },
+      {
+        "q": "빈칸에 알맞은 것은? Does he ______ English?",
+        "options": ["studies", "studys", "studying", "study"],
+        "answer": 3,
+        "explain": "Does가 동사의 s를 훔쳐 갔으니 뒤에는 동사원형 study가 와요."
+      },
+      {
+        "q": "'Do you like music?'에 대한 알맞은 대답은 무엇일까요?",
+        "options": ["Yes, I does.", "Yes, I am.", "Yes, I do.", "Yes, I did."],
+        "answer": 2,
+        "explain": "Do로 물었으니 do로 받아쳐요. Yes, I do!"
+      },
+      {
+        "q": "빈칸에 알맞은 것은? ______ she see the movie?",
+        "options": ["Did", "Do", "Does", "Was"],
+        "answer": 0,
+        "explain": "영화를 본 건 과거의 일이라서 Did를 맨 앞에 써요."
+      },
+      {
+        "q": "다음 중 일반동사 의문문이 바르게 된 것은 무엇일까요?",
+        "options": ["Are you like pizza?", "Do you like pizza?", "Do you are happy?", "Does you like pizza?"],
+        "answer": 1,
+        "explain": "일반동사 like는 Do를 맨 앞에 두고 Do you like pizza?가 돼요."
+      },
+      {
+        "q": "'Did they go to the beach?'에 대한 알맞은 대답은 무엇일까요?",
+        "options": ["Yes, they do.", "Yes, they are.", "Yes, they did.", "Yes, they does."],
+        "answer": 2,
+        "explain": "Did로 물었으니 did로 받아쳐요. Yes, they did!"
+      },
+      {
+        "q": "빈칸에 알맞은 것은? Did you ______ breakfast?",
+        "options": ["eat", "ate", "eats", "eating"],
+        "answer": 0,
+        "explain": "Did 뒤에는 동사원형 eat이 와요."
+      }
+    ]
+  },
+  "017": {
+    "notes": [
+      {
+        "text": "'가지고 있다'는 I, you, we, they 뒤에서 동사 {0}를 써요.",
+        "blanks": [{ "blank": "have", "hint": "hㅇㅂ · 가지고 있다" }]
+      },
+      {
+        "text": "he, she, it 같은 3인칭 단수 주어 뒤에는 {0}를 써요.",
+        "blanks": [{ "blank": "has", "hint": "hㅇㅅ · have의 3인칭 단수" }]
+      },
+      {
+        "text": "과거에는 주어가 누구든 전부 {0}를 써요.",
+        "blanks": [{ "blank": "had", "hint": "hㅇㄷ · have의 과거형" }]
+      },
+      {
+        "text": "부정문: She {0} have a pen.은 '그녀는 펜이 없어'예요.",
+        "blanks": [{ "blank": "doesn't", "hint": "dㅅㄴ · 3인칭 단수 부정", "accept": ["doesnt"] }]
+      },
+      {
+        "text": "부정문: He {0} have breakfast.는 '그는 아침을 먹지 않았어'예요.",
+        "blanks": [{ "blank": "didn't", "hint": "dㄷㄴ · 과거 부정", "accept": ["didnt"] }]
+      },
+      {
+        "text": "3인칭 단수 부정문에서 doesn't 뒤에는 has가 아니라 {0}를 써요.",
+        "blanks": [{ "blank": "have", "hint": "hㅇㅂ · 원래 모양" }]
+      },
+      {
+        "text": "함정! 3인칭 단수는 She {0} a cat.이고, She doesn't {1} a pen.처럼 부정문 뒤에는 원형을 써요.",
+        "blanks": [
+          { "blank": "has", "hint": "hㅇㅅ · 3인칭 단수" },
+          { "blank": "have", "hint": "hㅇㅂ · 부정문 뒤 원형" }
+        ]
+      },
+      {
+        "text": "의문문: {0} you have a pen?은 '너 펜 있어?'이고, {1} she have a sister?는 '그녀는 자매가 있니?'예요.",
+        "blanks": [
+          { "blank": "Do", "hint": "Dㅇ · you 의문문" },
+          { "blank": "Does", "hint": "Dㅅ · she 의문문" }
+        ]
+      }
+    ],
+    "order": [
+      { "ko": "나는 새 자전거가 있어.", "words": ["I", "have", "a", "new", "bike."], "hint": "I 뒤에는 have!" },
+      { "ko": "우리는 학교에서 점심을 먹어.", "words": ["We", "have", "lunch", "at", "school."], "hint": "We도 have!" },
+      { "ko": "그들은 개 두 마리가 있어.", "words": ["They", "have", "two", "dogs."], "hint": "They도 have!" },
+      { "ko": "그녀는 귀여운 고양이가 있어.", "words": ["She", "has", "a", "cute", "cat."], "hint": "She는 3인칭 단수라 has!" },
+      { "ko": "그는 파란 책가방이 있어.", "words": ["He", "has", "a", "blue", "backpack."], "hint": "He도 has!" },
+      { "ko": "내 강아지는 긴 꼬리가 있어.", "words": ["My", "dog", "has", "a", "long", "tail."], "hint": "My dog은 하나라 has!" },
+      { "ko": "나는 숙제가 많았어.", "words": ["I", "had", "a", "lot", "of", "homework."], "hint": "과거는 누구든 had!" },
+      { "ko": "그녀는 일곱 시에 아침을 먹었어.", "words": ["She", "had", "breakfast", "at", "seven."], "hint": "have breakfast의 과거도 had!" },
+      { "ko": "그들은 즐거운 시간을 보냈어.", "words": ["They", "had", "a", "great", "time."], "hint": "had a great time!" },
+      { "ko": "나는 차가 없어.", "words": ["I", "don't", "have", "a", "car."], "hint": "부정문은 don't have!" }
+    ],
+    "quiz": [
+      {
+        "q": "빈칸에 알맞은 것은? She ______ a cute cat.",
+        "options": ["has", "have", "had", "having"],
+        "answer": 0,
+        "explain": "She는 3인칭 단수라서 has를 써요. haves라고 쓰지 않아요."
+      },
+      {
+        "q": "빈칸에 알맞은 것은? She doesn't ______ a pencil.",
+        "options": ["has", "had", "having", "have"],
+        "answer": 3,
+        "explain": "doesn't 뒤에는 has가 아니라 have를 써요."
+      },
+      {
+        "q": "빈칸에 알맞은 것은? ______ she have a sister?",
+        "options": ["Do", "Does", "Did", "Is"],
+        "answer": 1,
+        "explain": "she는 3인칭 단수라서 Does를 맨 앞에 쓰고, 뒤에는 have가 와요."
+      },
+      {
+        "q": "빈칸에 알맞은 것은? I ______ a lot of homework yesterday.",
+        "options": ["have", "has", "had", "having"],
+        "answer": 2,
+        "explain": "yesterday가 있으니 과거형 had를 써요."
+      },
+      {
+        "q": "빈칸에 알맞은 것은? They ______ two dogs.",
+        "options": ["have", "has", "had", "having"],
+        "answer": 0,
+        "explain": "They는 복수 주어라서 have를 써요."
+      },
+      {
+        "q": "빈칸에 알맞은 것은? He didn't ______ breakfast.",
+        "options": ["had", "has", "have", "having"],
+        "answer": 2,
+        "explain": "didn't 뒤에는 동사원형 have가 와요. had를 또 쓰지 않아요."
+      },
+      {
+        "q": "다음 중 어법상 알맞은 문장은 무엇일까요?",
+        "options": ["She haves a cat.", "She doesn't has a pen.", "He didn't had breakfast.", "She has a cute cat."],
+        "answer": 3,
+        "explain": "3인칭 단수는 has, 부정문 뒤에는 have를 써요."
+      },
+      {
+        "q": "빈칸에 알맞은 것은? ______ you have a pen?",
+        "options": ["Are", "Do", "Does", "Is"],
+        "answer": 1,
+        "explain": "you와 일반동사 have의 의문문은 Do you have ~?예요."
+      },
+      {
+        "q": "'She had breakfast at seven.'에서 had의 뜻은 무엇일까요?",
+        "options": ["먹었다", "가지고 있다", "없다", "만들었다"],
+        "answer": 0,
+        "explain": "have breakfast는 '아침을 먹다'이고, 과거형은 had breakfast예요."
+      },
+      {
+        "q": "빈칸에 알맞은 것은? He ______ have breakfast yesterday.",
+        "options": ["doesn't", "don't", "wasn't", "didn't"],
+        "answer": 3,
+        "explain": "어제 일이라서 과거 부정문 didn't have를 써요."
+      }
+    ]
+  },
+  "018": {
+    "notes": [
+      {
+        "text": "현재형은 {0}이나 사실을 나타내요. I play soccer every day.",
+        "blanks": [{ "blank": "습관", "hint": "ㅅㄱ · 매일 반복하는 일" }]
+      },
+      {
+        "text": "현재진행형은 {0} 하고 있는 일이에요. I am playing soccer now.",
+        "blanks": [{ "blank": "지금", "hint": "ㅈㄱ · 바로 이 순간" }]
+      },
+      {
+        "text": "현재진행형은 be동사 + 동사원형 + {0} 모양이에요.",
+        "blanks": [{ "blank": "ing", "hint": "ㅇㅇㅈ · 동사 뒤에 붙는 꼬리" }]
+      },
+      {
+        "text": "Look! She {0} {1} a book now.처럼 now, Look!이 있으면 현재진행형이에요.",
+        "blanks": [
+          { "blank": "is", "hint": "iㅅ · She의 be동사" },
+          { "blank": "reading", "hint": "rㅇㄷㅇ · read + ing" }
+        ]
+      },
+      {
+        "text": "She reads books every night.는 every night가 있어서 {0}이에요. She is reading a book now.는 {1}이에요.",
+        "blanks": [
+          { "blank": "현재형", "hint": "ㅎㅈㅎ · 습관을 나타내요" },
+          { "blank": "현재진행형", "hint": "ㅎㅈㅈㅎㅎ · 지금 하는 중" }
+        ]
+      },
+      {
+        "text": "함정! 진행형에서 be동사를 빼먹으면 안 돼요. I {0} playing soccer now.처럼 be동사를 꼭 넣어요.",
+        "blanks": [{ "blank": "am", "hint": "aㅁ · I의 be동사" }]
+      },
+      {
+        "text": "be동사 뒤에는 동사원형-ing만 와요. She is {0} tennis.처럼 is 뒤에 plays를 쓰면 안 돼요.",
+        "blanks": [{ "blank": "playing", "hint": "pㅇㅇ · play + ing" }]
+      },
+      {
+        "text": "좋아하다·알다·가지다는 상태동사라서 진행형으로 쓰지 않아요. I {0} pizza.처럼 현재형으로 써요.",
+        "blanks": [{ "blank": "like", "hint": "lㅇㅋ · 좋아하다" }]
+      }
+    ],
+    "order": [
+      { "ko": "나는 매일 축구를 해.", "words": ["I", "play", "soccer", "every", "day."], "hint": "every day는 습관, 현재형!" },
+      { "ko": "그녀는 항상 밤에 책을 읽어.", "words": ["She", "always", "reads", "books", "at", "night."], "hint": "always는 습관, 현재형!" },
+      { "ko": "우리는 보통 정오에 점심을 먹어.", "words": ["We", "usually", "eat", "lunch", "at", "noon."], "hint": "usually는 습관, 현재형!" },
+      { "ko": "해는 동쪽에서 떠.", "words": ["The", "sun", "rises", "in", "the", "east."], "hint": "사실도 현재형!" },
+      { "ko": "나는 지금 축구를 하고 있어.", "words": ["I", "am", "playing", "soccer", "now."], "hint": "now는 진행형, am + -ing!" },
+      { "ko": "그는 지금 기타를 치고 있어.", "words": ["He", "is", "playing", "the", "guitar", "now."], "hint": "He는 is + -ing!" },
+      { "ko": "지금 비가 오고 있어.", "words": ["It", "is", "raining", "right", "now."], "hint": "now가 있으니 진행형!" },
+      { "ko": "그들은 지금 숙제를 하고 있어.", "words": ["They", "are", "doing", "their", "homework", "now."], "hint": "They는 are + -ing!" },
+      { "ko": "그녀는 지금 케이크를 만들고 있어.", "words": ["She", "is", "making", "a", "cake", "now."], "hint": "make는 e를 떼고 making!" },
+      { "ko": "그는 지금 공원에서 달리고 있어.", "words": ["He", "is", "running", "in", "the", "park", "now."], "hint": "run은 n을 하나 더 써서 running!" }
+    ],
+    "quiz": [
+      {
+        "q": "빈칸에 알맞은 것은? Look! She ______ a book now.",
+        "options": ["reads", "is reading", "read", "reading"],
+        "answer": 1,
+        "explain": "Look!, now는 지금 하고 있는 일이라서 현재진행형 is reading을 써요."
+      },
+      {
+        "q": "다음 중 어법상 알맞은 문장은 무엇일까요?",
+        "options": ["I am liking pizza very much.", "She is plays tennis every day.", "He plays soccer every day.", "She watching TV every night."],
+        "answer": 2,
+        "explain": "every day는 습관이라 현재형 plays를 써요. 상태동사 like는 -ing로 쓰지 않고, 진행형에는 be동사가 꼭 필요해요."
+      },
+      {
+        "q": "빈칸에 알맞은 것은? I ______ soccer now.",
+        "options": ["play", "plays", "am play", "am playing"],
+        "answer": 3,
+        "explain": "now가 있으니 현재진행형이에요. be동사 am + 동사원형-ing!"
+      },
+      {
+        "q": "빈칸에 알맞은 것은? She ______ books every night.",
+        "options": ["reads", "is reading", "read", "reading"],
+        "answer": 0,
+        "explain": "every night는 습관이라서 현재형 reads를 써요."
+      },
+      {
+        "q": "빈칸에 알맞은 것은? He ______ the guitar now.",
+        "options": ["play", "plays", "is playing", "is play"],
+        "answer": 2,
+        "explain": "now가 있으니 is + playing을 써요. is 뒤에는 동사원형-ing만 와요."
+      },
+      {
+        "q": "다음 중 현재진행형 문장은 무엇일까요?",
+        "options": ["She reads books every night.", "She is reading a book now.", "She likes books very much.", "She has many good books."],
+        "answer": 1,
+        "explain": "now가 있어서 지금 하고 있는 일, 즉 현재진행형 is reading을 쓴 문장이에요."
+      },
+      {
+        "q": "빈칸에 알맞은 것은? They ______ their homework now.",
+        "options": ["are doing", "is doing", "are do", "do"],
+        "answer": 0,
+        "explain": "They는 복수라서 be동사 are를 쓰고, 그 뒤에 doing을 써요."
+      },
+      {
+        "q": "빈칸에 알맞은 것은? She is ______ a cake now.",
+        "options": ["make", "makes", "maked", "making"],
+        "answer": 3,
+        "explain": "make는 e를 떼고 -ing를 붙여 making이 돼요."
+      },
+      {
+        "q": "빈칸에 알맞은 것은? He is ______ in the park now.",
+        "options": ["run", "runs", "running", "runing"],
+        "answer": 2,
+        "explain": "run은 짧은 모음 + 자음이라 n을 하나 더 쓰고 running이 돼요."
+      },
+      {
+        "q": "다음 중 현재형(습관)을 쓰기에 알맞은 말은 무엇일까요?",
+        "options": ["now", "every day", "Look!", "right now"],
+        "answer": 1,
+        "explain": "every day, always, usually는 습관이라서 현재형을 써요. now, Look!은 진행형 신호예요."
+      }
+    ]
+  },
+  "019": {
+    "notes": [
+      {
+        "text": "do동사는 세 얼굴이에요. '하다'라는 일반동사, 동사원형 {0}에서 '정말'을 강조하는 do, 다른 동사를 대신 받는 {1} do!",
+        "blanks": [
+          { "blank": "앞", "hint": "ㅇㅍ · 동사원형보다 먼저 와요" },
+          { "blank": "대동사", "hint": "ㄷㄷㅅ · 앞 동사를 대신해요" }
+        ]
+      },
+      {
+        "text": "강조의 do는 I, you, we, they에는 do, 3인칭 단수에는 {0}, 과거에는 did를 써요.",
+        "blanks": [{ "blank": "does", "hint": "dㅅ · 3인칭 단수 강조" }]
+      },
+      {
+        "text": "I {0} like this song!은 '이 노래 정말 좋아!'라는 강조 문장이에요.",
+        "blanks": [{ "blank": "do", "hint": "dㅇ · 강조의 do" }]
+      },
+      {
+        "text": "He {0} like pizza!는 '피자를 정말 좋아해!'라는 강조 문장이에요.",
+        "blanks": [{ "blank": "does", "hint": "dㅅ · 3인칭 단수 강조" }]
+      },
+      {
+        "text": "강조 뒤에도 꼭 동사원형! 3인칭 단수 강조 문장은 He does {0} pizza!가 맞아요.",
+        "blanks": [{ "blank": "like", "hint": "lㅇㅋ · 좋아하다" }]
+      },
+      {
+        "text": "대동사는 앞 문장의 동사를 대신해요. She likes coffee, and I {0} too.",
+        "blanks": [{ "blank": "do", "hint": "dㅇ · I의 대동사" }]
+      },
+      {
+        "text": "She went home, and I {0} too.는 과거 대동사예요.",
+        "blanks": [{ "blank": "did", "hint": "dㄷ · 과거 대동사" }]
+      },
+      {
+        "text": "함정! be동사는 대동사 do로 받지 않아요. I am happy, and she {0} too.",
+        "blanks": [{ "blank": "is", "hint": "iㅅ · be동사로 받아쳐요" }]
+      }
+    ],
+    "order": [
+      { "ko": "나는 이 노래가 정말 좋아!", "words": ["I", "do", "like", "this", "song!"], "hint": "강조의 do + 동사원형!" },
+      { "ko": "그는 피자를 정말 좋아해!", "words": ["He", "does", "like", "pizza!"], "hint": "3인칭 단수 강조는 does!" },
+      { "ko": "그녀는 숙제를 정말 끝냈어!", "words": ["She", "did", "finish", "her", "homework!"], "hint": "과거 강조는 did + 동사원형!" },
+      { "ko": "우리는 그 영화를 정말 즐겼어!", "words": ["We", "did", "enjoy", "the", "movie!"], "hint": "did 뒤에는 동사원형 enjoy!" },
+      { "ko": "그녀는 커피를 좋아하고, 나도 그래.", "words": ["She", "likes", "coffee,", "and", "I", "do", "too."], "hint": "대동사 do!" },
+      { "ko": "나는 축구를 하고, 그녀도 그래.", "words": ["I", "play", "soccer,", "and", "she", "does", "too."], "hint": "3인칭 단수 대동사 does!" },
+      { "ko": "그녀는 집에 갔고, 나도 그랬어.", "words": ["She", "went", "home,", "and", "I", "did", "too."], "hint": "과거 대동사 did!" },
+      { "ko": "그는 공부하지 않았지만 지금은 해.", "words": ["He", "didn't", "study,", "but", "he", "does", "now."], "hint": "지금은 does로 대신!" },
+      { "ko": "나는 행복하고, 그녀도 그래.", "words": ["I", "am", "happy,", "and", "she", "is", "too."], "hint": "be동사는 be동사로 받아요!" },
+      { "ko": "나는 매일 숙제를 해.", "words": ["I", "do", "my", "homework", "every", "day."], "hint": "여기서 do는 '하다'라는 일반동사!" }
+    ],
+    "quiz": [
+      {
+        "q": "빈칸에 알맞은 것은? He ______ like pizza! (정말 좋아해!)",
+        "options": ["do", "did", "does", "is"],
+        "answer": 2,
+        "explain": "He는 3인칭 단수라서 강조의 do로 does를 쓰고, 뒤에는 동사원형 like가 와요."
+      },
+      {
+        "q": "빈칸에 알맞은 것은? She ______ finish her homework! (정말 끝냈어!)",
+        "options": ["do", "did", "does", "was"],
+        "answer": 1,
+        "explain": "과거의 강조는 did를 쓰고, 뒤에는 동사원형 finish가 와요."
+      },
+      {
+        "q": "다음 중 어법상 알맞은 문장은 무엇일까요?",
+        "options": ["He does likes pizza.", "She did went home.", "I do liked this song.", "He does like pizza."],
+        "answer": 3,
+        "explain": "강조 뒤에는 동사원형이 와요. does likes, did went, do liked는 모두 틀려요."
+      },
+      {
+        "q": "빈칸에 알맞은 것은? She likes coffee, and I ______ too.",
+        "options": ["do", "does", "did", "am"],
+        "answer": 0,
+        "explain": "앞 동사 likes를 대신하는 대동사라서 I에 맞춰 do를 써요."
+      },
+      {
+        "q": "빈칸에 알맞은 것은? She went home, and I ______ too.",
+        "options": ["do", "does", "did", "was"],
+        "answer": 2,
+        "explain": "과거 대동사는 did예요. went를 대신해서 did too!"
+      },
+      {
+        "q": "빈칸에 알맞은 것은? I am happy, and she ______ too.",
+        "options": ["do", "does", "did", "is"],
+        "answer": 3,
+        "explain": "am은 be동사라서 대동사 do가 아니라 be동사 is로 받아쳐요."
+      },
+      {
+        "q": "빈칸에 알맞은 것은? I play soccer, and he ______ too.",
+        "options": ["do", "does", "did", "is"],
+        "answer": 1,
+        "explain": "he는 3인칭 단수라서 대동사 does를 써요."
+      },
+      {
+        "q": "'I do my homework.'에서 do의 뜻은 무엇일까요?",
+        "options": ["하다", "정말", "~도 아니다", "이었다"],
+        "answer": 0,
+        "explain": "my homework가 목적어로 있으니 '하다'라는 뜻의 일반동사예요."
+      },
+      {
+        "q": "빈칸에 알맞은 것은? They ______ enjoy the movie! (정말 즐겼어!)",
+        "options": ["do", "does", "did", "was"],
+        "answer": 2,
+        "explain": "과거 강조는 주어가 누구든 did를 써요. enjoy는 동사원형!"
+      },
+      {
+        "q": "다음 중 be동사를 대동사로 받은 문장은 무엇일까요?",
+        "options": ["She is happy, and I do too.", "She is happy, and I am too.", "She went home, and I did too.", "She likes tea, and I do too."],
+        "answer": 1,
+        "explain": "be동사는 대동사 do가 아니라 be동사로 받아서 am too라고 해요."
+      }
+    ]
+  },
+  "020": {
+    "notes": [
+      {
+        "text": "감각동사 뒤에는 부사가 아니라 {0}가 와요.",
+        "blanks": [{ "blank": "형용사", "hint": "ㅎㅇㅅ · 꾸밈말" }]
+      },
+      {
+        "text": "다섯 감각동사는 look, sound, smell, taste, {0}이고, 모두 뒤에 {1}가 와요.",
+        "blanks": [
+          { "blank": "feel", "hint": "fㅇㄹ · 느껴지다" },
+          { "blank": "형용사", "hint": "ㅎㅇㅅ · 꾸밈말" }
+        ]
+      },
+      {
+        "text": "You {0} tired today.는 '너 오늘 피곤해 보여'예요.",
+        "blanks": [{ "blank": "look", "hint": "lㅇㅋ · ~해 보이다" }]
+      },
+      {
+        "text": "The flower {0} sweet.는 '꽃에서 달콤한 냄새가 나'예요.",
+        "blanks": [{ "blank": "smells", "hint": "sㅁㄹㅅ · smell + s" }]
+      },
+      {
+        "text": "This soup {0} delicious.는 '이 수프는 맛있어'예요.",
+        "blanks": [{ "blank": "tastes", "hint": "tㅇㅅㅅ · taste + s" }]
+      },
+      {
+        "text": "감각동사 뒤에 명사를 붙이고 싶으면 {0}를 써요. '공주처럼 보여'처럼요.",
+        "blanks": [{ "blank": "like", "hint": "lㅇㅋ · ~처럼" }]
+      },
+      {
+        "text": "함정! She looks {0}은 틀려요. look 뒤에는 부사 -ly가 아니라 형용사 happy를 써요.",
+        "blanks": [{ "blank": "happily", "hint": "hㅇㅍㄹ · happy의 부사" }]
+      },
+      {
+        "text": "The pillow {0} soft.는 '베개가 폭신해'예요.",
+        "blanks": [{ "blank": "feels", "hint": "fㅇㄹㅅ · feel + s" }]
+      }
+    ],
+    "order": [
+      { "ko": "너 오늘 피곤해 보여.", "words": ["You", "look", "tired", "today."], "hint": "look 뒤에는 형용사 tired!" },
+      { "ko": "그녀는 행복해 보여.", "words": ["She", "looks", "happy."], "hint": "She는 한 명이라 looks!" },
+      { "ko": "그 피자는 맛있어 보여.", "words": ["The", "pizza", "looks", "delicious."], "hint": "look 뒤에는 형용사!" },
+      { "ko": "네 생각은 좋게 들려.", "words": ["Your", "idea", "sounds", "great."], "hint": "sounds는 '들리다'!" },
+      { "ko": "꽃에서 달콤한 냄새가 나.", "words": ["The", "flower", "smells", "sweet."], "hint": "smell 뒤에도 형용사!" },
+      { "ko": "이 우유는 이상한 냄새가 나.", "words": ["This", "milk", "smells", "bad."], "hint": "bad는 형용사!" },
+      { "ko": "수프가 맛있어.", "words": ["The", "soup", "tastes", "delicious."], "hint": "taste는 '맛이 나다'!" },
+      { "ko": "이 쿠키는 달콤해.", "words": ["These", "cookies", "taste", "sweet."], "hint": "cookies는 복수라 taste!" },
+      { "ko": "베개가 폭신해.", "words": ["The", "pillow", "feels", "soft."], "hint": "feel은 '느껴지다'!" },
+      { "ko": "그녀는 공주처럼 보여.", "words": ["She", "looks", "like", "a", "princess."], "hint": "명사 앞에는 like!" }
+    ],
+    "quiz": [
+      {
+        "q": "빈칸에 알맞은 것은? This soup tastes ______.",
+        "options": ["deliciously", "like delicious", "deliciousness", "delicious"],
+        "answer": 3,
+        "explain": "감각동사 taste 뒤에는 부사 deliciously가 아니라 형용사 delicious가 와요."
+      },
+      {
+        "q": "다음 중 어법상 알맞은 문장은 무엇일까요?",
+        "options": ["She looks happy.", "She looks happily.", "She looks a princess.", "She looks like happy."],
+        "answer": 0,
+        "explain": "감각동사 look 뒤에는 부사 happily가 아니라 형용사 happy가 와요."
+      },
+      {
+        "q": "빈칸에 알맞은 것은? The flower ______ sweet.",
+        "options": ["smell", "smelling", "smells", "is smell"],
+        "answer": 2,
+        "explain": "The flower는 하나라서 smell에 -s를 붙여 smells를 써요."
+      },
+      {
+        "q": "빈칸에 알맞은 것은? She looks ______ a princess.",
+        "options": ["happy", "like", "as", "so"],
+        "answer": 1,
+        "explain": "감각동사 뒤에 명사가 오면 like를 써서 '~처럼 보이다'라고 해요."
+      },
+      {
+        "q": "빈칸에 알맞은 것은? Your idea ______ great.",
+        "options": ["sound", "sounding", "is sound", "sounds"],
+        "answer": 3,
+        "explain": "Your idea는 하나라서 sound에 -s를 붙여 sounds를 써요."
+      },
+      {
+        "q": "빈칸에 알맞은 것은? That sounds ______.",
+        "options": ["well", "good", "goodly", "goodness"],
+        "answer": 1,
+        "explain": "감각동사 sound 뒤에는 형용사 good이 와요. well은 부사예요."
+      },
+      {
+        "q": "빈칸에 알맞은 것은? The pillow feels ______.",
+        "options": ["soft", "softly", "softness", "soften"],
+        "answer": 0,
+        "explain": "감각동사 feel 뒤에는 형용사 soft가 와요."
+      },
+      {
+        "q": "빈칸에 알맞은 것은? These cookies ______ sweet.",
+        "options": ["tastes", "tasting", "taste", "is taste"],
+        "answer": 2,
+        "explain": "These cookies는 복수라서 동사원형 taste를 써요."
+      },
+      {
+        "q": "빈칸에 알맞은 것은? This milk smells ______.",
+        "options": ["well", "goodly", "badly", "bad"],
+        "answer": 3,
+        "explain": "smell 뒤에는 부사 badly가 아니라 형용사 bad가 와요."
+      },
+      {
+        "q": "'The pizza looks delicious.'의 뜻으로 알맞은 것은 무엇일까요?",
+        "options": ["그 피자는 정말 맛있어.", "그 피자는 맛있어 보여.", "그 피자는 맛있게 먹어.", "그 피자는 맛이 없어 보여."],
+        "answer": 1,
+        "explain": "look은 '~해 보이다'라서 '그 피자는 맛있어 보여'라는 뜻이에요."
+      }
+    ]
+  },
+  "021": {
+    "notes": [
+      {
+        "text": "한국어는 '나는 피자를 좋아한다'지만 영어는 I like pizza예요. 주어, {0}, 목적어 순서예요.",
+        "blanks": [{ "blank": "동사", "hint": "ㄷㅅ · 주어의 동작" }]
+      },
+      {
+        "text": "영어 문장은 '누가 + 어떻게 한다' 뼈대가 먼저예요. 주어 다음에는 바로 {0}가 오고, 목적어나 보어는 그 뒤에 와요.",
+        "blanks": [{ "blank": "동사", "hint": "ㄷㅅ · 주어의 동작" }]
+      },
+      {
+        "text": "Birds {0}.처럼 주어와 동사만으로도 문장이 돼요.",
+        "blanks": [{ "blank": "sing", "hint": "sㅇ · 노래하다" }]
+      },
+      {
+        "text": "She {0} kind.처럼 be동사도 주어 다음에 바로 와요.",
+        "blanks": [{ "blank": "is", "hint": "iㅅ · be동사" }]
+      },
+      {
+        "text": "장소와 때를 나타내는 말은 맨 {0}에 와요. I play soccer at school every day.에서 at school은 장소, every day는 {1}예요.",
+        "blanks": [
+          { "blank": "뒤", "hint": "ㄷ · 문장의 끝쪽" },
+          { "blank": "시간", "hint": "ㅅㄱ · 때" }
+        ]
+      },
+      {
+        "text": "함정! 영어는 주어를 절대 생략하지 않아요. '피자 좋아해'는 {0} like pizza.처럼 주어를 꼭 넣어요.",
+        "blanks": [{ "blank": "I", "hint": "I · 나" }]
+      },
+      {
+        "text": "함정! 한국어식 I pizza like는 틀려요. She {0} a book.처럼 동사가 주어 바로 뒤에 와야 해요.",
+        "blanks": [{ "blank": "reads", "hint": "rㅇㄷㅅ · read + s" }]
+      },
+      {
+        "text": "함정! 한 문장에 동사는 하나! be동사와 일반동사를 같이 쓰면 틀려요. She {0} pizza.처럼 동사 하나만 써요.",
+        "blanks": [{ "blank": "likes", "hint": "lㅇㅋㅅ · like + s" }]
+      }
+    ],
+    "order": [
+      { "ko": "나는 달린다.", "words": ["I", "run."], "hint": "주어 다음에 바로 동사!" },
+      { "ko": "새들이 노래한다.", "words": ["Birds", "sing."], "hint": "주어 다음에 바로 동사!" },
+      { "ko": "그녀는 미소 짓는다.", "words": ["She", "smiles."], "hint": "주어 + 동사!" },
+      { "ko": "나는 피자를 좋아한다.", "words": ["I", "like", "pizza."], "hint": "한국어와 달리 동사가 목적어 앞에!" },
+      { "ko": "학생들은 영어를 공부한다.", "words": ["The", "students", "study", "English."], "hint": "주어, 동사, 목적어 순서!" },
+      { "ko": "그녀는 친절하다.", "words": ["She", "is", "kind."], "hint": "be동사도 주어 바로 다음에!" },
+      { "ko": "그는 의사다.", "words": ["He", "is", "a", "doctor."], "hint": "주어 + is + 명사!" },
+      { "ko": "나는 매일 학교에서 축구를 해.", "words": ["I", "play", "soccer", "at", "school", "every", "day."], "hint": "장소와 시간은 맨 뒤에!" },
+      { "ko": "우리는 일요일마다 축구를 해.", "words": ["We", "play", "soccer", "on", "Sundays."], "hint": "시간은 맨 뒤에!" },
+      { "ko": "그녀는 책을 읽는다.", "words": ["She", "reads", "a", "book."], "hint": "주어 다음에 바로 동사 reads!" }
+    ],
+    "quiz": [
+      {
+        "q": "빈칸에 알맞은 것은? ______ play soccer at school every day.",
+        "options": ["I", "I am", "Am I", "I do"],
+        "answer": 0,
+        "explain": "주어 I 다음에는 바로 동사 play가 와요. I am play처럼 동사를 두 개 쓰면 안 돼요."
+      },
+      {
+        "q": "다음 중 어법상 알맞은 문장은 무엇일까요?",
+        "options": ["I am like pizza.", "She a book reads.", "We play soccer.", "She is likes pizza."],
+        "answer": 2,
+        "explain": "영어는 주어 + 동사 + 목적어 순서예요. '우리는 축구를 해'는 We play soccer.가 돼요."
+      },
+      {
+        "q": "빈칸에 알맞은 것은? She ______ a book.",
+        "options": ["read", "reads", "reading", "is read"],
+        "answer": 1,
+        "explain": "She는 한 명이라 read에 -s를 붙여 reads를 써요."
+      },
+      {
+        "q": "빈칸에 알맞은 것은? I ______ pizza.",
+        "options": ["am like", "am", "likes", "like"],
+        "answer": 3,
+        "explain": "한 문장에 동사는 하나예요. I like pizza.처럼 일반동사 like만 써요."
+      },
+      {
+        "q": "빈칸에 알맞은 것은? ______ is kind.",
+        "options": ["She", "He is", "She is", "Her"],
+        "answer": 0,
+        "explain": "주어 She 다음에 be동사 is가 와서 She is kind.가 돼요."
+      },
+      {
+        "q": "다음 중 주어가 빠져서 틀린 문장은 무엇일까요?",
+        "options": ["Birds sing.", "Like pizza.", "She smiles.", "I run."],
+        "answer": 1,
+        "explain": "영어는 주어를 생략하지 않아요. I like pizza.처럼 주어 I를 꼭 넣어요."
+      },
+      {
+        "q": "빈칸에 알맞은 것은? I play soccer ______.",
+        "options": ["every day at school", "school at every day", "at school every day", "at every school day"],
+        "answer": 2,
+        "explain": "장소가 먼저, 시간이 뒤! at school every day 순서예요."
+      },
+      {
+        "q": "빈칸에 알맞은 것은? The students ______ English.",
+        "options": ["study", "studies", "studying", "is study"],
+        "answer": 0,
+        "explain": "The students는 복수 주어라서 동사원형 study를 써요."
+      },
+      {
+        "q": "'그녀는 책을 읽는다'를 영어로 바르게 쓴 것은 무엇일까요?",
+        "options": ["She a book reads.", "She reads book a.", "Reads she a book.", "She reads a book."],
+        "answer": 3,
+        "explain": "주어 She 다음에 동사 reads, 그다음 목적어 a book 순서예요."
+      },
+      {
+        "q": "빈칸에 알맞은 것은? He ______ a doctor.",
+        "options": ["are", "am", "is", "be"],
+        "answer": 2,
+        "explain": "He는 3인칭 단수라서 be동사 is를 써요."
+      }
+    ]
+  },
+  "022": {
+    "notes": [
+      {
+        "text": "문장은 네 기둥이에요. 주어는 '누가, 무엇이', 동사는 주어의 동작이나 {0}예요. 주어는 보통 문장 {1}에 와요.",
+        "blanks": [
+          { "blank": "상태", "hint": "ㅅㅌ · 어떤 형편" },
+          { "blank": "맨 앞", "hint": "ㅁㅇ · 첫 자리" }
+        ]
+      },
+      {
+        "text": "목적어는 동작의 {0}, 즉 '~을, ~를'에 답하는 말이에요.",
+        "blanks": [{ "blank": "대상", "hint": "ㄷㅅ · 동작이 향하는 것" }]
+      },
+      {
+        "text": "보어는 주어를 {0} 설명하는 말이에요. I am a student.의 a student가 그래요. This flower smells {1}.처럼 주어와 보어가 같으면 등호가 성립해요.",
+        "blanks": [
+          { "blank": "보충", "hint": "ㅂㅊ · 더 채워 주는 말" },
+          { "blank": "sweet", "hint": "sㅇㅌ · 달콤한" }
+        ]
+      },
+      {
+        "text": "등호로 구분해요. I am a student.는 '나는 학생이다'라서 등호가 성립하고 {0}예요.",
+        "blanks": [{ "blank": "보어", "hint": "ㅂㅇ · 주어를 채워 설명" }]
+      },
+      {
+        "text": "I like dogs.는 '나는 개가 아니다'라서 등호가 성립하지 않고 {0}예요.",
+        "blanks": [{ "blank": "목적어", "hint": "ㅁㅈㅇ · ~을, ~를" }]
+      },
+      {
+        "text": "She {0} a doctor.는 '그녀는 의사를 만났어'라서 a doctor가 목적어예요.",
+        "blanks": [{ "blank": "met", "hint": "mㅌ · meet의 과거형" }]
+      },
+      {
+        "text": "She {0} a doctor.는 '그녀는 의사야'라서 a doctor가 보어예요.",
+        "blanks": [{ "blank": "is", "hint": "iㅅ · be동사" }]
+      },
+      {
+        "text": "Birds sing in the park.에서 in the park는 주어도 목적어도 아닌 {0}예요.",
+        "blanks": [{ "blank": "전치사구", "hint": "ㅈㅊㅅㄱ · 전치사 + 명사" }]
+      }
+    ],
+    "order": [
+      { "ko": "새들이 노래한다.", "words": ["Birds", "sing."], "hint": "동사 sing, 주어는 Birds!" },
+      { "ko": "그 아기가 운다.", "words": ["The", "baby", "cries."], "hint": "동사 cries, 주어는 The baby!" },
+      { "ko": "그녀는 책을 읽는다.", "words": ["She", "reads", "a", "book."], "hint": "무엇을? a book이 목적어!" },
+      { "ko": "나는 개를 좋아한다.", "words": ["I", "like", "dogs."], "hint": "등호가 성립하지 않으니 목적어!" },
+      { "ko": "우리는 영어를 공부한다.", "words": ["We", "study", "English."], "hint": "English가 목적어!" },
+      { "ko": "나는 학생이다.", "words": ["I", "am", "a", "student."], "hint": "나는 학생 = 등호 성립, 보어!" },
+      { "ko": "그녀는 친절하다.", "words": ["She", "is", "kind."], "hint": "kind는 주어의 상태를 설명하는 보어!" },
+      { "ko": "이 꽃은 달콤한 냄새가 난다.", "words": ["This", "flower", "smells", "sweet."], "hint": "smells 뒤 sweet은 보어!" },
+      { "ko": "그녀는 의사를 만났다.", "words": ["She", "met", "a", "doctor."], "hint": "만난 대상이니 a doctor는 목적어!" },
+      { "ko": "그녀는 간호사다.", "words": ["She", "is", "a", "nurse."], "hint": "등호가 맞으니 a nurse는 보어!" }
+    ],
+    "quiz": [
+      {
+        "q": "She is a nurse.에서 a nurse는 문장의 무엇일까요?",
+        "options": ["주어", "보어", "목적어", "동사"],
+        "answer": 1,
+        "explain": "그녀는 간호사와 같으니 등호가 성립해요. 주어를 보충 설명하는 보어예요."
+      },
+      {
+        "q": "다음 중 목적어가 있는 문장은 무엇일까요?",
+        "options": ["She is kind.", "She is a nurse.", "She is a teacher.", "She met a doctor."],
+        "answer": 3,
+        "explain": "She met a doctor.는 '그녀는 의사를 만났다'라서 a doctor가 목적어예요. 나머지는 모두 보어예요."
+      },
+      {
+        "q": "I am a student.에서 a student의 역할은 무엇일까요?",
+        "options": ["보어", "주어", "목적어", "전치사구"],
+        "answer": 0,
+        "explain": "'나는 학생이다'라서 등호가 성립해요. 이때 a student는 주어를 보충 설명하는 보어예요."
+      },
+      {
+        "q": "I like dogs.에서 dogs는 문장의 무엇일까요?",
+        "options": ["보어", "주어", "목적어", "동사"],
+        "answer": 2,
+        "explain": "'나는 개와 같다'가 아니라서 등호가 성립하지 않아요. 동작의 대상인 목적어예요."
+      },
+      {
+        "q": "Birds sing in the park.에서 in the park의 역할은 무엇일까요?",
+        "options": ["주어", "목적어", "보어", "꾸며 주는 말"],
+        "answer": 3,
+        "explain": "in the park는 장소를 알려 주는 전치사구로, 주어나 목적어가 아니라 동사를 꾸며 주는 말이에요."
+      },
+      {
+        "q": "다음 중 보어가 있는 문장은 무엇일까요?",
+        "options": ["I love pizza.", "My dad is a cook.", "She reads a book.", "Birds sing."],
+        "answer": 1,
+        "explain": "My dad is a cook.은 '아빠는 요리사다'라서 등호가 성립해요. a cook은 보어예요."
+      },
+      {
+        "q": "She is a nurse.와 She met a nurse.에서 a nurse의 역할은 각각 무엇일까요?",
+        "options": ["둘 다 목적어", "목적어, 보어", "보어, 목적어", "둘 다 보어"],
+        "answer": 2,
+        "explain": "She is a nurse.는 등호가 성립해 보어, She met a nurse.는 만난 대상이라 목적어예요."
+      },
+      {
+        "q": "한 문장에서 동사의 동작 대상이 되는 말, '~을, ~를'에 답하는 요소는 무엇일까요?",
+        "options": ["목적어", "주어", "보어", "동사"],
+        "answer": 0,
+        "explain": "동작의 대상, '무엇을?'에 답하는 말은 목적어예요."
+      },
+      {
+        "q": "'그 꽃은 달콤한 냄새가 난다'에서 sweet의 역할은 무엇일까요?",
+        "options": ["목적어", "보어", "주어", "동사"],
+        "answer": 1,
+        "explain": "This flower smells sweet.에서 sweet는 꽃의 상태를 보충 설명하는 보어예요."
+      },
+      {
+        "q": "다음 중 어법상 알맞은 문장은 무엇일까요?",
+        "options": ["I am like dogs.", "She is met a doctor.", "I am a student.", "The birds sings."],
+        "answer": 2,
+        "explain": "I am a student.는 be동사 뒤에 보어가 온 바른 문장이에요. be동사와 일반동사를 함께 쓰면 틀려요."
+      }
+    ]
+  },
+  "023": {
+    "notes": [
+      {
+        "text": "명사는 사람, 사물, 장소, {0}의 이름이에요. teacher, book, school, love가 모두 명사예요.",
+        "blanks": [{ "blank": "개념", "hint": "ㄱㄴ · 눈에 안 보이는 생각" }]
+      },
+      {
+        "text": "명사는 문장에서 주어·목적어·{0} 역할을 하고, 전치사 뒤에도 와요.",
+        "blanks": [{ "blank": "보어", "hint": "ㅂㅇ · 주어를 채워 설명" }]
+      },
+      {
+        "text": "The {0} is kind.처럼 문장 맨 앞에 있으면 주어예요.",
+        "blanks": [{ "blank": "teacher", "hint": "tㅇㅊㅇ · 선생님" }]
+      },
+      {
+        "text": "I love the {0}.처럼 동사 뒤에 있으면 목적어예요.",
+        "blanks": [{ "blank": "dog", "hint": "dㄱ · 개" }]
+      },
+      {
+        "text": "He is a {0}.처럼 be동사 뒤에 있으면 보어예요.",
+        "blanks": [{ "blank": "doctor", "hint": "dㅇㅌㅇ · 의사" }]
+      },
+      {
+        "text": "셀 수 있는 명사는 하나면 a dog, 여럿이면 two {0}처럼 {1}형으로 써요.",
+        "blanks": [
+          { "blank": "dogs", "hint": "dㄱㅅ · dog + s" },
+          { "blank": "복수", "hint": "ㅂㅅ · 여럿" }
+        ]
+      },
+      {
+        "text": "셀 수 없는 명사에는 복수형이 없고 a/an도 쓰지 않아요. {0} is important for us.",
+        "blanks": [{ "blank": "Water", "hint": "Wㅇㅌ · 물" }]
+      },
+      {
+        "text": "고유명사는 첫 글자를 {0}로 써요. Seoul, Busan처럼 도시와 사람 이름 앞에 씁니다.",
+        "blanks": [{ "blank": "대문자", "hint": "ㄷㅁㅈ · ABC처럼 큰 글자" }]
+      }
+    ],
+    "order": [
+      { "ko": "그 선생님은 친절하다.", "words": ["The", "teacher", "is", "kind."], "hint": "맨 앞 teacher가 주어!" },
+      { "ko": "그녀는 책을 읽는다.", "words": ["She", "reads", "a", "book."], "hint": "동사 뒤 a book이 목적어!" },
+      { "ko": "그는 의사다.", "words": ["He", "is", "a", "doctor."], "hint": "be동사 뒤 doctor가 보어!" },
+      { "ko": "나는 학생이다.", "words": ["I", "am", "a", "student."], "hint": "주어 = 보어!" },
+      { "ko": "나는 강아지 한 마리가 있다.", "words": ["I", "have", "a", "dog."], "hint": "하나면 a dog!" },
+      { "ko": "그녀는 책 두 권을 가지고 있다.", "words": ["She", "has", "two", "books."], "hint": "여럿이면 books!" },
+      { "ko": "서울은 아름답다.", "words": ["Seoul", "is", "beautiful."], "hint": "고유명사는 첫 글자 대문자!" },
+      { "ko": "나는 매일 우유를 마신다.", "words": ["I", "drink", "milk", "every", "day."], "hint": "milk는 셀 수 없는 물질명사!" },
+      { "ko": "사랑은 우리를 행복하게 만든다.", "words": ["Love", "makes", "us", "happy."], "hint": "Love는 셀 수 없는 추상명사!" },
+      { "ko": "물은 우리에게 중요하다.", "words": ["Water", "is", "important", "for", "us."], "hint": "Water는 셀 수 없는 명사!" }
+    ],
+    "quiz": [
+      {
+        "q": "빈칸에 알맞은 것은? ______ is important for us.",
+        "options": ["A water", "Waters", "Water", "The waters"],
+        "answer": 2,
+        "explain": "water는 셀 수 없는 물질명사라서 a나 복수형을 붙이지 않고 Water라고 써요."
+      },
+      {
+        "q": "다음 중 어법상 알맞은 문장은 무엇일까요?",
+        "options": ["Seoul is beautiful.", "seoul is beautiful.", "She has two book.", "He is doctor."],
+        "answer": 0,
+        "explain": "고유명사 Seoul은 첫 글자를 대문자로 써요. two books, He is a doctor.도 바르게 고쳐요."
+      },
+      {
+        "q": "빈칸에 알맞은 것은? She reads ______.",
+        "options": ["book", "a book", "two book", "a books"],
+        "answer": 1,
+        "explain": "셀 수 있는 명사 하나에는 a를 붙여 a book이라고 해요."
+      },
+      {
+        "q": "The dog is cute.에서 The dog은 문장의 무엇일까요?",
+        "options": ["목적어", "보어", "동사", "주어"],
+        "answer": 3,
+        "explain": "문장 맨 앞에서 '누가'를 나타내니 주어예요."
+      },
+      {
+        "q": "I love the dog.에서 the dog는 문장의 무엇일까요?",
+        "options": ["주어", "보어", "목적어", "동사"],
+        "answer": 2,
+        "explain": "동사 love 뒤에서 동작의 대상이 되니 목적어예요."
+      },
+      {
+        "q": "It is a dog.에서 a dog는 문장의 무엇일까요?",
+        "options": ["주어", "보어", "목적어", "동사"],
+        "answer": 1,
+        "explain": "be동사 is 뒤에서 주어 It을 설명하니 보어예요."
+      },
+      {
+        "q": "다음 중 셀 수 없는 명사는 무엇일까요?",
+        "options": ["milk", "dog", "book", "apple"],
+        "answer": 0,
+        "explain": "milk는 물질명사라서 셀 수 없어요. 복수형 milks도 쓰지 않아요."
+      },
+      {
+        "q": "다음 중 명사가 보어로 쓰인 문장은 무엇일까요?",
+        "options": ["The teacher is kind.", "She reads a book.", "I love the dog.", "He is a doctor."],
+        "answer": 3,
+        "explain": "He is a doctor.에서 a doctor는 be동사 뒤에서 He를 설명하는 보어예요."
+      },
+      {
+        "q": "빈칸에 알맞은 것은? She has two ______.",
+        "options": ["book", "books", "a book", "bookes"],
+        "answer": 1,
+        "explain": "둘 이상이면 셀 수 있는 명사에 -s를 붙여 books라고 해요."
+      },
+      {
+        "q": "다음 중 사람·사물·장소·개념의 이름을 나타내는 품사는 무엇일까요?",
+        "options": ["동사", "형용사", "명사", "부사"],
+        "answer": 2,
+        "explain": "사람, 사물, 장소, 개념의 이름은 모두 명사예요."
+      }
+    ]
+  },
+  "024": {
+    "notes": [
+      {
+        "text": "대명사는 명사를 대신하는 말이에요. 반복을 피하고 문장을 짧고 {0}하게 만들어요.",
+        "blanks": [{ "blank": "자연스럽게", "hint": "ㅈㅇㅅㄹㅇ · 어색하지 않게" }]
+      },
+      {
+        "text": "대명사는 인칭대명사, 지시대명사, {0}대명사, 의문대명사 네 종류예요.",
+        "blanks": [{ "blank": "부정", "hint": "ㅂㅈ · 특정하지 않음" }]
+      },
+      {
+        "text": "남자는 he, 여자는 she, 사물은 {0}, 여럿은 they예요.",
+        "blanks": [{ "blank": "it", "hint": "iㅌ · 사물 하나" }]
+      },
+      {
+        "text": "어머니 한 명은 he가 아니라 {0}로 받아요. My mother is a teacher. She is busy.",
+        "blanks": [{ "blank": "she", "hint": "sㅎ · 여자 한 명" }]
+      },
+      {
+        "text": "지시대명사: 가까우면 this, 멀면 {0}을 써요.",
+        "blanks": [{ "blank": "that", "hint": "tㅎㅌ · 저것" }]
+      },
+      {
+        "text": "부정대명사: I have two pens. {0} is red.처럼 특정하지 않은 하나는 one, 몇몇을 뜻하는 말은 {1}이에요.",
+        "blanks": [
+          { "blank": "One", "hint": "Oㅇ · 하나" },
+          { "blank": "some", "hint": "sㅇ · 몇몇" }
+        ]
+      },
+      {
+        "text": "의문대명사: 사람이면 {0}, 사물이면 what을 써요.",
+        "blanks": [{ "blank": "Who", "hint": "Wㅎ · 누구" }]
+      },
+      {
+        "text": "함정! My shoes are new.는 두 짝이라서 It이 아니라 {0} are nice.처럼 받아요.",
+        "blanks": [{ "blank": "They", "hint": "Tㅇ · 여럿" }]
+      }
+    ],
+    "order": [
+      { "ko": "이것은 내 가방이야.", "words": ["This", "is", "my", "bag."], "hint": "가까우면 this!" },
+      { "ko": "저것은 우리 학교야.", "words": ["That", "is", "my", "school."], "hint": "멀면 that!" },
+      { "ko": "그 소년은 내 친구야.", "words": ["That", "boy", "is", "my", "friend."], "hint": "That boy를 He로 받아요!" },
+      { "ko": "그는 친절해.", "words": ["He", "is", "kind."], "hint": "남자 한 명은 he!" },
+      { "ko": "그녀는 열 살이야.", "words": ["She", "is", "ten."], "hint": "여자 한 명은 she!" },
+      { "ko": "그것은 새것이야.", "words": ["It", "is", "new."], "hint": "사물 하나는 it!" },
+      { "ko": "그들은 행복해.", "words": ["They", "are", "happy."], "hint": "여럿은 they!" },
+      { "ko": "내 신발은 새것이야.", "words": ["My", "shoes", "are", "new."], "hint": "shoes는 두 짝이라 복수!" },
+      { "ko": "저 사람은 누구니?", "words": ["Who", "is", "that?"], "hint": "사람을 물을 땐 who!" },
+      { "ko": "이것은 무엇이니?", "words": ["What", "is", "this?"], "hint": "사물을 물을 땐 what!" }
+    ],
+    "quiz": [
+      {
+        "q": "빈칸에 알맞은 것은? My sister is a singer. ______ is famous.",
+        "options": ["He", "She", "They", "It"],
+        "answer": 1,
+        "explain": "sister는 여자 한 명이라서 She로 받아요."
+      },
+      {
+        "q": "빈칸에 알맞은 것은? My shoes are new. ______ are nice.",
+        "options": ["He", "It", "They", "She"],
+        "answer": 2,
+        "explain": "shoes는 두 짝, 즉 복수라서 They로 받아요."
+      },
+      {
+        "q": "다음 중 어법상 알맞은 문장은 무엇일까요?",
+        "options": ["The pencil is new. It is new.", "My shoes are new. It is nice.", "The apples are sweet. It is sweet.", "My sister is kind. He is kind."],
+        "answer": 0,
+        "explain": "pencil은 사물 하나라서 It으로 받아요. 나머지는 복수나 여자를 맞는 대명사로 고쳐야 해요."
+      },
+      {
+        "q": "다음 중 멀리 있는 것을 가리키는 지시대명사는 무엇일까요?",
+        "options": ["this", "these", "those", "that"],
+        "answer": 3,
+        "explain": "가까우면 this, 멀면 that을 써요."
+      },
+      {
+        "q": "빈칸에 알맞은 것은? My mother is a teacher. ______ is busy.",
+        "options": ["He", "She", "It", "They"],
+        "answer": 1,
+        "explain": "mother는 여자 한 명이라서 She로 받아요."
+      },
+      {
+        "q": "빈칸에 알맞은 것은? ______ is that? (저 사람은 누구니?)",
+        "options": ["Who", "What", "Where", "How"],
+        "answer": 0,
+        "explain": "사람이 누구인지 물을 때는 의문대명사 Who를 써요."
+      },
+      {
+        "q": "빈칸에 알맞은 것은? The pencil is new. ______ is red.",
+        "options": ["He", "She", "They", "It"],
+        "answer": 3,
+        "explain": "pencil은 사물 하나라서 It으로 받아요."
+      },
+      {
+        "q": "빈칸에 알맞은 것은? This is my pen. ______ is new.",
+        "options": ["He", "She", "It", "They"],
+        "answer": 2,
+        "explain": "pen은 사물 하나라서 It으로 받아요."
+      },
+      {
+        "q": "빈칸에 알맞은 것은? I have two pens. ______ is red.",
+        "options": ["Some", "One", "All", "Who"],
+        "answer": 1,
+        "explain": "두 개 중 특정하지 않은 하나를 가리킬 때 부정대명사 One을 써요."
+      },
+      {
+        "q": "다음 중 대명사의 쓰임으로 알맞은 것은 무엇일까요?",
+        "options": ["명사를 대신해서 문장을 길게 만든다", "명사의 성질을 꾸며 준다", "동작의 대상을 나타낸다", "명사를 대신해서 반복을 줄인다"],
+        "answer": 3,
+        "explain": "대명사는 명사를 대신해서 같은 말의 반복을 줄이고 문장을 짧고 자연스럽게 만들어요."
+      }
+    ]
+  },
+  "025": {
+    "notes": [
+      {
+        "text": "동사는 주어의 {0}과 상태를 나타내는 문장의 심장이에요.",
+        "blanks": [{ "blank": "동작", "hint": "ㄷㅈ · 움직이는 일" }]
+      },
+      {
+        "text": "동사는 be동사, 일반동사, {0} 세 가족이에요.",
+        "blanks": [{ "blank": "조동사", "hint": "ㅈㄷㅅ · 동사를 도와주는 말" }]
+      },
+      {
+        "text": "be동사는 '이다, {0}'라는 뜻이에요. She {1} very kind.처럼 상태나 위치를 나타내요.",
+        "blanks": [
+          { "blank": "있다", "hint": "ㅇㄷ · 존재를 나타내요" },
+          { "blank": "is", "hint": "iㅅ · be동사" }
+        ]
+      },
+      {
+        "text": "일반동사는 '~하다'라는 뜻으로 동작과 {0}을 나타내요. She {1} very fast.처럼요.",
+        "blanks": [
+          { "blank": "마음", "hint": "ㅁㅇ · 좋아하다 같은 느낌" },
+          { "blank": "runs", "hint": "rㅇㅅ · run + s" }
+        ]
+      },
+      {
+        "text": "조동사는 동사를 도와주는 말이에요. can은 '~할 수 있다', will은 '~할 것이다', {0}은 '꼭 ~해야 한다'예요.",
+        "blanks": [{ "blank": "must", "hint": "mㅅㅌ · 꼭 ~해야 한다" }]
+      },
+      {
+        "text": "조동사 뒤에는 무조건 동사{0}이 와요. She can play the piano.",
+        "blanks": [{ "blank": "원형", "hint": "ㅇㅎ · -s 없는 기본 모양" }]
+      },
+      {
+        "text": "함정! 한 문장에 동사는 하나예요. be동사와 일반동사를 같이 쓰면 틀려요. I {0} to school.처럼 동사 하나만 써요.",
+        "blanks": [{ "blank": "go", "hint": "gㅇ · 가다" }]
+      },
+      {
+        "text": "함정! 동사를 빼먹으면 문장이 안 돼요. I happy는 틀리고 I {0} happy.가 맞아요.",
+        "blanks": [{ "blank": "am", "hint": "aㅁ · I의 be동사" }]
+      }
+    ],
+    "order": [
+      { "ko": "그는 의사다.", "words": ["He", "is", "a", "doctor."], "hint": "상태는 be동사 is!" },
+      { "ko": "나는 행복하다.", "words": ["I", "am", "happy."], "hint": "be동사 am!" },
+      { "ko": "그녀는 내 여동생이다.", "words": ["She", "is", "my", "sister."], "hint": "'이다'는 be동사!" },
+      { "ko": "그녀는 매우 빨리 달린다.", "words": ["She", "runs", "very", "fast."], "hint": "동작은 일반동사 runs!" },
+      { "ko": "우리는 축구를 한다.", "words": ["We", "play", "soccer."], "hint": "동작은 일반동사 play!" },
+      { "ko": "나는 피자를 좋아한다.", "words": ["I", "like", "pizza."], "hint": "마음도 일반동사 like!" },
+      { "ko": "그는 수영할 수 있다.", "words": ["He", "can", "swim."], "hint": "can 뒤에는 동사원형 swim!" },
+      { "ko": "나는 너에게 전화할 것이다.", "words": ["I", "will", "call", "you."], "hint": "will 뒤에는 동사원형 call!" },
+      { "ko": "너는 헬멧을 꼭 써야 한다.", "words": ["You", "must", "wear", "a", "helmet."], "hint": "must 뒤에는 동사원형 wear!" },
+      { "ko": "그녀는 피아노를 칠 수 있다.", "words": ["She", "can", "play", "the", "piano."], "hint": "조동사 can 뒤에는 동사원형!" }
+    ],
+    "quiz": [
+      {
+        "q": "빈칸에 알맞은 것은? She ______ a teacher.",
+        "options": ["is", "am", "are", "be"],
+        "answer": 0,
+        "explain": "She는 3인칭 단수이고 '이다'라는 상태를 나타내니 be동사 is를 써요."
+      },
+      {
+        "q": "다음 중 어법상 알맞은 문장은 무엇일까요?",
+        "options": ["She can plays the piano.", "She can playing the piano.", "She can play the piano.", "She cans play the piano."],
+        "answer": 2,
+        "explain": "조동사 can 뒤에는 동사원형 play가 와요."
+      },
+      {
+        "q": "다음 중 be동사가 들어간 문장은 무엇일까요?",
+        "options": ["She runs very fast.", "We play soccer.", "I like pizza.", "He is a doctor."],
+        "answer": 3,
+        "explain": "is는 '이다'라는 뜻의 be동사예요. 나머지는 모두 일반동사 문장이에요."
+      },
+      {
+        "q": "다음 중 조동사가 들어간 문장은 무엇일까요?",
+        "options": ["She runs very fast.", "He can swim.", "I like pizza.", "They are happy."],
+        "answer": 1,
+        "explain": "can은 동사를 도와주는 조동사예요."
+      },
+      {
+        "q": "빈칸에 알맞은 것은? She can ______ well.",
+        "options": ["swim", "swims", "swimming", "to swim"],
+        "answer": 0,
+        "explain": "조동사 can 뒤에는 동사원형 swim이 와요."
+      },
+      {
+        "q": "다음 중 동사가 빠져서 틀린 문장은 무엇일까요?",
+        "options": ["I am happy.", "She is a doctor.", "My brother is tall.", "My brother tall."],
+        "answer": 3,
+        "explain": "My brother tall.에는 동사가 없어요. My brother is tall.처럼 is를 넣어야 해요."
+      },
+      {
+        "q": "빈칸에 알맞은 것은? You must ______ a helmet.",
+        "options": ["wears", "wear", "wearing", "to wear"],
+        "answer": 1,
+        "explain": "조동사 must 뒤에는 동사원형 wear가 와요."
+      },
+      {
+        "q": "빈칸에 알맞은 것은? He will ______ tomorrow.",
+        "options": ["comes", "coming", "come", "to come"],
+        "answer": 2,
+        "explain": "조동사 will 뒤에는 동사원형 come이 와요."
+      },
+      {
+        "q": "다음 중 '~할 수 있다'를 나타내는 조동사는 무엇일까요?",
+        "options": ["can", "will", "must", "is"],
+        "answer": 0,
+        "explain": "can은 '~할 수 있다'라는 뜻의 조동사예요."
+      },
+      {
+        "q": "빈칸에 알맞은 것은? I ______ happy.",
+        "options": ["do", "is", "am", "are"],
+        "answer": 2,
+        "explain": "I에는 be동사 am을 써서 I am happy.가 돼요."
+      }
+    ]
+  },
+  "026": {
+    "notes": [
+      {
+        "text": "형용사는 명사의 성질과 {0}를 나타내요. big, red, cute, happy가 형용사예요.",
+        "blanks": [{ "blank": "상태", "hint": "ㅅㅌ · 어떤 형편" }]
+      },
+      {
+        "text": "형용사는 명사 {0}에서 명사를 꾸며요. a cute dog의 cute가 그래요.",
+        "blanks": [{ "blank": "앞", "hint": "ㅇㅍ · 명사보다 먼저" }]
+      },
+      {
+        "text": "be동사 뒤에서 주어의 상태를 설명하면 {0} 역할을 해요. I {1} happy처럼요. The flower is beautiful.",
+        "blanks": [
+          { "blank": "보어", "hint": "ㅂㅇ · 주어를 채워 설명" },
+          { "blank": "am", "hint": "aㅁ · I의 be동사" }
+        ]
+      },
+      {
+        "text": "감각동사 뒤에도 형용사가 와요. The cake {0} sweet.",
+        "blanks": [{ "blank": "tastes", "hint": "tㅇㅅㅅ · taste + s" }]
+      },
+      {
+        "text": "함정! something, anything, nothing 다음에는 형용사가 {0}에 와요. I want something sweet.",
+        "blanks": [{ "blank": "뒤", "hint": "ㄷ · 명사 다음" }]
+      },
+      {
+        "text": "함정! 감각동사 뒤에 부사를 쓰면 안 돼요. She looks happily가 아니라 She looks {0}.",
+        "blanks": [{ "blank": "happy", "hint": "hㅇㅍ · 행복한" }]
+      },
+      {
+        "text": "함정! 형용사는 명사 없이 혼자 꾸밀 수 없어요. a {0} boy처럼 명사가 꼭 있어야 해요.",
+        "blanks": [{ "blank": "happy", "hint": "hㅇㅍ · 행복한" }]
+      },
+      {
+        "text": "The soup {0} delicious.처럼 감각동사 taste 뒤에도 형용사가 와요.",
+        "blanks": [{ "blank": "tastes", "hint": "tㅇㅅㅅ · taste + s" }]
+      }
+    ],
+    "order": [
+      { "ko": "그것은 아름다운 꽃이다.", "words": ["It", "is", "a", "beautiful", "flower."], "hint": "명사 앞에서 꾸미는 beautiful!" },
+      { "ko": "그 꽃은 아름답다.", "words": ["The", "flower", "is", "beautiful."], "hint": "be동사 뒤에서 상태 설명!" },
+      { "ko": "그것은 빨간 사과다.", "words": ["It", "is", "a", "red", "apple."], "hint": "red가 apple 앞에서 꾸며요!" },
+      { "ko": "나는 행복하다.", "words": ["I", "am", "happy."], "hint": "be동사 뒤 보어!" },
+      { "ko": "그 케이크는 달콤한 맛이 난다.", "words": ["The", "cake", "tastes", "sweet."], "hint": "감각동사 taste 뒤에는 형용사!" },
+      { "ko": "너는 오늘 피곤해 보인다.", "words": ["You", "look", "tired", "today."], "hint": "감각동사 look 뒤에는 형용사!" },
+      { "ko": "그 꽃은 좋은 냄새가 난다.", "words": ["The", "flower", "smells", "good."], "hint": "감각동사 smell 뒤에는 형용사!" },
+      { "ko": "나는 달콤한 것을 원한다.", "words": ["I", "want", "something", "sweet."], "hint": "something 뒤에 형용사!" },
+      { "ko": "그 개는 귀엽다.", "words": ["The", "dog", "is", "cute."], "hint": "be동사 뒤 보어!" },
+      { "ko": "그것은 높은 건물이다.", "words": ["It", "is", "a", "tall", "building."], "hint": "tall이 building을 꾸며요!" }
+    ],
+    "quiz": [
+      {
+        "q": "빈칸에 알맞은 것은? She looks ______ today.",
+        "options": ["happily", "happy", "happiness", "happening"],
+        "answer": 1,
+        "explain": "감각동사 look 뒤에는 부사 happily가 아니라 형용사 happy가 와요."
+      },
+      {
+        "q": "다음 중 어법상 알맞은 문장은 무엇일까요?",
+        "options": ["I want something sweet.", "I want sweet something.", "I want a happy.", "She looks happily."],
+        "answer": 0,
+        "explain": "something 뒤에는 형용사가 와요. a happy처럼 명사 없이 쓰거나 감각동사 뒤에 부사를 쓰면 틀려요."
+      },
+      {
+        "q": "빈칸에 알맞은 것은? The apple ______ red.",
+        "options": ["are", "am", "be", "is"],
+        "answer": 3,
+        "explain": "The apple은 하나라서 be동사 is를 써요."
+      },
+      {
+        "q": "빈칸에 알맞은 것은? The cake tastes ______.",
+        "options": ["sweetly", "sweetness", "sweet", "sweeten"],
+        "answer": 2,
+        "explain": "감각동사 taste 뒤에는 형용사 sweet가 와요."
+      },
+      {
+        "q": "다음 중 형용사가 명사 앞에서 명사를 꾸민 것은 무엇일까요?",
+        "options": ["The flower is beautiful.", "It is a beautiful flower.", "The cake tastes sweet.", "I am happy today."],
+        "answer": 1,
+        "explain": "It is a beautiful flower.에서 beautiful은 명사 flower 앞에서 꾸며요."
+      },
+      {
+        "q": "빈칸에 알맞은 것은? I want something ______.",
+        "options": ["coldly", "coldness", "to cold", "cold"],
+        "answer": 3,
+        "explain": "something 뒤에는 형용사가 와서 something cold가 돼요."
+      },
+      {
+        "q": "'The dog is cute.'에서 cute의 역할은 무엇일까요?",
+        "options": ["보어", "주어", "목적어", "동사"],
+        "answer": 0,
+        "explain": "be동사 is 뒤에서 주어 The dog의 상태를 설명하는 보어예요."
+      },
+      {
+        "q": "빈칸에 알맞은 것은? You look ______.",
+        "options": ["tiredly", "tiredness", "tired", "to tired"],
+        "answer": 2,
+        "explain": "감각동사 look 뒤에는 형용사 tired가 와요."
+      },
+      {
+        "q": "다음 중 형용사가 아닌 것은 무엇일까요?",
+        "options": ["big", "quickly", "cute", "happy"],
+        "answer": 1,
+        "explain": "quickly는 '빠르게'라는 부사예요. big, cute, happy는 형용사예요."
+      },
+      {
+        "q": "'a red apple'에서 red가 꾸며 주는 말은 무엇일까요?",
+        "options": ["apple", "red", "a", "it"],
+        "answer": 0,
+        "explain": "형용사 red가 명사 apple 앞에서 apple을 꾸며 '빨간 사과'라는 뜻을 만들어요."
+      }
+    ]
+  },
+  "027": {
+    "notes": [
+      {
+        "text": "부사는 동사, 형용사, 다른 부사를 꾸며요. 문장의 {0} 같은 말이에요.",
+        "blanks": [{ "blank": "조미료", "hint": "ㅈㅁㄹ · 맛을 더해 줘요" }]
+      },
+      {
+        "text": "She speaks English {0}.에서 이 말이 동사 speaks를 꾸며요.",
+        "blanks": [{ "blank": "slowly", "hint": "sㄹㅇ · slow + ly" }]
+      },
+      {
+        "text": "부사는 장소, 시간, 빈도, {0} 네 갈래로 나뉘어요.",
+        "blanks": [{ "blank": "정도", "hint": "ㅈㄷ · 얼마나" }]
+      },
+      {
+        "text": "부사는 형용사에 -ly를 붙여 만들어요. slow는 slowly, loud는 {0}가 돼요.",
+        "blanks": [{ "blank": "loudly", "hint": "lㅇㄷㄹ · loud + ly" }]
+      },
+      {
+        "text": "happy처럼 자음 + y로 끝나면 y를 i로 바꾸고 -ly를 붙여 {0}가 돼요. careful은 {1}가 돼요.",
+        "blanks": [
+          { "blank": "happily", "hint": "hㅇㅍㄹ · happy + ly" },
+          { "blank": "carefully", "hint": "cㅇㅍㄹ · careful + ly" }
+        ]
+      },
+      {
+        "text": "함정! be동사 뒤에는 부사가 아니라 형용사가 와요. She is {0}.",
+        "blanks": [{ "blank": "beautiful", "hint": "bㅇㅌㅍ · 아름다운" }]
+      },
+      {
+        "text": "함정! 부사로 쓸 때 -ly를 붙이지 않는 말도 있어요. She runs {0}.처럼 빠르다는 그대로 부사예요. He studies {1}.처럼 열심히도 -ly 없이 그대로 써요.",
+        "blanks": [
+          { "blank": "fast", "hint": "fㅅㅌ · 빠르게" },
+          { "blank": "hard", "hint": "hㄹㄷ · 열심히" }
+        ]
+      },
+      {
+        "text": "good은 형용사, 동사를 꾸밀 땐 {0}을 써요.",
+        "blanks": [{ "blank": "well", "hint": "wㅇㄹ · 잘" }]
+      }
+    ],
+    "order": [
+      { "ko": "그녀는 영어를 천천히 말한다.", "words": ["She", "speaks", "English", "slowly."], "hint": "동사 speaks를 꾸미는 부사 slowly!" },
+      { "ko": "그녀는 빠르게 달린다.", "words": ["She", "runs", "fast."], "hint": "fast는 그대로 부사!" },
+      { "ko": "그는 크게 말한다.", "words": ["He", "speaks", "loudly."], "hint": "loud + ly = loudly!" },
+      { "ko": "그들은 천천히 걷는다.", "words": ["They", "walk", "slowly."], "hint": "slow + ly = slowly!" },
+      { "ko": "그녀는 매우 키가 크다.", "words": ["She", "is", "very", "tall."], "hint": "very가 tall을 꾸며요!" },
+      { "ko": "그는 정말 친절하다.", "words": ["He", "is", "really", "kind."], "hint": "really가 kind를 꾸며요!" },
+      { "ko": "그는 매우 빨리 달린다.", "words": ["He", "runs", "very", "fast."], "hint": "very가 fast를 꾸며요!" },
+      { "ko": "그녀는 항상 미소 짓는다.", "words": ["She", "always", "smiles."], "hint": "always는 빈도 부사!" },
+      { "ko": "그들은 여기에 산다.", "words": ["They", "live", "here."], "hint": "here는 장소 부사!" },
+      { "ko": "그녀는 피아노를 아름답게 친다.", "words": ["She", "plays", "the", "piano", "beautifully."], "hint": "beautiful + ly = beautifully!" }
+    ],
+    "quiz": [
+      {
+        "q": "빈칸에 알맞은 것은? She sings ______.",
+        "options": ["good", "goodly", "well", "goodness"],
+        "answer": 2,
+        "explain": "동사 sings를 꾸미는 부사 well을 써요. good은 형용사예요."
+      },
+      {
+        "q": "다음 중 어법상 알맞은 문장은 무엇일까요?",
+        "options": ["She is kindly.", "It tastes sweet.", "He speaks friendly.", "She sings well."],
+        "answer": 1,
+        "explain": "감각동사 taste 뒤에는 형용사 sweet가 와요. kindly, friendly는 형용사이고 She sings well.이 맞아요."
+      },
+      {
+        "q": "빈칸에 알맞은 것은? This soup tastes ______.",
+        "options": ["good", "well", "goodly", "goodness"],
+        "answer": 0,
+        "explain": "감각동사 taste 뒤에는 형용사 good이 와요."
+      },
+      {
+        "q": "빈칸에 알맞은 것은? He runs very ______.",
+        "options": ["fastly", "faster", "fasting", "fast"],
+        "answer": 3,
+        "explain": "fast는 -ly를 붙이지 않고 그대로 부사로 써요."
+      },
+      {
+        "q": "빈칸에 알맞은 것은? She speaks English ______.",
+        "options": ["slow", "slowly", "slowness", "slowing"],
+        "answer": 1,
+        "explain": "동사 speaks를 꾸미니 형용사 slow에 -ly를 붙인 부사 slowly를 써요."
+      },
+      {
+        "q": "빈칸에 알맞은 것은? She is ______.",
+        "options": ["beautifully", "beauty", "beautify", "beautiful"],
+        "answer": 3,
+        "explain": "be동사 is 뒤에는 부사가 아니라 형용사 beautiful이 와요."
+      },
+      {
+        "q": "빈칸에 알맞은 것은? She ______ smiles.",
+        "options": ["very", "here", "always", "fastly"],
+        "answer": 2,
+        "explain": "always는 '항상'이라는 빈도 부사예요."
+      },
+      {
+        "q": "빈칸에 알맞은 것은? He studies ______.",
+        "options": ["hard", "hardly", "hardness", "harding"],
+        "answer": 0,
+        "explain": "hard는 '열심히'라는 뜻으로 -ly 없이 그대로 부사예요."
+      },
+      {
+        "q": "다음 중 -ly로 끝나지만 부사가 아니라 형용사인 것은 무엇일까요?",
+        "options": ["slowly", "friendly", "loudly", "quietly"],
+        "answer": 1,
+        "explain": "friendly는 '다정한'이라는 형용사예요. She is friendly.처럼 써요."
+      },
+      {
+        "q": "다음 중 부사가 꾸며 주지 않는 것은 무엇일까요?",
+        "options": ["동사", "형용사", "명사", "다른 부사"],
+        "answer": 2,
+        "explain": "부사는 동사, 형용사, 다른 부사를 꾸며요. 명사는 형용사가 꾸며요."
+      }
+    ]
+  },
+  "028": {
+    "notes": [
+      {
+        "text": "전치사는 명사 {0}에서 위치, 시간, 방향을 알려 주는 말이에요. on the desk, at 7 o'clock, to school.",
+        "blanks": [{ "blank": "앞", "hint": "ㅇㅍ · 명사보다 먼저" }]
+      },
+      {
+        "text": "전치사 + 명사 = {0}예요. on the desk는 '책상 위', in the box는 '상자 안'이에요.",
+        "blanks": [{ "blank": "전치사구", "hint": "ㅈㅊㅅㄱ · 한 덩어리" }]
+      },
+      {
+        "text": "위치: The book is {0} the desk. The cat is {1} the box. The dog is {2} the tree.",
+        "blanks": [
+          { "blank": "on", "hint": "ㅇㄴ · 위에" },
+          { "blank": "in", "hint": "ㅇㄴ · 안에" },
+          { "blank": "under", "hint": "ㅇㄷ · 아래에" }
+        ]
+      },
+      {
+        "text": "시간: I get up {0} 7 o'clock. It snows {1} winter. 특정한 날 앞에는 {2}를 써요.",
+        "blanks": [
+          { "blank": "at", "hint": "aㅌ · 시각 앞" },
+          { "blank": "in", "hint": "ㅇㄴ · 계절 앞" },
+          { "blank": "on", "hint": "ㅇㄴ · 특정한 날 앞" }
+        ]
+      },
+      {
+        "text": "방향: I go {0} school.은 '학교로 가요', I am from Korea.는 '한국에서 왔어요'예요.",
+        "blanks": [{ "blank": "to", "hint": "tㅇ · ~로" }]
+      },
+      {
+        "text": "전치사구는 동사를 꾸며요. I study {0} the library.",
+        "blanks": [{ "blank": "in", "hint": "ㅇㄴ · 안에" }]
+      },
+      {
+        "text": "전치사구는 명사도 꾸며요. The book {0} the desk is mine.",
+        "blanks": [{ "blank": "on", "hint": "ㅇㄴ · 위에" }]
+      },
+      {
+        "text": "함정! 전치사 뒤에는 명사나 목적격 대명사가 와요. Look at {0}!",
+        "blanks": [{ "blank": "me", "hint": "mㅇ · 나를, 나와" }]
+      }
+    ],
+    "order": [
+      { "ko": "책은 책상 위에 있다.", "words": ["The", "book", "is", "on", "the", "desk."], "hint": "위는 on!" },
+      { "ko": "고양이는 상자 안에 있다.", "words": ["The", "cat", "is", "in", "the", "box."], "hint": "안은 in!" },
+      { "ko": "그 개는 나무 아래에 있다.", "words": ["The", "dog", "is", "under", "the", "tree."], "hint": "아래는 under!" },
+      { "ko": "나는 7시에 일어난다.", "words": ["I", "get", "up", "at", "7", "o'clock."], "hint": "시각 앞에는 at!" },
+      { "ko": "겨울에는 눈이 온다.", "words": ["It", "snows", "in", "winter."], "hint": "계절 앞에는 in!" },
+      { "ko": "나는 학교로 간다.", "words": ["I", "go", "to", "school."], "hint": "방향 ~로는 to!" },
+      { "ko": "그녀는 부산에서 왔다.", "words": ["She", "is", "from", "Busan."], "hint": "~에서 왔다는 from!" },
+      { "ko": "나는 내 친구와 논다.", "words": ["I", "play", "with", "my", "friend."], "hint": "~와 함께는 with!" },
+      { "ko": "나는 도서관에서 공부한다.", "words": ["I", "study", "in", "the", "library."], "hint": "장소 앞 전치사 in!" },
+      { "ko": "책상 위의 책은 내 것이다.", "words": ["The", "book", "on", "the", "desk", "is", "mine."], "hint": "on the desk가 book을 꾸며요!" }
+    ],
+    "quiz": [
+      {
+        "q": "빈칸에 알맞은 것은? We have a test ______ my birthday.",
+        "options": ["at", "in", "to", "on"],
+        "answer": 3,
+        "explain": "특정한 날 앞에는 on을 써요."
+      },
+      {
+        "q": "빈칸에 알맞은 것은? The cat is ______ the box.",
+        "options": ["on", "in", "under", "to"],
+        "answer": 1,
+        "explain": "상자 안에 있으니 in을 써요."
+      },
+      {
+        "q": "빈칸에 알맞은 것은? I get up ______ seven o'clock.",
+        "options": ["on", "in", "at", "to"],
+        "answer": 2,
+        "explain": "시각 앞에는 at을 써요."
+      },
+      {
+        "q": "다음 중 어법상 알맞은 문장은 무엇일까요?",
+        "options": ["The book on the desk is mine.", "Come with I to the park.", "I like in the box very much.", "This gift is for he today."],
+        "answer": 0,
+        "explain": "on the desk가 book을 꾸미는 바른 문장이에요. 전치사 뒤에는 me, him 같은 목적격이 오고, 목적어 자리에 전치사구만 혼자 올 수 없어요."
+      },
+      {
+        "q": "빈칸에 알맞은 것은? It snows ______ winter.",
+        "options": ["at", "on", "to", "in"],
+        "answer": 3,
+        "explain": "계절 앞에는 in을 써요."
+      },
+      {
+        "q": "빈칸에 알맞은 것은? I go ______ school.",
+        "options": ["to", "at", "on", "with"],
+        "answer": 0,
+        "explain": "~로 간다는 방향을 나타내는 to를 써요."
+      },
+      {
+        "q": "빈칸에 알맞은 것은? She is ______ Busan.",
+        "options": ["to", "from", "at", "with"],
+        "answer": 1,
+        "explain": "'~에서 왔다'는 from을 써요."
+      },
+      {
+        "q": "빈칸에 알맞은 것은? Come with ______.",
+        "options": ["I", "he", "me", "my"],
+        "answer": 2,
+        "explain": "전치사 뒤에는 목적격 대명사 me를 써요."
+      },
+      {
+        "q": "빈칸에 알맞은 것은? I study ______ the library.",
+        "options": ["on", "to", "at", "in"],
+        "answer": 3,
+        "explain": "도서관 안에서 공부하니 in the library라고 해요."
+      },
+      {
+        "q": "다음 중 전치사구가 명사를 꾸미는 문장은 무엇일까요?",
+        "options": ["The book is on the desk today.", "The book on the desk is mine.", "I study in the library.", "She runs in the park now."],
+        "answer": 1,
+        "explain": "The book on the desk에서 on the desk가 명사 book 뒤에서 book을 꾸며요."
+      }
+    ]
+  },
+  "029": {
+    "notes": [
+      {
+        "text": "접속사는 단어와 단어, 구와 구, 절과 절을 잇는 {0}예요. bread and milk의 and가 그래요.",
+        "blanks": [{ "blank": "다리", "hint": "ㄷㄹ · 이어 주는 역할" }]
+      },
+      {
+        "text": "'그리고'로 앞뒤를 보태요. I like red {0} blue.처럼요.",
+        "blanks": [{ "blank": "and", "hint": "aㄴㄷ · 그리고" }]
+      },
+      {
+        "text": "'하지만'은 앞뒤가 {0}일 때 쓰는 말이에요. I called him, {1} he didn't answer.처럼요.",
+        "blanks": [
+          { "blank": "반대", "hint": "ㅂㄷ · 서로 다름" },
+          { "blank": "but", "hint": "bㅌ · 하지만" }
+        ]
+      },
+      {
+        "text": "'또는, 아니면'으로 {0}을 나타내요. You can call me {1} text me.처럼요.",
+        "blanks": [
+          { "blank": "선택", "hint": "ㅅㅌ · 하나를 고름" },
+          { "blank": "or", "hint": "oㄹ · 또는" }
+        ]
+      },
+      {
+        "text": "because는 {0}를 알려 주는 '왜냐하면'이에요. because 뒤에는 주어와 동사가 있는 절이 와요.",
+        "blanks": [{ "blank": "이유", "hint": "ㅇㅇ · 왜인지" }]
+      },
+      {
+        "text": "when은 '~할 때'로 {0}을 이어요. When I arrived, he smiled.",
+        "blanks": [{ "blank": "시간", "hint": "ㅅㄱ · 때" }]
+      },
+      {
+        "text": "함정! 이유를 나타내는 접속사와 그래서라는 말을 한 문장에 둘 다 쓰면 안 돼요. Because I was tired, I slept. 또는 I was tired, {0} I slept.",
+        "blanks": [{ "blank": "so", "hint": "sㅇ · 그래서" }]
+      },
+      {
+        "text": "and, but, or 앞뒤는 같은 모양으로 맞춰요. I like swimming and {0}처럼 둘 다 -ing!",
+        "blanks": [{ "blank": "running", "hint": "rㅇㄴㅇ · run + ing" }]
+      }
+    ],
+    "order": [
+      { "ko": "나는 빨간색과 파란색을 좋아한다.", "words": ["I", "like", "red", "and", "blue."], "hint": "보태는 and!" },
+      { "ko": "그녀는 노래하고 춤을 춘다.", "words": ["She", "sings", "and", "dances."], "hint": "동사와 동사를 and로!" },
+      { "ko": "그는 어리지만 매우 강하다.", "words": ["He", "is", "young", "but", "very", "strong."], "hint": "반대는 but!" },
+      { "ko": "커피 아니면 차?", "words": ["Coffee", "or", "tea?"], "hint": "고르는 or!" },
+      { "ko": "비가 와서 나는 집에 있었다.", "words": ["I", "stayed", "home", "because", "it", "rained."], "hint": "이유는 because!" },
+      { "ko": "나는 그가 친절해서 그를 좋아한다.", "words": ["I", "like", "him", "because", "he", "is", "kind."], "hint": "because 뒤에는 주어 + 동사!" },
+      { "ko": "내가 도착했을 때 그는 미소 지었다.", "words": ["When", "I", "arrived,", "he", "smiled."], "hint": "when이 앞에 오면 쉼표!" },
+      { "ko": "나는 그를 봤을 때 행복했다.", "words": ["I", "was", "happy", "when", "I", "saw", "him."], "hint": "when이 뒤에 오면 쉼표 없이!" },
+      { "ko": "나는 피곤해서 잠자리에 들었다.", "words": ["I", "went", "to", "bed", "because", "I", "was", "tired."], "hint": "이유는 because!" },
+      { "ko": "나는 빵과 우유를 좋아한다.", "words": ["I", "like", "bread", "and", "milk."], "hint": "단어와 단어를 and로!" }
+    ],
+    "quiz": [
+      {
+        "q": "빈칸에 알맞은 것은? I called him, ______ he didn't answer.",
+        "options": ["and", "but", "or", "so"],
+        "answer": 1,
+        "explain": "대답이 없었으니 앞뒤가 반대라서 '하지만'을 뜻하는 but을 써요."
+      },
+      {
+        "q": "다음 중 어법상 알맞은 문장은 무엇일까요?",
+        "options": ["Because I was tired, so I slept.", "I was tired because so I slept.", "Because I was tired, I slept.", "I was tired, because I slept so."],
+        "answer": 2,
+        "explain": "because와 so는 한 문장에 함께 쓰지 않아요. Because I was tired, I slept. 또는 I was tired, so I slept.가 맞아요."
+      },
+      {
+        "q": "빈칸에 알맞은 것은? Coffee ______ tea?",
+        "options": ["and", "but", "so", "or"],
+        "answer": 3,
+        "explain": "둘 중 하나를 고르는 선택이라서 or를 써요."
+      },
+      {
+        "q": "빈칸에 알맞은 것은? I like bread ______ milk.",
+        "options": ["and", "but", "or", "because"],
+        "answer": 0,
+        "explain": "앞뒤를 보태는 '그리고'라서 and를 써요."
+      },
+      {
+        "q": "빈칸에 알맞은 것은? I went to bed ______ I was tired.",
+        "options": ["and", "because", "but", "or"],
+        "answer": 1,
+        "explain": "이유를 나타내니 because를 써요."
+      },
+      {
+        "q": "다음 중 어법상 알맞은 문장은 무엇일까요?",
+        "options": ["I like swimming and run.", "She sings and dance.", "He is young but strongly.", "He is young but very strong."],
+        "answer": 3,
+        "explain": "and, but 앞뒤는 같은 모양이어야 해요. swimming and running, sings and dances, young but strong이 맞아요."
+      },
+      {
+        "q": "빈칸에 알맞은 것은? ______ I arrived, he smiled.",
+        "options": ["Because", "But", "When", "And"],
+        "answer": 2,
+        "explain": "'~할 때'라는 시간을 나타내니 When을 써요."
+      },
+      {
+        "q": "빈칸에 알맞은 것은? She sings ______ dances.",
+        "options": ["and", "but", "or", "because"],
+        "answer": 0,
+        "explain": "동사와 동사를 보태니 and를 써요."
+      },
+      {
+        "q": "빈칸에 알맞은 것은? I was happy ______ I saw him.",
+        "options": ["and", "when", "but", "so"],
+        "answer": 1,
+        "explain": "'그를 봤을 때'라는 시간을 나타내니 when을 써요."
+      },
+      {
+        "q": "다음 중 단어와 단어를 이어 주는 접속사가 쓰인 문장은 무엇일까요?",
+        "options": ["I called him, and he went out.", "Because it rained, I stayed in.", "I like red and blue very much.", "When I got home, I slept."],
+        "answer": 2,
+        "explain": "I like red and blue.에서 and는 red와 blue라는 단어와 단어를 이어요. 나머지는 절과 절을 이어요."
+      }
+    ]
+  },
+  "030": {
+    "notes": [
+      {
+        "text": "구는 주어와 동사 {0} 뜻을 보태 주는 덩어리예요. in the park, a cute dog.",
+        "blanks": [{ "blank": "없이", "hint": "ㅇㅇ · 주어와 동사가 없어요" }]
+      },
+      {
+        "text": "절은 주어와 동사가 {0} 있는 단위예요. he plays, I am happy.",
+        "blanks": [{ "blank": "모두", "hint": "ㅁㄷ · 둘 다" }]
+      },
+      {
+        "text": "구인지 절인지 헷갈리면 주어와 {0}가 있는지 먼저 찾아봐요.",
+        "blanks": [{ "blank": "동사", "hint": "ㄷㅅ · 주어의 동작" }]
+      },
+      {
+        "text": "the tall boy in the park는 길어도 주어와 동사가 없으니 {0}예요.",
+        "blanks": [{ "blank": "구", "hint": "ㄱ · 주어와 동사가 없는 덩어리" }]
+      },
+      {
+        "text": "when I arrived는 I arrived처럼 주어와 동사가 있으니 {0}예요.",
+        "blanks": [{ "blank": "절", "hint": "ㅈ · 주어와 동사가 있는 단위" }]
+      },
+      {
+        "text": "when I arrived, because it rained는 절이지만 혼자 쓰면 어색해요. {0}에 붙어야 큰 문장이 돼요.",
+        "blanks": [{ "blank": "주절", "hint": "ㅈㅈ · 중심이 되는 절" }]
+      },
+      {
+        "text": "after lunch는 구, after we ate lunch는 {0}예요.",
+        "blanks": [{ "blank": "절", "hint": "ㅈ · 주어와 동사가 있는 단위" }]
+      },
+      {
+        "text": "when I arrived, I was tired.에는 절이 {0} 개 있고, I think that she is right.에서 she is right는 {1}이에요.",
+        "blanks": [
+          { "blank": "두", "hint": "ㄷ · 하나, 둘" },
+          { "blank": "종속절", "hint": "ㅈㅅㅈ · 주절에 붙은 절" }
+        ]
+      }
+    ],
+    "order": [
+      { "ko": "나는 공원에서 축구를 한다.", "words": ["I", "play", "soccer", "in", "the", "park."], "hint": "in the park는 구!" },
+      { "ko": "집에 도착했을 때 나는 샤워를 했다.", "words": ["When", "I", "got", "home,", "I", "took", "a", "shower."], "hint": "When I got home도 절!" },
+      { "ko": "나는 그녀가 맞다고 생각한다.", "words": ["I", "think", "that", "she", "is", "right."], "hint": "she is right는 종속절!" },
+      { "ko": "나는 공원에 있는 키 큰 소년을 본다.", "words": ["I", "see", "the", "tall", "boy", "in", "the", "park."], "hint": "in the park는 구!" },
+      { "ko": "그는 논다.", "words": ["He", "plays."], "hint": "주어 He, 동사 plays라서 절!" },
+      { "ko": "나는 행복하다.", "words": ["I", "am", "happy."], "hint": "주어와 동사가 다 있는 절!" },
+      { "ko": "그것은 귀여운 강아지다.", "words": ["It", "is", "a", "cute", "dog."], "hint": "a cute dog는 구!" },
+      { "ko": "그것은 매우 빠르다.", "words": ["It", "is", "very", "fast."], "hint": "very fast는 구!" },
+      { "ko": "나는 점심 후에 산책한다.", "words": ["I", "take", "a", "walk", "after", "lunch."], "hint": "after lunch는 구!" },
+      { "ko": "비가 와서 나는 집에 있었다.", "words": ["I", "stayed", "home", "because", "it", "rained."], "hint": "because it rained는 절!" }
+    ],
+    "quiz": [
+      {
+        "q": "다음 중 절은 무엇일까요?",
+        "options": ["a cute dog", "in the park", "he plays", "very fast"],
+        "answer": 2,
+        "explain": "he는 주어, plays는 동사라서 절이에요. 나머지는 주어와 동사가 없어요."
+      },
+      {
+        "q": "빈칸에 알맞은 것은? on the desk는 주어와 동사가 없으니 ______.",
+        "options": ["구이다", "절이다", "문장이다", "동사이다"],
+        "answer": 0,
+        "explain": "주어와 동사가 없으면 뜻을 보태 주는 구예요."
+      },
+      {
+        "q": "빈칸에 알맞은 것은? because it rained는 주어 it과 동사 rained가 있으니 ______.",
+        "options": ["구이다", "절이다", "전치사이다", "부사이다"],
+        "answer": 1,
+        "explain": "주어와 동사가 모두 있으니 절이에요."
+      },
+      {
+        "q": "다음 중 설명이 바르게 된 것은 무엇일까요?",
+        "options": ["in the morning은 절이다.", "after lunch는 절이다.", "when I arrived는 구이다.", "after lunch는 구이다."],
+        "answer": 3,
+        "explain": "after lunch는 주어와 동사가 없어서 구예요. in the morning도 구, when I arrived는 절이에요."
+      },
+      {
+        "q": "빈칸에 알맞은 것은? the tall boy in the park는 길지만 주어와 동사가 없으니 ______.",
+        "options": ["구이다", "절이다", "주절이다", "종속절이다"],
+        "answer": 0,
+        "explain": "길어도 주어와 동사가 없으면 그냥 구예요."
+      },
+      {
+        "q": "다음 중 구와 절이 바르게 짝지어진 것은 무엇일까요?",
+        "options": ["after lunch - 절", "when I arrived - 구", "in the morning - 구", "because it rained - 구"],
+        "answer": 2,
+        "explain": "in the morning은 주어와 동사가 없어서 구예요. when I arrived와 because it rained는 절이에요."
+      },
+      {
+        "q": "빈칸에 알맞은 것은? 구는 주어와 동사가 ______ 뜻을 보태 주는 덩어리이다.",
+        "options": ["모두 있는", "하나만 있는", "두 개 있는", "하나도 없는"],
+        "answer": 3,
+        "explain": "구에는 주어와 동사가 하나도 없어요. 절에는 주어와 동사가 모두 있어요."
+      },
+      {
+        "q": "빈칸에 알맞은 것은? When I got home, I took a shower.에는 절이 몇 개 있을까요?",
+        "options": ["1개", "2개", "3개", "4개"],
+        "answer": 1,
+        "explain": "When I got home과 I took a shower, 두 개의 절이 모여 한 문장을 이뤄요."
+      },
+      {
+        "q": "빈칸에 알맞은 것은? I think that she is right.에서 she is right는 무엇일까요?",
+        "options": ["주어", "구", "종속절", "부사"],
+        "answer": 2,
+        "explain": "I think가 주절이고, that 뒤의 she is right는 주절에 붙은 종속절이에요."
+      },
+      {
+        "q": "다음 중 주어와 동사가 모두 있는 것은 무엇일까요?",
+        "options": ["when morning came", "in the park", "a cute dog", "after lunch"],
+        "answer": 0,
+        "explain": "when morning came은 주어 morning과 동사 came이 있어서 절이에요."
       }
     ]
   },

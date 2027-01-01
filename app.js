@@ -1,6 +1,6 @@
 /* 중학 영문법 238 — 프로토타입 앱 로직
  * 데이터: window.GRAMMAR_DATA (data.js · 238편 — build_data.py가 생성)
- *         window.STUDY_DATA (study_data.js · 4단계 학습 13편 P01·P02·001~010·S01)
+ *         window.STUDY_DATA (study_data.js · 4단계 학습 33편 P01·P02·001~010·S01·011~030)
  * 설정  : index.html의 window.APP_CONFIG.r2BaseUrl (비어 있으면 "영상 연결 준비 중" 카드)
  * 저장  : localStorage 항목별 개별 키
  *           done_{code}   수강 완료 체크 ('1')
@@ -4063,7 +4063,7 @@
 
   /* 테스트·확장용 공개 API (화면에는 쓰이지 않음) */
   window.Grammar238 = {
-    version: '0.6.0-full-wardrobe',
+    version: '0.7.0-study-011-030',
     data: DATA,
     study: STUDY,
     open: attemptOpen,
